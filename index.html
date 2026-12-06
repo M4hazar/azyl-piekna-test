@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<!--
+  Azyl Piękna · makieta strony głównej (head spa jako specjalność + pełna oferta, rezerwacje w Booksy)
+  - Intro (lot kolibra do sygnetu) to niezmienione pliki z azylpieknajw.pl: boot.js, gsap.min.js, flap.js, intro.js
+    i animowane logo <svg class="logo-anim">. Tło hero jest identyczne jak na obecnej stronie, bo obrysy piór są malowane tłem.
+  - Kolory i kroje z site.css. Fonty z Google Fonts tylko w podglądzie; na produkcji własny fonts.css (strona bez połączeń z Google).
+  - Zdjęcia: kadry 4:5 z oryginałów w folderze marki, z jedną lekką, ciepłą korektą (assets/img/foto). Bez fotomontaży i bez stocku.
+    Przed publikacją: pisemne zgody osób widocznych na zdjęciach zabiegów.
+  - Usługi, czasy, godziny i opis „O mnie” z Booksy (eksport 30.11.2026). Cen celowo nie ma: cennik jest tylko w Booksy.
+  - Favicon, og-image i polityka prywatności wskazują na obecną stronę; na produkcji ścieżki względne.
+-->
+<html lang="pl" class="home">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Azyl Piękna · Head spa, twarz, manicure i pedicure w Lubinie</title>
+<meta name="description" content="Head spa z trichoskopią, zabiegi na twarz PCA Skin, manicure i pedicure (także dla panów) oraz henna brwi w Lubinie, ul. Grabowa 55B. Rezerwacja w Booksy.">
+<meta name="theme-color" content="#1E130B">
+<link rel="canonical" href="https://azylpieknajw.pl/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:site_name" content="Azyl Piękna">
+<meta property="og:url" content="https://azylpieknajw.pl/">
+<meta property="og:title" content="Azyl Piękna · Head spa, twarz, manicure i pedicure w Lubinie">
+<meta property="og:description" content="Head spa z trichoskopią, zabiegi na twarz PCA Skin, manicure, pedicure i brwi w Lubinie. Rezerwacja online w Booksy.">
+<meta property="og:image" content="https://azylpieknajw.pl/assets/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Logo salonu Azyl Piękna: złote litery JW w okręgu z kolibrem">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="https://azylpieknajw.pl/favicon.ico" sizes="any">
+<link rel="icon" href="https://azylpieknajw.pl/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="https://azylpieknajw.pl/assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,400&family=Source+Sans+3:wght@400;600&family=Tenor+Sans&display=swap" rel="stylesheet">
+<script src="assets/js/boot.js"></script>
+<script>
+/* Strona jest długa, a lot kolibra zakłada widok od góry. Wejście linkiem do sekcji (#kontakt itp.): bez intro.
+   Zwykłe wejście lub odświeżenie: przeglądarka nie przywraca przewinięcia, lot zawsze startuje w hero. */
+(() => {
+  const doc = document.documentElement;
+  if (!doc.classList.contains('intro')) return;
+  if (location.hash.length > 1) {
+    doc.classList.remove('intro');
+    return;
+  }
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  scrollTo(0, 0);
+})();
+</script>
+<script src="assets/js/gsap.min.js" defer></script>
+<script src="assets/js/flap.js" defer></script>
+<script src="assets/js/intro.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BeautySalon",
+  "@id": "https://azylpieknajw.pl/#salon",
+  "name": "Azyl Piękna",
+  "description": "Salon kosmetologiczny i trychologiczny w Lubinie: head spa z trichoskopią, konsultacje trychologiczne, zabiegi na twarz PCA Skin, manicure, pedicure, henna i regulacja brwi.",
+  "url": "https://azylpieknajw.pl/",
+  "image": "https://azylpieknajw.pl/assets/img/og-image.jpg",
+  "logo": "https://azylpieknajw.pl/assets/img/apple-touch-icon.png",
+  "telephone": "+48 660 249 109",
+  "email": "azylpieknajw@gmail.com",
+  "address": {"@type": "PostalAddress", "streetAddress": "ul. Grabowa 55B", "postalCode": "59-300", "addressLocality": "Lubin", "addressCountry": "PL"},
+  "areaServed": {"@type": "City", "name": "Lubin"},
+  "openingHoursSpecification": [
+    {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "10:00", "closes": "19:00"},
+    {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "10:00", "closes": "14:00"}
+  ],
+  "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Zabiegi", "itemListElement": [
+    {"@type": "OfferCatalog", "name": "Head spa i trychologia"},
+    {"@type": "OfferCatalog", "name": "Zabiegi na twarz i peelingi PCA Skin"},
+    {"@type": "OfferCatalog", "name": "Manicure i pedicure"},
+    {"@type": "OfferCatalog", "name": "Brwi, rzęsy i depilacja twarzy"}
+  ]},
+  "founder": {"@type": "Person", "name": "Julia Wróbel"},
+  "sameAs": ["https://www.instagram.com/azylpieknajw/", "https://www.facebook.com/azylpieknajw/", "https://azylpieknajw.booksy.com/"]
+}
+</script>
+<style>
+:root{
+  --night:#1E130B;--night-2:#2A1A0F;--night-3:#3a2516;
+  --gold:#B28A4D;--gold-mid:#D2AE6A;--gold-light:#EAD5A8;--gold-pale:#F5E5B8;
+  --ivory:#F6EEE2;--sand:#EEE3D2;--on-dark:#E9DFD1;--mute:#B5A48F;
+  --ink:#2A1A0F;--ink-soft:#5E4A38;--gold-ink:#7A5A28;
+  --line:rgb(210 174 106 / 45%);--line-soft:rgb(210 174 106 / 22%);
+  --hair:linear-gradient(90deg,var(--gold),rgb(178 138 77 / 0%));
+  --r:14px;
+  --f-display:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --f-body:"Source Sans 3","Segoe UI",Roboto,Arial,sans-serif;
+  --f-label:"Tenor Sans","Source Sans 3","Segoe UI",sans-serif;
+  --ease-out:cubic-bezier(.16,1,.3,1);
+  --wrap:1160px;--top-h:76px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scrollbar-gutter:stable;background:var(--night);scroll-padding-top:calc(var(--top-h) + 16px)}
+body{margin:0;font-family:var(--f-body);font-size:17px;line-height:1.65;color:var(--ink);background:var(--ivory);-webkit-font-smoothing:antialiased;overflow-x:hidden;font-variant-numeric:lining-nums proportional-nums}
+/* ziarno na całej stronie, jak na obecnej stronie */
+body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.07;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.dark :focus-visible,.hero :focus-visible,.top :focus-visible,.mbar :focus-visible,.site-footer :focus-visible{outline-color:var(--gold-mid)}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:fixed;left:12px;top:-60px;z-index:40;padding:12px 18px;border-radius:999px;background:var(--ivory);color:var(--ink);font-family:var(--f-label);font-size:12px;letter-spacing:.16em;text-transform:uppercase;text-decoration:none}
+.skip:focus{top:12px}
+.wrap{width:min(var(--wrap),100% - 48px);margin-inline:auto}
+.label{display:flex;align-items:center;gap:14px;font-family:var(--f-label);font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-ink);margin:0 0 18px}
+.label::before{content:"";flex:none;width:32px;height:1px;background:linear-gradient(90deg,rgb(178 138 77 / 0%),currentcolor)}
+.dark .label{color:var(--gold-mid)}
+h1,h2,h3{font-family:var(--f-display);font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(36px,4.6vw,56px);margin-bottom:22px}
+h2 em{font-style:italic;color:var(--gold-ink)}
+.dark h2 em,.hero-title em{color:var(--gold-mid)}
+/* złota kursywa z delikatnym gradientem, jak imię w hero */
+@supports ((-webkit-background-clip:text) or (background-clip:text)){
+  h2 em,.hero-title em{padding-right:.06em;background:linear-gradient(100deg,#6E5022 0%,#8A6630 55%,#7A5A28 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .dark h2 em,.hero-title em{background-image:linear-gradient(100deg,var(--gold) 0%,var(--gold-mid) 35%,var(--gold-pale) 60%,var(--gold-mid) 100%)}
+}
+h3{font-size:24px}
+p{margin:0 0 14px;text-wrap:pretty}
+.lead{font-size:19px;color:var(--ink-soft);max-width:56ch}
+.dark{color:var(--on-dark);background:radial-gradient(110% 80% at 50% 0%,var(--night-3) 0%,var(--night-2) 45%,var(--night) 100%) var(--night)}
+.dark .lead{color:var(--mute)}
+section{padding:clamp(72px,9vw,124px) 0}
+
+/* przyciski: stonowane, zaokrąglone, ledwie widoczny gradient szampana; po najechaniu światło powoli się przesuwa */
+.btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;gap:12px;padding:15px 30px;border:1px solid rgb(245 229 184 / 70%);border-radius:999px;background:linear-gradient(115deg,#E9D3A3 0%,#F3E3BF 50%,#E9D3A3 100%) 0 0/200% 100%;color:var(--night);font-family:var(--f-label);font-size:12px;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;box-shadow:0 8px 22px -14px rgb(178 138 77 / 70%);transition:background-position .9s var(--ease-out),border-color .45s var(--ease-out),box-shadow .45s var(--ease-out),color .45s}
+.btn-line{background:transparent;border-color:var(--line);color:var(--gold-light);box-shadow:none}
+.btn-ink{background:transparent;border-color:rgb(122 90 40 / 45%);color:var(--gold-ink);box-shadow:none}
+@media (hover:hover){
+  .btn:hover{background-position:100% 0;border-color:var(--gold-pale);box-shadow:0 10px 26px -14px rgb(178 138 77 / 85%)}
+  .btn-line:hover{background:linear-gradient(115deg,rgb(234 213 168 / 4%),rgb(234 213 168 / 14%));border-color:var(--gold-light)}
+  .btn-ink:hover{background:linear-gradient(115deg,rgb(122 90 40 / 3%),rgb(122 90 40 / 9%));border-color:var(--gold-ink)}
+}
+
+/* nagłówek: przezroczysty nad hero, ciemny od pierwszego przewinięcia; logo i przycisk dopiero za hero */
+.top{position:fixed;inset:0 0 auto;z-index:20;transition:background-color .4s,border-color .4s;border-bottom:1px solid transparent}
+.top.solid{background:rgb(30 19 11 / 92%);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom-color:var(--line-soft)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;height:var(--top-h)}
+.top-brand,.top .btn{opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s}
+.top.scrolled .top-brand,.top.scrolled .btn{opacity:1;visibility:visible;transition-delay:0s}
+.top-brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--gold-light)}
+/* sygnet wstawiony jako wektor w treści strony (nie <img>): przy skalowaniu ekranu 125% obrazek trafiał
+   między piksele i się rozmywał, wektor rysuje się prosto w rozdzielczości ekranu */
+.top-brand .brand-mark{display:block;flex:none;width:38px;height:38px}
+.top-brand span{font-family:var(--f-display);font-size:24px;white-space:nowrap}
+.top-right{display:flex;align-items:center;gap:clamp(18px,2.4vw,30px)}
+/* nawigacja: po najechaniu linka rozwija się od środka cienka linia; bieżącą sekcję wskazuje złota kreska,
+   która płynnie przesuwa się między linkami (ustawia ją skrypt na dole strony) */
+.nav{position:relative;display:flex;gap:clamp(16px,2vw,26px)}
+.nav a{position:relative;padding:8px 0;font-family:var(--f-label);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--on-dark);text-decoration:none;white-space:nowrap;transition:color .4s var(--ease-out)}
+.nav a::after{content:"";position:absolute;left:0;right:.2em;bottom:0;height:1px;background:rgb(210 174 106 / 45%);transform:scaleX(0);transition:transform .5s var(--ease-out)}
+.nav a[aria-current]{color:var(--gold-light)}
+.nav a[aria-current]::after{opacity:0}
+@media (hover:hover){
+  .nav a:hover{color:var(--gold-light)}
+  .nav a:hover::after{transform:scaleX(1)}
+}
+.nav-ink{position:absolute;left:0;bottom:0;width:0;height:1px;border-radius:1px;background:linear-gradient(90deg,var(--gold),var(--gold-pale) 50%,var(--gold));opacity:0;pointer-events:none;transition:transform .7s var(--ease-out),width .7s var(--ease-out),opacity .5s}
+.top .btn{padding:12px 20px;font-size:11.5px;white-space:nowrap}
+.menu{display:none;position:relative}
+.menu summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:10px 4px;font-family:var(--f-label);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-light)}
+.menu summary::-webkit-details-marker{display:none}
+.menu summary i{position:relative;width:20px;height:1px;background:currentcolor}
+.menu summary i::before,.menu summary i::after{content:"";position:absolute;left:0;width:20px;height:1px;background:currentcolor;transition:transform .3s var(--ease-out)}
+.menu summary i::before{top:-6px}
+.menu summary i::after{top:6px}
+.menu[open] summary i{background:transparent}
+.menu[open] summary i::before{transform:translateY(6px) rotate(45deg)}
+.menu[open] summary i::after{transform:translateY(-6px) rotate(-45deg)}
+.menu ul{position:absolute;right:0;top:calc(100% + 10px);min-width:240px;margin:0;padding:10px 0;list-style:none;background:var(--night-2);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 24px 50px -20px rgb(0 0 0 / 60%);transform-origin:top right}
+/* menu rozwija się miękko, pozycje wchodzą kolejno; zamykanie też jest animowane (klasa .closing w skrypcie) */
+.menu[open] ul{animation:menu-in .5s var(--ease-out) both}
+.menu[open] li{animation:menu-item .55s var(--ease-out) both}
+.menu[open] li:nth-child(2){animation-delay:.03s}
+.menu[open] li:nth-child(3){animation-delay:.06s}
+.menu[open] li:nth-child(4){animation-delay:.09s}
+.menu[open] li:nth-child(5){animation-delay:.12s}
+.menu[open] li:nth-child(6){animation-delay:.15s}
+.menu[open] li:nth-child(7){animation-delay:.18s}
+.menu[open] li:nth-child(8){animation-delay:.21s}
+.menu.closing ul{animation:menu-out .26s ease-in both}
+@keyframes menu-in{from{opacity:0;transform:translateY(-10px) scale(.97)}}
+@keyframes menu-item{from{opacity:0;transform:translateY(-6px)}}
+@keyframes menu-out{to{opacity:0;transform:translateY(-8px) scale(.98)}}
+.menu ul a{display:flex;align-items:center;padding:12px 22px;font-family:var(--f-label);font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--on-dark);text-decoration:none;transition:color .35s var(--ease-out)}
+.menu ul a::before{content:"";flex:none;width:0;height:1px;margin-right:0;background:linear-gradient(90deg,rgb(210 174 106 / 0%),var(--gold-mid));transition:width .5s var(--ease-out),margin-right .5s var(--ease-out)}
+.menu ul a[aria-current]{color:var(--gold-light)}
+.menu ul a[aria-current]::before{width:18px;margin-right:12px}
+@media (hover:hover){.menu ul a:hover{color:var(--gold-light)}}
+/* sekcja, do której przewinął link, dostaje fokus dla czytników ekranu, ale bez obwódki */
+[tabindex="-1"]:focus{outline:none}
+
+/* ===== hero = obecna strona: to samo tło, sygnet z lotem kolibra ===== */
+.lock,.lock body{overflow:hidden}
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:100px 20px 56px;text-align:center;color:var(--on-dark);background-color:var(--night);clip-path:inset(0)}
+/* tło przypięte do okna przez position:fixed (iOS ignoruje background-attachment:fixed); intro.js liczy obrysy piór z tego samego gradientu */
+.hero::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(120% 80% at 50% 28%,var(--night-3) 0%,var(--night-2) 38%,var(--night) 75%);pointer-events:none}
+.hero-inner{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center}
+.sparks{position:fixed;inset:0;z-index:1;width:100%;height:100%;pointer-events:none}
+.mark{position:relative;width:clamp(130px,min(30vw,22vh),230px);aspect-ratio:884/878;margin-bottom:clamp(18px,3vh,32px);perspective:900px}
+.logo-wrap{position:relative;display:block;width:100%;height:100%;filter:drop-shadow(0 10px 30px rgb(0 0 0 / 35%))}
+.logo{display:block;width:100%;height:100%}
+.logo-anim{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;opacity:0}
+.logo-wrap::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;-webkit-mask:url("assets/img/sygnet-zloty.svg") center/100% 100% no-repeat;mask:url("assets/img/sygnet-zloty.svg") center/100% 100% no-repeat;background:linear-gradient(110deg,transparent 38%,rgb(255 246 222 / 80%) 50%,transparent 62%) 100% 0/300% 100% no-repeat}
+.shine .logo-wrap::after{animation:shine 1.7s cubic-bezier(.45,0,.2,1)}
+@keyframes shine{from{opacity:1;background-position:100% 0}to{opacity:1;background-position:0 0}}
+.intro .reveal{opacity:0}
+.intro:not(.animated) .logo{opacity:0}
+.name{margin:0;padding-left:.16em;color:var(--gold-mid);font-family:var(--f-display);font-size:clamp(1.7rem,4vw,2.5rem);font-weight:500;line-height:1.05;letter-spacing:.16em;text-transform:uppercase}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){.name{margin-block:-.25em;padding-block:.25em;background:linear-gradient(100deg,var(--gold) 0%,var(--gold-mid) 38%,var(--gold-pale) 55%,var(--gold-mid) 72%,var(--gold) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}}
+.brand{display:flex;align-items:center;justify-content:center;gap:18px;margin:14px 0 0;color:var(--gold-mid);font-family:var(--f-label);font-size:.84rem;line-height:1.2;letter-spacing:.46em;text-transform:uppercase}
+.brand span{padding-left:.46em}
+.brand::before,.brand::after{content:"";width:56px;height:1px;background:linear-gradient(90deg,rgb(178 138 77 / 0%),var(--gold))}
+.brand::after{background:linear-gradient(90deg,var(--gold),rgb(178 138 77 / 0%))}
+.tagline{margin:12px 0 0;padding-left:.3em;color:var(--mute);font-family:var(--f-label);font-size:.69rem;font-weight:400;line-height:1.9;letter-spacing:.3em;text-transform:uppercase}
+.tagline i{margin:0 .35em;color:var(--gold);font-style:normal}
+.divider{width:min(240px,50vw);height:1px;margin:clamp(20px,3.4vh,32px) auto;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.hero-title{margin:0;font-family:var(--f-display);color:var(--ivory);font-size:clamp(2.4rem,5.4vw,4.2rem);line-height:1.05;text-wrap:balance}
+.hero-title em{font-style:italic}
+.hero .lead{max-width:36rem;margin:16px auto 0;font-size:clamp(1rem,1.6vw,1.12rem);line-height:1.7;color:var(--on-dark)}
+.cta{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:clamp(22px,3.6vh,34px)}
+.rating{display:inline-flex;align-items:center;gap:10px;margin-top:22px;color:var(--mute);font-size:15px;text-decoration:none;border-bottom:1px solid transparent;transition:border-color .3s,color .3s}
+.rating b{font-family:var(--f-display);font-weight:500;font-size:22px;color:var(--gold-pale)}
+@media (hover:hover){.rating:hover{color:var(--gold-light);border-color:var(--line)}}
+.stars{width:74px;height:14px;fill:url(#star-gold);stroke:url(#star-gold);stroke-width:.6;stroke-linejoin:round;flex:none}
+/* media społecznościowe w miejscu dawnego przycisku powtórki lotu: ten sam drobny styl (wersaliki, cienka linia pod spodem) */
+.social{display:flex;justify-content:center;gap:clamp(22px,3vw,34px);margin-top:clamp(18px,3vh,28px)}
+.social a{display:inline-flex;align-items:center;gap:10px;padding:8px 4px;border-bottom:1px solid rgb(210 174 106 / 30%);color:var(--mute);font-family:var(--f-label);font-size:.66rem;letter-spacing:.26em;text-transform:uppercase;text-decoration:none;transition:border-color .3s,color .3s}
+.social svg{width:16px;height:16px;fill:none;stroke:currentcolor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.social .dot{fill:currentcolor;stroke:none}
+@media (hover:hover){.social a:hover{border-color:var(--gold-mid);color:var(--gold-light)}}
+
+/* pojawianie się sekcji przy przewijaniu: ten sam ruch co .reveal z intro.js (24 px w górę, expo.out, 1,2 s).
+   Właściwość translate, żeby nie gryzła się z transform przy hover. */
+.js .rise{opacity:0;translate:0 24px;transition:opacity 1.2s var(--ease-out) var(--d,0s),translate 1.2s var(--ease-out) var(--d,0s),transform .35s var(--ease-out),border-color .35s}
+.js .rise.in{opacity:1;translate:none}
+
+/* zdjęcie w łuku z cienką wewnętrzną linią (jak ramka vouchera); łuk jest półkolem przy każdej szerokości */
+.frame{position:relative;overflow:hidden;border-radius:50% 50% var(--r) var(--r) / 40% 40% var(--r) var(--r)}
+.frame::after{content:"";position:absolute;inset:10px;border:1px solid rgb(245 229 184 / 45%);border-radius:50% 50% 5px 5px / 40% 40% 5px 5px;pointer-events:none}
+.frame img{width:100%;height:100%;object-fit:cover}
+.photo{aspect-ratio:4/5}
+
+/* układ: zdjęcie + tekst */
+.split{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(36px,6vw,96px);align-items:center}
+.split.rev{grid-template-columns:1.1fr .9fr}
+.split.rev>.frame{order:2}
+
+/* head spa: specjalność */
+/* head spa i rytuały: jeden ciemny pas. Head spa ma zwykłe ciemne tło (u dołu najciemniejsze),
+   rytuały zaczynają się w tym samym kolorze, więc na styku nie ma krawędzi. */
+#rytualy{padding-top:0;background:radial-gradient(90% 60% at 50% 100%,var(--night-2) 0%,var(--night) 70%) var(--night)}
+.steps{list-style:none;margin:30px 0 0;padding:0}
+.steps li{display:grid;grid-template-columns:40px 1fr;gap:0 14px;padding:15px 0;background:var(--hair) top/100% 1px no-repeat}
+.steps li:last-child{background:var(--hair) top/100% 1px no-repeat,var(--hair) bottom/100% 1px no-repeat}
+.steps .n{grid-row:span 2;font-family:var(--f-display);font-style:italic;font-size:30px;line-height:1;color:var(--gold);padding-top:1px}
+.steps h3{font-size:22px;margin-bottom:3px}
+.steps p{margin:0;font-size:15px;color:var(--ink-soft)}
+.dark .steps h3{color:var(--gold-pale)}
+.dark .steps p{color:var(--mute)}
+.dark .steps .n{color:var(--gold-mid)}
+
+/* rytuały: jedna karta pod łukiem, jak karta zabiegów w spa (bez kafelków).
+   Łuk i cienka wewnętrzna linia jak przy zdjęciach; --ay to wysokość łuku. */
+.ritual-card{--ay:clamp(150px,24vw,250px);position:relative;max-width:880px;margin-inline:auto;padding:clamp(70px,8.5vw,108px) clamp(20px,6vw,76px) clamp(34px,5vw,58px);text-align:center;border:1px solid var(--line-soft);border-radius:50% 50% var(--r) var(--r) / var(--ay) var(--ay) var(--r) var(--r);background:radial-gradient(65% 40% at 50% 0%,rgb(245 229 184 / 7%),transparent 75%)}
+.ritual-card::after{content:"";position:absolute;inset:10px;border:1px solid rgb(210 174 106 / 11%);border-radius:50% 50% 5px 5px / calc(var(--ay) - 10px) calc(var(--ay) - 10px) 5px 5px;pointer-events:none}
+.ritual-card h2{margin-bottom:14px}
+.ritual-card .lead{margin:0 auto;max-width:40ch;text-wrap:balance}
+.ritual-card .divider{margin:clamp(26px,3.4vw,38px) auto clamp(10px,1.6vw,18px)}
+.rituals{margin:0;padding:0;list-style:none;text-align:left}
+.rituals li{padding:clamp(16px,2vw,22px) 0}
+.r-row{display:flex;align-items:baseline;gap:16px}
+.r-row h3{color:var(--gold-pale);font-size:clamp(24px,2.6vw,30px);line-height:1.15}
+.r-row .fill{flex:1 1 24px;min-width:24px;height:1px;translate:0 -5px;background:linear-gradient(90deg,rgb(210 174 106 / 8%),rgb(210 174 106 / 42%))}
+.r-row .time{flex:none;font-family:var(--f-display);font-size:clamp(19px,1.8vw,21px);color:var(--gold-light);white-space:nowrap}
+.rituals p,.consult p{margin:6px 0 0;font-size:15.5px;color:var(--mute);max-width:60ch}
+.rituals .pick,.consult .pick{margin:0 0 2px;font-family:var(--f-display);font-style:italic;font-size:18px;color:var(--gold-mid)}
+/* konsultacja: ten sam wiersz co rytuały, oddzielony cienką wygaszaną linią */
+.consult{margin-top:clamp(14px,2vw,22px);padding-top:clamp(26px,3vw,34px);text-align:left;background:linear-gradient(90deg,transparent,var(--line-soft) 18%,var(--line-soft) 82%,transparent) top/100% 1px no-repeat}
+
+/* oferta: twarz, brwi, dłonie i stopy */
+.pillars{background:radial-gradient(60% 80% at 0% 0%,rgb(245 229 184 / 16%),transparent 70%),linear-gradient(180deg,#F4EBDD 0%,#EFE5D5 100%)}
+.pillars .photo{max-width:460px;width:100%;justify-self:center}
+.offer{display:grid;grid-template-columns:1fr 1fr;column-gap:32px;margin:28px 0 0;padding:0;list-style:none}
+.offer li{padding:16px 0 14px;background:var(--hair) top/100% 1px no-repeat}
+.offer h3{font-size:22px;line-height:1.2;margin-bottom:4px}
+.offer p{margin:0;font-size:15px;color:var(--ink-soft)}
+.also{margin:18px 0 0;font-size:15px;color:var(--ink-soft)}
+.brows{display:grid;grid-template-columns:.8fr 2.2fr;gap:20px clamp(36px,6vw,96px);align-items:start;margin-block:clamp(64px,8vw,110px);padding-block:clamp(32px,4vw,48px);border-block:1px solid rgb(122 90 40 / 18%)}
+.brows h2{font-size:clamp(30px,3.4vw,42px);margin:0}
+.brows .offer{grid-template-columns:repeat(3,1fr);margin:0}
+.closing{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 28px;margin-top:clamp(56px,7vw,96px);padding-top:28px;border-top:1px solid rgb(122 90 40 / 18%)}
+.closing p{margin:0;color:var(--ink-soft)}
+
+/* o mnie: pierwszy jasny pas zaraz za ciemnym hero (pasy się przeplatają: ciemny, jasny, ciemny...) */
+.about{background:radial-gradient(55% 60% at 12% 18%,rgb(234 213 168 / 22%),transparent 70%),linear-gradient(180deg,var(--ivory) 0%,#F3E9DB 100%)}
+.about .split{grid-template-columns:.8fr 1.2fr}
+.portrait{background:var(--night-2)}
+.quote{font-family:var(--f-display);font-style:italic;font-size:clamp(26px,2.8vw,34px);line-height:1.3;color:var(--gold-ink);margin:6px 0 26px}
+.about .lead{margin-bottom:16px}
+.about .more{color:var(--ink-soft);max-width:56ch}
+/* prezent: osobny ciemny pas między ofertą a FAQ */
+.gift .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(36px,6vw,96px);align-items:center}
+.gift p{color:var(--on-dark);max-width:44ch}
+.gift .small{color:var(--mute);font-size:15px;margin-top:18px}
+/* voucher lekko przekrzywiony, jak położony na stole; po najechaniu powoli się prostuje */
+/* najechanie liczy się na nieobróconej ramce, żeby obrót nie gubił kursora przy krawędziach */
+.voucher-img{width:100%;height:auto;border-radius:10px;transform:rotate(-2.5deg);box-shadow:0 0 0 1px rgb(210 174 106 / 35%),0 30px 60px -24px rgb(0 0 0 / 75%);transition:transform .8s var(--ease-out)}
+@media (hover:hover){.voucher:hover .voucher-img{transform:rotate(-1deg) scale(1.01)}}
+
+/* faq */
+.faq{background:radial-gradient(55% 60% at 88% 18%,rgb(234 213 168 / 22%),transparent 70%),linear-gradient(180deg,var(--ivory) 0%,#F3E9DB 100%)}
+.faq .split{align-items:start;grid-template-columns:.8fr 1.2fr}
+details.q{border-top:1px solid rgb(122 90 40 / 28%);padding:22px 0}
+details.q:last-of-type{border-bottom:1px solid rgb(122 90 40 / 28%)}
+details.q summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;font-family:var(--f-display);font-size:24px;line-height:1.25}
+details.q summary::-webkit-details-marker{display:none}
+details.q summary::after{content:"";flex:none;width:14px;height:14px;margin-top:.55em;background:linear-gradient(var(--gold-ink),var(--gold-ink)) center/100% 1px no-repeat,linear-gradient(var(--gold-ink),var(--gold-ink)) center/1px 100% no-repeat;transition:transform .4s var(--ease-out)}
+details.q[open] summary::after{transform:rotate(45deg)}
+details.q p{margin:12px 0 0;color:var(--ink-soft);max-width:62ch}
+
+/* kontakt */
+/* kolumny wyśrodkowane względem siebie w pionie: krótsza ma tyle samo miejsca nad sobą co pod sobą */
+.contact .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,6vw,96px);align-items:center}
+.contact h2{color:var(--gold-pale)}
+.contact .lead{margin-bottom:30px}
+.rows{margin:0;padding:0;list-style:none}
+.rows li{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:16px 0;border-top:1px solid var(--line-soft)}
+.rows li:last-child{border-bottom:1px solid var(--line-soft)}
+.rows span{font-family:var(--f-label);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);padding-top:3px}
+.rows a{text-decoration:none;color:var(--gold-light);border-bottom:1px solid rgb(210 174 106 / 35%)}
+.rows a:hover{color:var(--gold-pale);border-color:var(--gold-mid)}
+.rows .route{display:inline-block;margin-top:6px;font-size:15px}/* „napisz do mnie”: małe obrysowane pigułki pod przyciskiem Booksy, cienkie ikony jak przy linkach w hero */
+.write-label{margin:clamp(34px,4vw,46px) 0 14px}
+.write{display:flex;flex-wrap:wrap;gap:8px}
+.write a{flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:9px 15px 9px 13px;border:1px solid var(--line);border-radius:999px;color:var(--gold-light);font-family:var(--f-label);font-size:11px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;transition:background .45s var(--ease-out),border-color .45s var(--ease-out),color .45s}
+.write svg{width:16px;height:16px;flex:none;fill:none;stroke:currentcolor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.write .dot{fill:currentcolor;stroke:none}
+@media (hover:hover){.write a:hover{background:linear-gradient(115deg,rgb(234 213 168 / 4%),rgb(234 213 168 / 14%));border-color:var(--gold-light);color:var(--gold-pale)}}
+/* mapa: ciemna i ciepła jak reszta pasa (odwrócone kolory mapy + sepia), cienka złota ramka jak przy zdjęciach */
+.map{position:relative;grid-column:1/-1;height:clamp(260px,30vw,380px);margin-top:clamp(8px,2vw,20px);border-radius:var(--r);overflow:hidden;background:var(--night-2);box-shadow:0 0 0 1px var(--line-soft),0 28px 50px -34px rgb(0 0 0 / 80%)}
+/* mapa jest wyższa o 64 px i wysunięta w górę: chowa nieaktywne przyciski +/-, podpis OSM na dole zostaje.
+   Środek mapy (punkt Grabowa 55B) wypada więc 32 px nad środkiem ramki i tam stoi złoty znacznik. */
+.map iframe{position:absolute;left:0;top:-64px;width:100%;height:calc(100% + 64px);border:0;pointer-events:none;filter:invert(.92) hue-rotate(180deg) sepia(.45) saturate(.75) brightness(.92) contrast(.92)}
+.map-pin{position:absolute;left:50%;top:calc(50% - 32px);z-index:2;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:radial-gradient(circle at 35% 35%,var(--gold-pale),var(--gold) 70%);box-shadow:0 0 0 4px rgb(210 174 106 / 22%),0 0 18px 4px rgb(210 174 106 / 35%);pointer-events:none}
+.map-pin::after{content:"";position:absolute;inset:-14px;border:1px solid rgb(210 174 106 / 60%);border-radius:50%;animation:pin 2.8s var(--ease-out) infinite}
+@keyframes pin{from{transform:scale(.4);opacity:1}to{transform:scale(1.6);opacity:0}}
+.map-pin span{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);white-space:nowrap;padding:7px 14px;border-radius:999px;background:rgb(30 19 11 / 88%);border:1px solid var(--line-soft);font-family:var(--f-label);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-light)}
+.map::after{content:"";position:absolute;inset:8px;border:1px solid rgb(210 174 106 / 30%);border-radius:8px;pointer-events:none}
+.map-link{position:absolute;inset:0;z-index:1}
+@media (hover:hover){.map-link:hover{background:rgb(210 174 106 / 6%)}}
+/* stopka: jak na obecnej stronie */
+.site-footer{background:var(--night);color:var(--mute);border-top:1px solid rgb(178 138 77 / 18%);padding:22px 20px calc(22px + env(safe-area-inset-bottom,0px));font-size:.8rem;text-align:center}
+.site-footer p{margin:0;line-height:1.8}
+.site-footer i{margin:0 .35em;color:var(--gold);font-style:normal}
+.site-footer a{color:var(--on-dark);text-decoration-color:rgb(210 174 106 / 50%);text-underline-offset:3px}
+.site-footer .credit{margin-top:6px;color:rgb(181 164 143 / 78%);font-family:var(--f-label);font-size:.72rem;letter-spacing:.22em;text-transform:uppercase}
+.site-footer .credit a{color:var(--gold-mid);text-decoration:none}
+
+.mbar{display:none}
+
+/* 900-1100 px: pełna nawigacja się mieści, gdy przy logo zostaje sam sygnet, a odstępy są ciaśniejsze */
+@media (max-width:1100px){
+  .top-brand span{display:none}
+  .top-right{gap:18px}
+  .nav{gap:18px}
+  .nav a{letter-spacing:.14em}
+  .nav a::after{right:.14em}
+}
+@media (max-width:899px){
+  .top-brand span{display:inline}
+  .nav{display:none}
+  .menu{display:block}
+}
+@media (max-width:1080px){
+  .offer{grid-template-columns:1fr}
+  .brows{grid-template-columns:1fr}
+}
+@media (max-width:860px){
+  :root{--top-h:58px}
+  html{scroll-padding-bottom:84px}
+  body{font-size:16px}
+  .top .btn{display:none}
+  .split,.split.rev,.about .split,.faq .split,.contact .wrap,.gift .wrap{grid-template-columns:1fr}
+  .split.rev>.frame{order:0}
+  .photo{max-width:420px;width:100%;margin-inline:auto}
+  .pillars .photo{max-width:320px}
+  .brows .offer{grid-template-columns:1fr}
+  .rows li{grid-template-columns:1fr;gap:2px}
+  .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:rgb(30 19 11 / 92%);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid var(--line-soft);opacity:0;visibility:hidden;translate:0 100%;transition:opacity .4s var(--ease-out),translate .4s var(--ease-out),visibility .4s}
+  .mbar.show{opacity:1;visibility:visible;translate:none}
+  .mbar .btn{flex:1;min-height:48px;padding:12px 14px;letter-spacing:.16em;white-space:nowrap;box-shadow:none}
+  .mbar .btn-line{flex:0 0 auto;padding-inline:22px;background:none;border-color:var(--line)}
+  .site-footer{padding-bottom:calc(90px + env(safe-area-inset-bottom,0px))}
+}
+@media (max-width:360px){
+  .rating{gap:8px;font-size:14px}
+}
+@media (max-width:560px){
+  /* na wąskim ekranie bez linii prowadzącej: czas pod nazwą */
+  .r-row{flex-direction:column;align-items:flex-start;gap:0}
+  .r-row .fill{display:none}
+  .r-row .time{font-size:19px}  .hero .btn{width:100%}
+  .cta{width:100%}
+  .closing .btn{width:100%}
+  .site-footer i{display:block;height:0;overflow:hidden}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  .js .rise{opacity:1;translate:none}
+}
+@media print{
+  .js .rise,.intro .reveal{opacity:1!important;translate:none!important;transform:none!important}
+  .top,.mbar,.sparks,.social,.skip,body::after{display:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#o-mnie">Przejdź do treści</a>
+<canvas class="sparks" aria-hidden="true"></canvas>
+
+<header class="top reveal">
+  <div class="wrap">
+    <a class="top-brand" href="#start" aria-label="Azyl Piękna, na górę strony">
+      <svg class="brand-mark" xmlns="http://www.w3.org/2000/svg" viewBox="262 14 884 878" width="38" height="38" aria-hidden="true" focusable="false"><defs><linearGradient id="hdr-gold" gradientUnits="userSpaceOnUse" x1="76.36170196533203" y1="23.0" x2="935.3572624206544" y2="1212.697998046875"> <stop offset="0" stop-color="#BA904D"/><stop offset=".24" stop-color="#F1DEAA"/> <stop offset=".43" stop-color="#C3A064"/><stop offset=".56" stop-color="#F5E5B8"/> <stop offset=".73" stop-color="#D2AE6A"/><stop offset="1" stop-color="#B28A4D"/> </linearGradient><clipPath id="hdr-clip" clipPathUnits="userSpaceOnUse"><path transform="matrix(1,0,0,-1,830.47,237.14002)" d="M0 0C-15.15-12.07-18.27-1.44-30.72 5.73-65.82 25.93-97.74 41.59-146.72 48.6-371.29 80.73-561.02-102.71-546.57-319.11-534.33-502.39-358.03-661.7-143.22-630.32 14.86-607.22 170.95-456.16 150.03-261.11 141.85-184.84 117.89-195.8 63.78-168.71 42.58-158.1 19.487-135.484 9.16-108.96-.54-80.82-2.11-44.67-28.51-33.44L-56.47-21.54-25.11-18.86C-17.02-29.69-4.54-38.84 8.28-44.84 11.075-46.152 12.709-44.226 16.703-43.47 17.927-43.238 19.756-43.085 20.998-43.175 44.87-44.92 53.795-62.839 69.5-79.32 87.48-98.17 105.6-64.25 114.59-54.44 147.49-18.51 181.3-32.72 224.78-14.26 257.77-.26 284.21 23.27 304.53 51.14 301.8 4.56 273.89-20.36 233.28-27.76 202.67-33.34 167.33-31.68 150.43-51.11 129.15-75.58 106.44-128.12 61.28-88 56.33-83.61 49.03-69.99 38.77-79.2 21.48-94.74 36.765-123.124 44.743-133.186 45.679-134.367 52.73-142.35 52.59-141.47 52.27-139.59 46.892-129.963 44.977-126.069 38.886-113.684 34.04-96.57 45.78-85.77 51.409-80.415 56.867-89.929 62.956-94.707 71.554-102.028 82.84-106.67 90.71-115.61 141.62-173.49 177.96-243.36 158.03-355.33 129.39-516.29-27.2-659.08-227.83-644.86-399.41-632.7-549.38-489.15-558.22-314.11-567.6-128.34-435.92 12.8-295.59 50.08-179.8 80.83-71.61 55.12 0 0"/><path transform="matrix(1,0,0,-1,1013.5,23)" d="M0 0C12.75-12.68 21.32-41.9 15.53-65.75-1.38-135.48-82.22-162.85-88.16-237.75-89.53-255.03-84.1-285.16-95.86-292.03-92.13-276.96-97.71-259.88-98.49-244.25-100.07-212.45-90.51-190.32-78.35-171.25-52.2-130.25-17.63-90.29-3.56-37.25-2.29-32.45 0-20.04 0-14.87Z"/><path transform="matrix(1,0,0,-1,1046.12,71.5)" d="M0 0C38.08-71.91-34.1-117.89-76.87-145.22-94.33-157-108.39-175.35-116.26-198.06-116.27-175.32-104.75-152.64-94.28-138.25-61.11-94.21-11.62-65.26 0 0"/><path transform="matrix(1,0,0,-1,1066.03,128.32996)" d="M0 0C13.8-32.52 .58-65.76-20.2-81.25-55.77-107.76-99.12-104.89-125.43-144.62-129.78-151.2-132.87-160.19-136.42-167.25-136.2-146.53-126.21-127.32-115.96-114.69-96.97-91.7-64.93-78.77-42.78-59.82-24.58-43.83-8.21-25.79 0 0"/><path transform="matrix(1,0,0,-1,968.5,409.5)" d="M0 0C14.53-8.87 22.94-25.99 33.85-37.25L54.75-58.3C77.6-80.76 105.936-96.629 108.426-138.709 108.569-142.296 106.883-151.486 105.223-154.358 105.144-154.496 104.936-153.688 104.42-152.25 94.17-121.57 67.12-106.36 47.54-85 26.88-61.82 9.6-34.41 0 0"/><path transform="matrix(1,0,0,-1,1132.02,234)" d="M0 0C-7.89-28.45-26.13-52.94-50.77-63.39-87.67-79.05-119.98-46.16-153.51-66.18-151.79-61.21-143.47-54.2-138.77-51.61-112.39-37.1-80.43-42.64-50.77-33.45-30.41-27.13-13.94-13.72 0 0"/><path transform="matrix(1,0,0,-1,1074.2,188.56006)" d="M0 0C1.92 0 .19-16.92-.2-18.82-14.38-88.12-78.25-53.53-119.95-86.88-128.36-93.61-134.17-102.79-141.2-110.94-132.16-84.91-114.06-67.29-90.45-57.07-77.59-51.49-63.4-47.41-50.45-41.77-30.23-32.97-11.44-18.64 0 0"/><path transform="matrix(1,0,0,-1,1110.5,290)" d="M0 0C-5.85-22.77-30.65-48.05-61.26-44.61-89.83-41.39-112.05-13.69-145-28.12-136.41-13.86-114.82-6-91.75-11.06L-68.75-16.41C-40.97-22.89-15.49-12.47 0 0"/><path transform="matrix(1,0,0,-1,996.57,430.47999)" d="M0 0C56.09-34.37 127.05-56.12 139.93-134.02 124.52-108.41 102.53-87.5 79.18-71.2 49.51-51.13 19.68-27.93 0 0"/><path transform="matrix(1,0,0,-1,920.25,344.84999)" d="M0 0C24.62-5.29 33.32-26.41 48.24-41.16 63.74-56.48 88.66-66.62 107-78.02 134.2-94.93 160.83-112.96 176.25-141.65 162.07-129.17 146.23-116.46 130-107.27 98.04-89.16 62.84-76.4 38.12-50.9 24.24-36.58 16.54-12.99 0 0"/><path transform="matrix(1,0,0,-1,1007.25,325.07)" d="M0 0C15.67-6.16 30.11-17.34 53.5-16.53 60.38-16.29 67.58-13.78 73.29-12.31 67.67-27.41 41.5-45.92 18-36.42-5.39-26.96-17.61-2.42-53.23-6.23-41.09 7.14-19.13 7.52 0 0"/><path transform="matrix(1,0,0,-1,1063,500.5)" d="M0 0C20.92-12.98 40.69-29.76 49.88-53.29 59.93-78.98 52.53-103.76 39.54-120.25L39.5-104.63C39.47-92.14 27.1-70.87 23.54-59.68 21.88-54.48 21.93-47.62 20.45-42.25 16.03-26.13 9.69-11.78 0 0"/><path transform="matrix(1,0,0,-1,898.91,273.25)" d="M0 0C5.3-14.53 8.14-30.88 14.59-44.25 13.758-44.178 12.889-43.87 11.962-43.184 7.202-39.422 3.138-34.847 .007-29.65-12.506-8.878-28.333 21.466-58.66 17.87-67.04 16.87-73.38 12.45-81.01 11.75-82.45 11.62-90.02 17.25-89.41 19.18-88.88 20.86-78.21 27.6-76.09 28.71-41.26 46.99-10.4 28.53 0 0"/><path transform="matrix(1,0,0,-1,986.75,343.63)" d="M0 0C17.9-11 33.23-30.34 64-27.86L64.46-27.87C49.86-45.41 22.72-49.19 5.5-31.99-8.75-17.76-17.91 1.21-44.36 3.24-32.21 12.63-10.7 6.57 0 0"/><path transform="matrix(1,0,0,-1,931.5,344)" d="M0 0C32.43 1.94 42.45-20.52 56.86-35.25 64.07-42.63 72.56-47.78 83.68-50.98 48.79-65.18 34.08-29.09 18.42-12.51 13.66-7.46 5.9-4.33 0 0"/><path transform="matrix(1,0,0,-1,541,321.49983)" d="M0 0V-5.4C-.18-5.41-.36-5.41-.54-5.42-24.37-6.36-38.4-16.9-38.5-41.55V-324.25C-38.86-381.42-79.65-418.47-125.11-431.03-128.91-432.08-157.25-438.01-158.25-435.1-160.61-428.22-145.12-426.94-140.75-424.93-120.62-415.7-101.98-402.46-93.07-381.42-90.28-374.82-84.37-351-84.31-341.75L-83.97-51.25C-83.96-24.97-88.62-14.26-109.56-7.47-114.28-5.87-118.372-5.463-121.86-5.452-121.86-5.452-122.41-5.45-122.68-5.44V-.04H-121.66C-121.53-.01-121.39 0-121.25 0Z"/><path transform="matrix(1,0,0,-1,845.51,472.07978)" d="M0 0C-.27 .02-.54 .04-.82 .05-1.04 .06-1.24 .1-1.44 .16-1.32 .15-1.21 .14-1.09 .13-.72 .09-.36 .05 0 0"/><path transform="matrix(1,0,0,-1,933.88,466.13978)" d="M0 0V-5.68C-.21-5.69-.62-5.69-.62-5.69-.76-5.69-.9-5.69-1.04-5.7-1.54-5.71-6.75-5.84-9.39-6.31-27.01-9.88-36.67-23.15-42.35-37.69-46.13-47.35-49.89-57.06-53.63-66.79-81.94-140.27-109.62-215.32-139.55-286.52-140.51-288.8-143.77-288.72-144.63-286.41L-213.3-102.07C-214.15-99.79-217.35-99.67-218.34-101.9-244.3-159.69-267.08-223.4-292.99-281.63-294-283.88-297.24-283.74-298.06-281.41L-373.71-66.79-386.46-30.61C-390.3-19.82-399.23-12.76-409.63-8.39-410.13-8.18-410.82-8-411.61-7.82-411.63-7.81-411.66-7.8-411.68-7.8-415-6.53-417.99-5.98-420.65-5.79-421.52-5.72-422.35-5.69-423.15-5.69-423.15-5.69-423.66-5.69-423.92-5.68V0H-422.96C-422.84 .03-422.71 .04-422.58 .04H-308.88V-5.64C-309.05-5.65-309.21-5.65-309.38-5.66-310.2-5.7-311-5.75-311.79-5.81-314.46-6.02-316.98-6.39-319.35-6.92-326.35-8.49-332.06-11.49-336.3-16.13-339.32-21.04-339.59-27.99-336.27-37.49L-278.65-201.88C-277.83-204.21-274.58-204.35-273.58-202.1-247.43-143.23-224.99-80.24-199.11-21.37-198.13-19.13-194.92-19.22-194.05-21.5-170.92-82.44-149.82-146.38-125.59-205.95-124.65-208.25-121.38-208.2-120.5-205.88L-68.29-68.11C-66.53-63.43-64.66-58.64-62.98-53.9-54.71-30.51-51.08-8.2-88.37-5.94-88.73-5.89-89.09-5.85-89.46-5.81-89.58-5.8-89.69-5.79-89.81-5.78-90.32-5.73-90.84-5.69-91.38-5.66-91.51-5.65-91.64-5.65-91.78-5.64V.04C-91.78 .04-.86 .03-.77 0Z"/><path transform="matrix(1,0,0,-1,933.91,469.1198)" d="M0 0-.03-.53V.54C0 .36 .01 .18 0 0"/><path transform="matrix(1,0,0,-1,849.5106,269.99623)" d="M0 0C0-4.418-3.582-8-8-8-12.418-8-16-4.418-16 0-16 4.418-12.418 8-8 8-3.582 8 0 4.418 0 0"/></clipPath></defs><g clip-path="url(#hdr-clip)"><rect x="262" y="14" width="884" height="878" fill="url(#hdr-gold)"/></g></svg>
+      <span>Azyl Piękna</span>
+    </a>
+    <div class="top-right">
+      <nav class="nav" aria-label="Główne">
+        <a href="#o-mnie">O mnie</a>
+        <a href="#head-spa">Head spa</a>
+        <a href="#twarz">Twarz</a>
+        <a href="#dlonie-i-stopy">Dłonie i stopy</a>
+        <a href="#prezent">Prezent</a>
+        <a href="#faq">FAQ</a>
+        <a href="#kontakt">Kontakt</a>
+        <span class="nav-ink" aria-hidden="true"></span>
+      </nav>
+      <details class="menu">
+        <summary><i aria-hidden="true"></i>Menu</summary>
+        <ul>
+          <li><a href="#o-mnie">O mnie</a></li>
+          <li><a href="#head-spa">Head spa</a></li>
+          <li><a href="#twarz">Twarz</a></li>
+          <li><a href="#brwi">Brwi i rzęsy</a></li>
+          <li><a href="#dlonie-i-stopy">Dłonie i stopy</a></li>
+          <li><a href="#prezent">Prezent</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#kontakt">Kontakt</a></li>
+        </ul>
+      </details>
+      <a class="btn" href="https://azylpieknajw.booksy.com/" target="_blank" rel="noopener">Umów wizytę<span class="visually-hidden"> w Booksy (otwiera się w nowej karcie)</span></a>
+    </div>
+  </div>
+</header>
+
+<main id="start">
+
+<!-- HERO: ta sama scena co obecna strona; koliber ląduje w sygnecie, potem pojawia się treść -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="mark">
+      <span class="logo-wrap"><img class="logo" src="assets/img/sygnet-zloty.svg" alt="" width="884" height="878"></span>
+<svg class="logo-anim" viewBox="262 14 884 878" aria-hidden="true">
+<defs><linearGradient id="lg" gradientUnits="userSpaceOnUse" x1="76.36170196533203" y1="23.0" x2="935.3572624206544" y2="1212.697998046875">
+ <stop offset="0" stop-color="#BA904D"/><stop offset=".24" stop-color="#F1DEAA"/>
+ <stop offset=".43" stop-color="#C3A064"/><stop offset=".56" stop-color="#F5E5B8"/>
+ <stop offset=".73" stop-color="#D2AE6A"/><stop offset="1" stop-color="#B28A4D"/>
+ </linearGradient><radialGradient id="bgp" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1"><stop offset="0" stop-color="#3a2516"/><stop offset=".38" stop-color="#2A1A0F"/><stop offset=".75" stop-color="#1E130B"/></radialGradient>
+<clipPath id="k0"><path transform="matrix(1,0,0,-1,830.47,237.14002)" d="M0 0C-15.15-12.07-18.27-1.44-30.72 5.73-65.82 25.93-97.74 41.59-146.72 48.6-371.29 80.73-561.02-102.71-546.57-319.11-534.33-502.39-358.03-661.7-143.22-630.32 14.86-607.22 170.95-456.16 150.03-261.11 141.85-184.84 117.89-195.8 63.78-168.71 42.58-158.1 19.487-135.484 9.16-108.96-.54-80.82-2.11-44.67-28.51-33.44L-56.47-21.54-25.11-18.86C-17.02-29.69-4.54-38.84 8.28-44.84 11.075-46.152 12.709-44.226 16.703-43.47 17.927-43.238 19.756-43.085 20.998-43.175 44.87-44.92 53.795-62.839 69.5-79.32 87.48-98.17 105.6-64.25 114.59-54.44 147.49-18.51 181.3-32.72 224.78-14.26 257.77-.26 284.21 23.27 304.53 51.14 301.8 4.56 273.89-20.36 233.28-27.76 202.67-33.34 167.33-31.68 150.43-51.11 129.15-75.58 106.44-128.12 61.28-88 56.33-83.61 49.03-69.99 38.77-79.2 21.48-94.74 36.765-123.124 44.743-133.186 45.679-134.367 52.73-142.35 52.59-141.47 52.27-139.59 46.892-129.963 44.977-126.069 38.886-113.684 34.04-96.57 45.78-85.77 51.409-80.415 56.867-89.929 62.956-94.707 71.554-102.028 82.84-106.67 90.71-115.61 141.62-173.49 177.96-243.36 158.03-355.33 129.39-516.29-27.2-659.08-227.83-644.86-399.41-632.7-549.38-489.15-558.22-314.11-567.6-128.34-435.92 12.8-295.59 50.08-179.8 80.83-71.61 55.12 0 0"/></clipPath><clipPath id="kJ"><path transform="matrix(1,0,0,-1,541,321.49983)" d="M0 0V-5.4C-.18-5.41-.36-5.41-.54-5.42-24.37-6.36-38.4-16.9-38.5-41.55V-324.25C-38.86-381.42-79.65-418.47-125.11-431.03-128.91-432.08-157.25-438.01-158.25-435.1-160.61-428.22-145.12-426.94-140.75-424.93-120.62-415.7-101.98-402.46-93.07-381.42-90.28-374.82-84.37-351-84.31-341.75L-83.97-51.25C-83.96-24.97-88.62-14.26-109.56-7.47-114.28-5.87-118.372-5.463-121.86-5.452-121.86-5.452-122.41-5.45-122.68-5.44V-.04H-121.66C-121.53-.01-121.39 0-121.25 0Z"/><path transform="matrix(1,0,0,-1,845.51,472.07978)" d="M0 0C-.27 .02-.54 .04-.82 .05-1.04 .06-1.24 .1-1.44 .16-1.32 .15-1.21 .14-1.09 .13-.72 .09-.36 .05 0 0"/><path transform="matrix(1,0,0,-1,933.88,466.13978)" d="M0 0V-5.68C-.21-5.69-.62-5.69-.62-5.69-.76-5.69-.9-5.69-1.04-5.7-1.54-5.71-6.75-5.84-9.39-6.31-27.01-9.88-36.67-23.15-42.35-37.69-46.13-47.35-49.89-57.06-53.63-66.79-81.94-140.27-109.62-215.32-139.55-286.52-140.51-288.8-143.77-288.72-144.63-286.41L-213.3-102.07C-214.15-99.79-217.35-99.67-218.34-101.9-244.3-159.69-267.08-223.4-292.99-281.63-294-283.88-297.24-283.74-298.06-281.41L-373.71-66.79-386.46-30.61C-390.3-19.82-399.23-12.76-409.63-8.39-410.13-8.18-410.82-8-411.61-7.82-411.63-7.81-411.66-7.8-411.68-7.8-415-6.53-417.99-5.98-420.65-5.79-421.52-5.72-422.35-5.69-423.15-5.69-423.15-5.69-423.66-5.69-423.92-5.68V0H-422.96C-422.84 .03-422.71 .04-422.58 .04H-308.88V-5.64C-309.05-5.65-309.21-5.65-309.38-5.66-310.2-5.7-311-5.75-311.79-5.81-314.46-6.02-316.98-6.39-319.35-6.92-326.35-8.49-332.06-11.49-336.3-16.13-339.32-21.04-339.59-27.99-336.27-37.49L-278.65-201.88C-277.83-204.21-274.58-204.35-273.58-202.1-247.43-143.23-224.99-80.24-199.11-21.37-198.13-19.13-194.92-19.22-194.05-21.5-170.92-82.44-149.82-146.38-125.59-205.95-124.65-208.25-121.38-208.2-120.5-205.88L-68.29-68.11C-66.53-63.43-64.66-58.64-62.98-53.9-54.71-30.51-51.08-8.2-88.37-5.94-88.73-5.89-89.09-5.85-89.46-5.81-89.58-5.8-89.69-5.79-89.81-5.78-90.32-5.73-90.84-5.69-91.38-5.66-91.51-5.65-91.64-5.65-91.78-5.64V.04C-91.78 .04-.86 .03-.77 0Z"/><path transform="matrix(1,0,0,-1,933.91,469.1198)" d="M0 0-.03-.53V.54C0 .36 .01 .18 0 0"/></clipPath><clipPath id="kT"><path transform="matrix(1,0,0,-1,968.5,409.5)" d="M0 0C14.53-8.87 22.94-25.99 33.85-37.25L54.75-58.3C77.6-80.76 105.936-96.629 108.426-138.709 108.569-142.296 106.883-151.486 105.223-154.358 105.144-154.496 104.936-153.688 104.42-152.25 94.17-121.57 67.12-106.36 47.54-85 26.88-61.82 9.6-34.41 0 0"/><path transform="matrix(1,0,0,-1,996.57,430.47999)" d="M0 0C56.09-34.37 127.05-56.12 139.93-134.02 124.52-108.41 102.53-87.5 79.18-71.2 49.51-51.13 19.68-27.93 0 0"/><path transform="matrix(1,0,0,-1,920.25,344.84999)" d="M0 0C24.62-5.29 33.32-26.41 48.24-41.16 63.74-56.48 88.66-66.62 107-78.02 134.2-94.93 160.83-112.96 176.25-141.65 162.07-129.17 146.23-116.46 130-107.27 98.04-89.16 62.84-76.4 38.12-50.9 24.24-36.58 16.54-12.99 0 0"/><path transform="matrix(1,0,0,-1,1063,500.5)" d="M0 0C20.92-12.98 40.69-29.76 49.88-53.29 59.93-78.98 52.53-103.76 39.54-120.25L39.5-104.63C39.47-92.14 27.1-70.87 23.54-59.68 21.88-54.48 21.93-47.62 20.45-42.25 16.03-26.13 9.69-11.78 0 0"/></clipPath><clipPath id="kH"><path transform="matrix(1,0,0,-1,898.91,273.25)" d="M0 0C5.3-14.53 8.14-30.88 14.59-44.25 13.758-44.178 12.889-43.87 11.962-43.184 7.202-39.422 3.138-34.847 .007-29.65-12.506-8.878-28.333 21.466-58.66 17.87-67.04 16.87-73.38 12.45-81.01 11.75-82.45 11.62-90.02 17.25-89.41 19.18-88.88 20.86-78.21 27.6-76.09 28.71-41.26 46.99-10.4 28.53 0 0"/><path transform="matrix(1,0,0,-1,849.5106,269.99623)" d="M0 0C0-4.418-3.582-8-8-8-12.418-8-16-4.418-16 0-16 4.418-12.418 8-8 8-3.582 8 0 4.418 0 0"/></clipPath>
+<mask id="mRing" maskUnits="userSpaceOnUse" x="252" y="4" width="904" height="898"><path id="pen" d="M857.45 258.29 A352.5 352.5 0 0 0 404.29 798.35 A352.5 352.5 0 0 0 857.92 258.69" pathLength="1" fill="none" stroke="#fff" stroke-width="44"/><path d="M1392.93 284.87 L1389.82 275.36 L1386.60 265.89 L1383.26 256.45 L1379.80 247.06 L1376.22 237.72 L1372.53 228.42 L1368.72 219.17 L1364.80 209.96 L1360.76 200.81 L1356.60 191.70 L1352.34 182.65 L1347.96 173.65 L1343.46 164.71 L1338.86 155.83 L1334.15 147.00 L1329.32 138.24 L1324.39 129.53 L1319.35 120.89 L1314.20 112.31 L1308.94 103.79 L1303.58 95.34 L1298.11 86.96 L1292.53 78.65 L1286.86 70.41 L1281.08 62.24 L1275.20 54.15 L1269.22 46.12 L1263.14 38.18 L1256.96 30.31 L1250.68 22.52 L1244.30 14.80 L1237.83 7.17 L1231.27 -0.38 L1224.61 -7.85 L1217.85 -15.23 L1211.01 -22.53 L1204.07 -29.75 L1197.05 -36.87 L1189.94 -43.91 L1182.73 -50.86 L1175.45 -57.71 L1168.07 -64.48 L1160.62 -71.15 L1153.08 -77.73 L1145.46 -84.22 L1137.75 -90.60 L1129.97 -96.90 L1122.11 -103.09 L1114.18 -109.19 L1106.17 -115.18 L1098.08 -121.08 L1089.92 -126.87 L1081.69 -132.56 L1073.39 -138.15 L1065.02 -143.63 L1056.58 -149.01 L1048.07 -154.28 L1039.50 -159.44 L1030.87 -164.50 L808.78 220.17 L808.98 220.29 L808.99 220.29 L809.43 220.57 L809.43 220.57 L809.87 220.85 L809.87 220.85 L810.31 221.12 L810.31 221.13 L810.75 221.40 L810.75 221.41 L811.19 221.68 L811.19 221.68 L811.63 221.96 L811.63 221.97 L812.07 222.24 L812.07 222.25 L812.51 222.53 L812.51 222.53 L812.94 222.81 L812.95 222.81 L813.38 223.09 L813.38 223.09 L813.82 223.37 L813.82 223.38 L814.25 223.66 L814.25 223.66 L814.68 223.94 L814.69 223.95 L815.12 224.23 L815.12 224.23 L815.55 224.52 L815.55 224.52 L815.98 224.80 L815.98 224.80 L816.41 225.09 L816.42 225.09 L816.84 225.38 L816.85 225.38 L817.27 225.67 L817.28 225.67 L817.70 225.96 L817.71 225.96 L818.13 226.25 L818.13 226.25 L818.56 226.54 L818.56 226.54 L818.99 226.83 L818.99 226.83 L819.41 227.12 L819.41 227.12 L819.84 227.41 L819.84 227.41 L820.26 227.71 L820.26 227.71 L820.69 228.00 L820.69 228.00 L821.11 228.30 L821.11 228.30 L821.53 228.59 L821.53 228.59 L821.95 228.89 L821.96 228.89 L822.37 229.18 L822.38 229.19 L822.79 229.48 L822.80 229.48 L823.21 229.78 L823.22 229.78 L823.63 230.08 L823.63 230.08 L824.05 230.38 L824.05 230.38 L824.47 230.68 L824.47 230.68 L824.88 230.98 L824.89 230.98 L825.30 231.28 L825.30 231.28 L825.71 231.58 L825.72 231.58 L826.13 231.88 L826.13 231.88 L826.54 232.19 L826.54 232.19 L826.96 232.49 L826.96 232.49 L827.37 232.79 L827.37 232.80 L827.78 233.10 L827.78 233.10 L828.19 233.40 L828.19 233.41 L828.60 233.71 L828.60 233.71 L829.01 234.02 L829.01 234.02 L829.42 234.32 L829.42 234.33 L829.82 234.63 L829.83 234.63 L830.23 234.94 L830.23 234.94 L830.64 235.25 L830.64 235.25 L831.04 235.56 L831.04 235.56 L831.44 235.87 L831.51 235.92 L831.56 235.97 L831.62 236.03 L831.67 236.09 L831.72 236.15 L831.77 236.21 L831.82 236.27 L831.86 236.34 L831.89 236.41 L831.93 236.48 L831.96 236.55 L831.99 236.63 L832.01 236.70 L832.03 236.78 L832.04 236.86 L832.06 236.94 L832.07 237.01 L832.07 237.09 L832.07 237.17 L832.07 237.25 L832.06 237.33 L832.05 237.41 L832.03 237.48 L832.01 237.56 L831.99 237.64 L831.97 237.71 L831.94 237.78 L831.90 237.85 L831.87 237.92 L831.82 237.99 L831.78 238.06 L831.73 238.12 L831.68 238.18 L831.63 238.24 L831.58 238.30 L831.52 238.35 L831.46 238.40 L830.85 238.88 L830.83 238.89 L830.24 239.34 L830.22 239.36 L829.63 239.79 L829.61 239.80 L829.04 240.21 L829.02 240.22 L828.46 240.60 L828.43 240.62 L827.89 240.98 L827.86 241.00 L827.33 241.33 L827.30 241.35 L826.77 241.66 L826.74 241.68 L826.23 241.97 L826.20 241.99 L825.69 242.26 L825.66 242.28 L825.16 242.53 L825.13 242.55 L824.64 242.78 L824.60 242.80 L824.13 243.01 L824.09 243.02 L823.62 243.21 L823.58 243.23 L823.12 243.40 L823.07 243.42 L822.62 243.57 L822.57 243.58 L822.13 243.71 L822.08 243.73 L821.65 243.84 L821.59 243.86 L821.17 243.95 L821.11 243.96 L820.69 244.04 L820.64 244.05 L820.22 244.11 L820.16 244.12 L819.76 244.16 L819.70 244.17 L819.30 244.20 L819.24 244.20 L818.85 244.21 L818.78 244.21 L818.40 244.21 L818.33 244.21 L817.95 244.19 L817.89 244.18 L817.51 244.15 L817.45 244.14 L817.08 244.10 L817.02 244.09 L816.65 244.02 L816.59 244.01 L816.23 243.94 L816.17 243.92 L815.81 243.83 L815.75 243.82 L815.40 243.72 L815.34 243.70 L814.99 243.59 L814.94 243.57 L814.59 243.44 L814.54 243.43 L814.20 243.29 L814.15 243.27 L813.81 243.12 L813.76 243.10 L813.42 242.94 L813.38 242.92 L813.04 242.75 L813.00 242.73 L812.66 242.55 L812.63 242.53 L812.29 242.34 L812.26 242.33 L811.92 242.12 L811.89 242.11 L811.55 241.90 L811.53 241.88 L811.19 241.67 L811.17 241.65 L810.83 241.43 L810.81 241.41 L810.47 241.18 L810.45 241.17 L810.11 240.92 L810.09 240.91 L809.75 240.67 L809.74 240.66 L809.39 240.40 L809.38 240.39 L809.03 240.13 L809.02 240.12 L808.68 239.86 L808.67 239.85 L808.32 239.58 L808.31 239.57 L807.95 239.29 L807.95 239.29 L807.59 239.01 L807.59 239.01 L807.23 238.72 L807.23 238.72 L806.86 238.43 L806.49 238.13 L806.12 237.84 L805.74 237.54 L805.36 237.24 L804.98 236.94 L804.59 236.63 L804.19 236.33 L803.79 236.03 L803.39 235.73 L802.98 235.43 L802.56 235.13 L802.14 234.83 L801.70 234.53 L801.27 234.23 L800.83 233.95 L630.87 528.32 L950.23 430.68 L950.06 430.33 L949.89 429.97 L949.73 429.62 L949.57 429.26 L949.42 428.90 L949.27 428.54 L949.13 428.18 L949.00 427.81 L948.86 427.45 L948.74 427.08 L948.61 426.71 L948.50 426.34 L948.38 425.97 L948.27 425.60 L948.17 425.22 L948.07 424.85 L947.98 424.47 L947.89 424.09 L947.80 423.71 L947.72 423.33 L947.64 422.94 L947.57 422.56 L947.51 422.17 L947.44 421.78 L947.39 421.39 L947.33 421.00 L947.28 420.60 L947.24 420.21 L947.20 419.81 L947.16 419.41 L947.13 419.01 L947.10 418.61 L947.08 418.20 L947.06 417.80 L947.04 417.39 L947.03 416.98 L947.02 416.57 L947.02 416.16 L947.02 415.74 L947.03 415.33 L947.03 414.91 L947.05 414.49 L947.06 414.07 L947.08 413.64 L947.10 413.22 L947.13 412.79 L947.16 412.36 L947.20 411.93 L947.23 411.50 L947.27 411.07 L947.32 410.63 L947.37 410.20 L947.42 409.76 L947.47 409.32 L947.53 408.88 L947.59 408.43 L947.65 407.99 L947.72 407.54 L947.79 407.09 L947.86 406.64 L947.94 406.19 L948.02 405.73 L948.10 405.28 L948.18 404.82 L948.27 404.36 L948.36 403.90 L948.45 403.43 L948.55 402.97 L948.65 402.50 L948.75 402.03 L948.85 401.56 L948.96 401.09 L949.07 400.62 L949.18 400.14 L949.30 399.67 L949.42 399.19 L949.54 398.71 L949.66 398.22 L949.79 397.74 L949.92 397.25 L950.06 396.76 L950.20 396.27 L950.34 395.77 L950.49 395.27 L950.65 394.77 L950.81 394.27 L950.99 393.76 L951.17 393.24 L951.38 392.71 L951.66 392.15 L954.42 390.98 L954.65 391.33 L954.87 391.68 L955.10 392.03 L955.33 392.37 L955.56 392.72 L955.78 393.07 L956.01 393.42 L956.24 393.77 L956.46 394.12 L956.69 394.47 L956.91 394.82 L957.13 395.17 L957.36 395.53 L957.58 395.88 L957.80 396.23 L958.03 396.58 L958.25 396.94 L958.47 397.29 L958.69 397.64 L958.91 398.00 L959.13 398.35 L959.35 398.71 L959.57 399.06 L959.78 399.42 L960.00 399.78 L960.22 400.13 L960.44 400.49 L960.65 400.85 L960.87 401.20 L961.08 401.56 L961.30 401.92 L961.51 402.28 L961.73 402.64 L961.94 403.00 L962.15 403.36 L962.37 403.72 L962.58 404.08 L962.79 404.44 L963.00 404.80 L963.21 405.16 L963.42 405.53 L963.63 405.89 L963.84 406.25 L964.05 406.61 L964.25 406.98 L964.46 407.34 L964.67 407.71 L964.87 408.07 L965.08 408.44 L965.28 408.80 L965.49 409.17 L965.69 409.53 L965.89 409.90 L966.10 410.27 L966.30 410.64 L966.50 411.00 L966.70 411.37 L966.90 411.74 L967.10 412.11 L967.30 412.48 L967.50 412.85 L967.70 413.22 L967.90 413.59 L968.09 413.96 L968.29 414.33 L968.49 414.70 L968.68 415.07 L968.88 415.44 L969.07 415.82 L969.27 416.19 L969.46 416.56 L969.65 416.93 L969.84 417.31 L970.03 417.68 L970.23 418.06 L970.42 418.43 L970.61 418.81 L970.79 419.18 L970.98 419.56 L971.17 419.93 L971.36 420.31 L971.54 420.69 L971.73 421.07 L971.92 421.44 L972.10 421.82 L972.28 422.20 L972.47 422.58 L972.65 422.96 L972.83 423.34 L973.02 423.72 L1395.91 294.42Z" fill="#000"/></mask>
+<mask id="mBody" maskUnits="userSpaceOnUse" x="252" y="4" width="904" height="898"><rect x="252" y="4" width="904" height="898" fill="#fff"/><circle cx="630.87" cy="528.32" r="352.5" fill="none" stroke="#000" stroke-width="44"/><path d="M1392.93 284.87 L1389.82 275.36 L1386.60 265.89 L1383.26 256.45 L1379.80 247.06 L1376.22 237.72 L1372.53 228.42 L1368.72 219.17 L1364.80 209.96 L1360.76 200.81 L1356.60 191.70 L1352.34 182.65 L1347.96 173.65 L1343.46 164.71 L1338.86 155.83 L1334.15 147.00 L1329.32 138.24 L1324.39 129.53 L1319.35 120.89 L1314.20 112.31 L1308.94 103.79 L1303.58 95.34 L1298.11 86.96 L1292.53 78.65 L1286.86 70.41 L1281.08 62.24 L1275.20 54.15 L1269.22 46.12 L1263.14 38.18 L1256.96 30.31 L1250.68 22.52 L1244.30 14.80 L1237.83 7.17 L1231.27 -0.38 L1224.61 -7.85 L1217.85 -15.23 L1211.01 -22.53 L1204.07 -29.75 L1197.05 -36.87 L1189.94 -43.91 L1182.73 -50.86 L1175.45 -57.71 L1168.07 -64.48 L1160.62 -71.15 L1153.08 -77.73 L1145.46 -84.22 L1137.75 -90.60 L1129.97 -96.90 L1122.11 -103.09 L1114.18 -109.19 L1106.17 -115.18 L1098.08 -121.08 L1089.92 -126.87 L1081.69 -132.56 L1073.39 -138.15 L1065.02 -143.63 L1056.58 -149.01 L1048.07 -154.28 L1039.50 -159.44 L1030.87 -164.50 L808.78 220.17 L808.98 220.29 L808.99 220.29 L809.43 220.57 L809.43 220.57 L809.87 220.85 L809.87 220.85 L810.31 221.12 L810.31 221.13 L810.75 221.40 L810.75 221.41 L811.19 221.68 L811.19 221.68 L811.63 221.96 L811.63 221.97 L812.07 222.24 L812.07 222.25 L812.51 222.53 L812.51 222.53 L812.94 222.81 L812.95 222.81 L813.38 223.09 L813.38 223.09 L813.82 223.37 L813.82 223.38 L814.25 223.66 L814.25 223.66 L814.68 223.94 L814.69 223.95 L815.12 224.23 L815.12 224.23 L815.55 224.52 L815.55 224.52 L815.98 224.80 L815.98 224.80 L816.41 225.09 L816.42 225.09 L816.84 225.38 L816.85 225.38 L817.27 225.67 L817.28 225.67 L817.70 225.96 L817.71 225.96 L818.13 226.25 L818.13 226.25 L818.56 226.54 L818.56 226.54 L818.99 226.83 L818.99 226.83 L819.41 227.12 L819.41 227.12 L819.84 227.41 L819.84 227.41 L820.26 227.71 L820.26 227.71 L820.69 228.00 L820.69 228.00 L821.11 228.30 L821.11 228.30 L821.53 228.59 L821.53 228.59 L821.95 228.89 L821.96 228.89 L822.37 229.18 L822.38 229.19 L822.79 229.48 L822.80 229.48 L823.21 229.78 L823.22 229.78 L823.63 230.08 L823.63 230.08 L824.05 230.38 L824.05 230.38 L824.47 230.68 L824.47 230.68 L824.88 230.98 L824.89 230.98 L825.30 231.28 L825.30 231.28 L825.71 231.58 L825.72 231.58 L826.13 231.88 L826.13 231.88 L826.54 232.19 L826.54 232.19 L826.96 232.49 L826.96 232.49 L827.37 232.79 L827.37 232.80 L827.78 233.10 L827.78 233.10 L828.19 233.40 L828.19 233.41 L828.60 233.71 L828.60 233.71 L829.01 234.02 L829.01 234.02 L829.42 234.32 L829.42 234.33 L829.82 234.63 L829.83 234.63 L830.23 234.94 L830.23 234.94 L830.64 235.25 L830.64 235.25 L831.04 235.56 L831.04 235.56 L831.44 235.87 L831.51 235.92 L831.56 235.97 L831.62 236.03 L831.67 236.09 L831.72 236.15 L831.77 236.21 L831.82 236.27 L831.86 236.34 L831.89 236.41 L831.93 236.48 L831.96 236.55 L831.99 236.63 L832.01 236.70 L832.03 236.78 L832.04 236.86 L832.06 236.94 L832.07 237.01 L832.07 237.09 L832.07 237.17 L832.07 237.25 L832.06 237.33 L832.05 237.41 L832.03 237.48 L832.01 237.56 L831.99 237.64 L831.97 237.71 L831.94 237.78 L831.90 237.85 L831.87 237.92 L831.82 237.99 L831.78 238.06 L831.73 238.12 L831.68 238.18 L831.63 238.24 L831.58 238.30 L831.52 238.35 L831.46 238.40 L830.85 238.88 L830.83 238.89 L830.24 239.34 L830.22 239.36 L829.63 239.79 L829.61 239.80 L829.04 240.21 L829.02 240.22 L828.46 240.60 L828.43 240.62 L827.89 240.98 L827.86 241.00 L827.33 241.33 L827.30 241.35 L826.77 241.66 L826.74 241.68 L826.23 241.97 L826.20 241.99 L825.69 242.26 L825.66 242.28 L825.16 242.53 L825.13 242.55 L824.64 242.78 L824.60 242.80 L824.13 243.01 L824.09 243.02 L823.62 243.21 L823.58 243.23 L823.12 243.40 L823.07 243.42 L822.62 243.57 L822.57 243.58 L822.13 243.71 L822.08 243.73 L821.65 243.84 L821.59 243.86 L821.17 243.95 L821.11 243.96 L820.69 244.04 L820.64 244.05 L820.22 244.11 L820.16 244.12 L819.76 244.16 L819.70 244.17 L819.30 244.20 L819.24 244.20 L818.85 244.21 L818.78 244.21 L818.40 244.21 L818.33 244.21 L817.95 244.19 L817.89 244.18 L817.51 244.15 L817.45 244.14 L817.08 244.10 L817.02 244.09 L816.65 244.02 L816.59 244.01 L816.23 243.94 L816.17 243.92 L815.81 243.83 L815.75 243.82 L815.40 243.72 L815.34 243.70 L814.99 243.59 L814.94 243.57 L814.59 243.44 L814.54 243.43 L814.20 243.29 L814.15 243.27 L813.81 243.12 L813.76 243.10 L813.42 242.94 L813.38 242.92 L813.04 242.75 L813.00 242.73 L812.66 242.55 L812.63 242.53 L812.29 242.34 L812.26 242.33 L811.92 242.12 L811.89 242.11 L811.55 241.90 L811.53 241.88 L811.19 241.67 L811.17 241.65 L810.83 241.43 L810.81 241.41 L810.47 241.18 L810.45 241.17 L810.11 240.92 L810.09 240.91 L809.75 240.67 L809.74 240.66 L809.39 240.40 L809.38 240.39 L809.03 240.13 L809.02 240.12 L808.68 239.86 L808.67 239.85 L808.32 239.58 L808.31 239.57 L807.95 239.29 L807.95 239.29 L807.59 239.01 L807.59 239.01 L807.23 238.72 L807.23 238.72 L806.86 238.43 L806.49 238.13 L806.12 237.84 L805.74 237.54 L805.36 237.24 L804.98 236.94 L804.59 236.63 L804.19 236.33 L803.79 236.03 L803.39 235.73 L802.98 235.43 L802.56 235.13 L802.14 234.83 L801.70 234.53 L801.27 234.23 L800.83 233.95 L630.87 528.32 L950.23 430.68 L951.04 431.18 L951.84 431.69 L952.63 432.20 L953.41 432.71 L954.17 433.23 L954.93 433.76 L955.67 434.30 L956.40 434.84 L957.11 435.39 L957.81 435.94 L958.50 436.50 L959.17 437.07 L959.83 437.64 L960.48 438.22 L961.11 438.80 L961.73 439.39 L962.33 439.99 L962.93 440.59 L963.51 441.19 L964.07 441.80 L964.63 442.42 L965.17 443.04 L965.71 443.66 L966.23 444.29 L966.74 444.92 L967.24 445.56 L967.73 446.20 L968.21 446.85 L968.68 447.50 L969.14 448.15 L969.60 448.80 L970.04 449.46 L970.48 450.12 L970.91 450.79 L971.34 451.45 L971.76 452.12 L972.17 452.79 L972.57 453.47 L972.97 454.15 L973.37 454.83 L973.76 455.51 L974.14 456.19 L974.52 456.88 L974.90 457.56 L975.27 458.25 L975.64 458.94 L976.00 459.63 L976.36 460.33 L976.72 461.02 L977.07 461.72 L977.43 462.42 L977.78 463.12 L978.13 463.82 L978.47 464.52 L978.82 465.23 L979.16 465.93 L979.50 466.64 L979.84 467.35 L980.18 468.05 L980.51 468.76 L980.85 469.47 L981.18 470.19 L981.52 470.90 L981.85 471.61 L982.19 472.33 L982.52 473.04 L982.85 473.76 L983.19 474.48 L983.52 475.20 L983.85 475.92 L984.18 476.64 L984.52 477.36 L984.85 478.08 L985.18 478.80 L985.52 479.53 L985.85 480.25 L986.19 480.98 L986.52 481.71 L986.86 482.44 L987.20 483.17 L987.54 483.89 L987.88 484.63 L988.22 485.36 L988.56 486.09 L988.91 486.82 L989.26 487.56 L989.62 488.29 L989.98 489.03 L990.35 489.76 L990.77 490.49 L993.75 490.18 L993.63 489.41 L993.50 488.64 L993.37 487.87 L993.24 487.10 L993.10 486.34 L992.97 485.57 L992.83 484.80 L992.69 484.04 L992.54 483.27 L992.40 482.51 L992.25 481.74 L992.10 480.98 L991.94 480.21 L991.79 479.45 L991.63 478.69 L991.47 477.93 L991.31 477.16 L991.14 476.40 L990.97 475.64 L990.80 474.88 L990.63 474.13 L990.46 473.37 L990.28 472.61 L990.10 471.85 L989.92 471.10 L989.73 470.34 L989.55 469.58 L989.36 468.83 L989.16 468.08 L988.97 467.32 L988.77 466.57 L988.57 465.82 L988.37 465.07 L988.17 464.32 L987.96 463.57 L987.75 462.82 L987.54 462.07 L987.33 461.32 L987.11 460.58 L986.89 459.83 L986.67 459.09 L986.45 458.34 L986.22 457.60 L986.00 456.86 L985.77 456.12 L985.53 455.37 L985.30 454.63 L985.06 453.90 L984.82 453.16 L984.58 452.42 L984.33 451.68 L984.09 450.95 L983.84 450.21 L983.59 449.48 L983.33 448.75 L983.08 448.01 L982.82 447.28 L982.56 446.55 L982.29 445.82 L982.03 445.09 L981.76 444.37 L981.49 443.64 L981.22 442.91 L980.94 442.19 L980.66 441.47 L980.39 440.74 L980.10 440.02 L979.82 439.30 L979.53 438.58 L979.24 437.86 L978.95 437.15 L978.66 436.43 L978.37 435.71 L978.07 435.00 L977.77 434.29 L977.47 433.57 L977.16 432.86 L976.86 432.15 L976.55 431.44 L976.24 430.74 L975.93 430.03 L975.61 429.32 L975.29 428.62 L974.97 427.91 L974.65 427.21 L974.33 426.51 L974.00 425.81 L973.68 425.11 L973.35 424.41 L973.02 423.72 L973.02 423.72 L1395.91 294.42Z" fill="#fff"/><path d="M921.00 318.40 L921.27 318.40 L921.53 318.41 L921.79 318.43 L922.06 318.45 L922.32 318.48 L922.58 318.52 L922.85 318.56 L923.11 318.61 L923.37 318.66 L923.62 318.72 L923.88 318.79 L924.14 318.87 L924.39 318.95 L924.64 319.03 L924.89 319.12 L925.13 319.22 L925.38 319.33 L925.62 319.44 L925.86 319.55 L926.09 319.68 L926.32 319.80 L926.55 319.94 L926.78 320.08 L927.00 320.22 L927.22 320.37 L927.43 320.53 L927.64 320.69 L927.85 320.85 L928.05 321.02 L928.25 321.20 L928.45 321.38 L928.64 321.56 L928.82 321.75 L929.00 321.95 L929.18 322.15 L929.35 322.35 L929.51 322.56 L929.67 322.77 L929.83 322.98 L929.98 323.20 L930.12 323.42 L930.26 323.65 L930.40 323.88 L930.52 324.11 L930.65 324.34 L930.76 324.58 L930.87 324.82 L930.98 325.07 L931.08 325.31 L931.17 325.56 L931.25 325.81 L931.33 326.06 L931.41 326.32 L931.48 326.58 L931.54 326.83 L931.59 327.09 L931.64 327.35 L931.68 327.62 L931.72 327.88 L931.75 328.14 L931.77 328.41 L931.79 328.67 L931.80 328.93 L931.80 329.20 L931.80 329.47 L931.79 329.73 L931.77 329.99 L931.75 330.26 L931.72 330.52 L931.68 330.78 L931.64 331.05 L931.59 331.31 L931.54 331.57 L931.48 331.82 L931.41 332.08 L931.33 332.34 L931.25 332.59 L931.17 332.84 L931.08 333.09 L930.98 333.33 L930.87 333.58 L930.76 333.82 L930.65 334.06 L930.52 334.29 L930.40 334.52 L930.26 334.75 L930.12 334.98 L929.98 335.20 L929.83 335.42 L929.67 335.63 L929.51 335.84 L929.35 336.05 L929.18 336.25 L929.00 336.45 L928.82 336.65 L928.64 336.84 L928.45 337.02 L928.25 337.20 L928.05 337.38 L927.85 337.55 L927.64 337.71 L927.43 337.87 L927.22 338.03 L927.00 338.18 L926.78 338.32 L926.55 338.46 L926.32 338.60 L926.09 338.72 L925.86 338.85 L925.62 338.96 L925.38 339.07 L925.13 339.18 L924.89 339.28 L924.64 339.37 L924.39 339.45 L924.14 339.53 L923.88 339.61 L923.62 339.68 L923.37 339.74 L923.11 339.79 L922.85 339.84 L922.58 339.88 L922.32 339.92 L922.06 339.95 L921.79 339.97 L921.53 339.99 L921.27 340.00 L921.00 340.00 L921.00 341.50 L975.00 345.00 L1200.00 345.00 L1200.00 150.00 L921.00 150.00Z" fill="#000"/></mask>
+</defs>
+<g mask="url(#mRing)"><g clip-path="url(#k0)"><rect x="262" y="14" width="884" height="878" fill="url(#lg)"/></g></g>
+<g id="jw"><g clip-path="url(#kJ)"><rect x="262" y="14" width="884" height="878" fill="url(#lg)"/></g></g>
+<g id="bird">
+<g id="tail"><g clip-path="url(#kT)"><rect x="262" y="14" width="884" height="878" fill="url(#lg)"/></g></g>
+<g id="wl"><path class="feather" d="M921.10 339.71L924.45 339.72L927.70 339.37L930.85 338.67L933.91 337.66L936.88 336.36L940.11 334.57L943.25 332.47L946.61 329.82L952.40 324.35L958.46 317.49L963.92 310.54L976.01 294.26L981.57 287.50L984.07 285.03L987.18 282.52L990.12 280.55L993.71 278.57L998.01 276.63L1003.09 274.80L1008.99 273.13L1015.17 271.76L1026.95 269.83L1042.63 267.82L1058.30 265.82L1066.08 264.45L1073.45 262.73L1082.07 260.04L1089.68 256.93L1096.81 253.24L1103.42 248.97L1107.13 246.12L1110.26 243.40L1113.58 240.14L1116.36 237.06L1119.27 233.38L1121.68 229.93L1123.90 226.29L1125.94 222.48L1127.78 218.48L1129.44 214.31L1130.89 209.94L1132.14 205.40L1133.19 200.66L1134.02 195.74L1135.00 186.00L1127.84 195.33L1120.19 204.27L1112.49 212.37L1104.34 220.05L1095.75 227.26L1086.72 233.96L1077.75 239.82L1068.38 245.15L1060.81 248.92L1052.90 252.37L1045.38 255.12L1037.50 257.47L1030.90 259.07L1023.39 260.58L1008.45 263.01L993.51 265.44L986.78 266.92L980.62 268.63L974.55 270.78L969.01 273.24L963.52 276.23L958.53 279.51L952.22 284.53L945.95 290.62L942.81 294.26L935.29 304.16L931.37 308.98L926.07 314.60L923.46 316.87L921.00 318.68L921.00 319.70L918.94 319.93L915.65 321.35L914.12 322.65L912.97 324.12L911.91 326.44L911.50 328.97L911.78 331.51L912.62 333.68L913.81 335.41L915.53 336.97L918.24 338.29L921.00 338.70L921.10 339.71Z" fill="url(#lg)" stroke="url(#bgp)" stroke-width="0" data-stroke="7" stroke-linejoin="round" stroke-linecap="round" paint-order="stroke" data-joint="921 329.2"/><path class="feather" d="M1132.02 234.00C1130.05 241.11 1127.43 247.98 1124.22 254.44C1121.02 260.90 1117.23 266.95 1112.92 272.44C1108.60 277.94 1103.77 282.87 1098.47 287.08C1093.17 291.29 1087.41 294.78 1081.25 297.39C1075.10 300.00 1069.08 301.26 1063.16 301.64C1057.23 302.03 1051.41 301.53 1045.66 300.62C1039.92 299.72 1034.24 298.40 1028.62 297.15C1022.99 295.90 1017.41 294.70 1011.85 294.04C1006.29 293.38 1000.75 293.24 995.20 294.11C989.65 294.98 984.10 296.84 978.51 300.18C980.23 295.21 988.55 288.20 993.25 285.61C998.53 282.71 1004.03 280.61 1009.68 279.03C1015.34 277.46 1021.16 276.40 1027.08 275.60C1033.00 274.79 1039.01 274.23 1045.06 273.63C1051.11 273.04 1057.19 272.41 1063.24 271.47C1069.29 270.54 1075.32 269.29 1081.25 267.45C1088.04 265.34 1094.39 262.45 1100.36 259.02C1106.34 255.59 1111.93 251.62 1117.19 247.37C1122.45 243.11 1127.37 238.57 1132.02 234.00Z" fill="url(#lg)" stroke="url(#bgp)" stroke-width="0" data-stroke="7" stroke-linejoin="round" stroke-linecap="round" paint-order="stroke"/><path class="feather" d="M1110.50 290.00C1109.33 294.55 1107.40 299.21 1104.82 303.71C1102.24 308.22 1099.01 312.57 1095.22 316.53C1091.44 320.49 1087.11 324.04 1082.34 326.95C1077.57 329.86 1072.36 332.12 1066.80 333.48C1061.25 334.84 1055.36 335.30 1049.24 334.61C1043.53 333.97 1038.07 332.34 1032.72 330.27C1027.38 328.20 1022.16 325.69 1016.91 323.26C1011.67 320.83 1006.40 318.49 1000.98 316.76C995.56 315.04 989.99 313.94 984.12 313.98C978.25 314.03 972.09 315.23 965.50 318.12C968.36 313.37 972.67 309.32 978.00 306.23C983.32 303.15 989.67 301.01 996.60 300.07C1003.53 299.12 1011.06 299.37 1018.75 301.06L1030.25 303.74L1041.75 306.41C1048.69 308.03 1055.50 308.59 1062.03 308.33C1068.57 308.07 1074.84 306.99 1080.73 305.31C1086.62 303.63 1092.13 301.37 1097.13 298.74C1102.13 296.11 1106.63 293.12 1110.50 290.00Z" fill="url(#lg)" stroke="url(#bgp)" stroke-width="0" data-stroke="7" stroke-linejoin="round" stroke-linecap="round" paint-order="stroke"/><path class="feather" d="M1007.25 325.07C1012.47 327.12 1017.56 329.73 1022.89 332.27C1028.21 334.81 1033.78 337.28 1039.97 339.04C1046.15 340.81 1052.95 341.87 1060.75 341.60C1067.63 341.36 1074.83 338.85 1080.54 337.38C1079.13 341.15 1076.45 345.14 1072.83 348.85C1069.22 352.56 1064.69 356.00 1059.60 358.66C1054.51 361.32 1048.86 363.22 1043.01 363.85C1037.17 364.49 1031.12 363.87 1025.25 361.49C1020.57 359.60 1016.34 357.10 1012.28 354.35C1008.22 351.60 1004.33 348.59 1000.33 345.68C996.33 342.76 992.23 339.94 987.74 337.56C983.26 335.17 978.39 333.23 972.86 332.07C967.33 330.91 961.14 330.54 954.02 331.30C958.07 326.84 963.20 323.83 968.96 322.07C974.73 320.31 981.11 319.81 987.65 320.37C994.18 320.93 1000.87 322.56 1007.25 325.07Z" fill="url(#lg)" stroke="url(#bgp)" stroke-width="0" data-stroke="7" stroke-linejoin="round" stroke-linecap="round" paint-order="stroke"/><path class="feather" d="M986.75 343.63C991.23 346.38 995.54 349.65 999.97 352.97C1004.41 356.29 1008.97 359.66 1013.92 362.61C1018.88 365.56 1024.24 368.09 1030.29 369.73C1036.33 371.37 1043.06 372.11 1050.75 371.49L1051.21 371.50C1047.56 375.88 1043.13 379.41 1038.26 381.96C1033.39 384.51 1028.09 386.09 1022.71 386.59C1017.33 387.08 1011.87 386.49 1006.67 384.70C1001.48 382.91 996.56 379.92 992.25 375.62C988.69 372.06 985.44 368.21 982.17 364.40C978.89 360.59 975.58 356.82 971.89 353.43C968.21 350.04 964.14 347.04 959.34 344.75C954.53 342.46 949.00 340.90 942.39 340.39C946.44 337.26 951.53 335.85 956.91 335.60C962.30 335.35 967.97 336.26 973.19 337.78C978.42 339.31 983.18 341.44 986.75 343.63Z" fill="url(#lg)" stroke="url(#bgp)" stroke-width="0" data-stroke="7" stroke-linejoin="round" stroke-linecap="round" paint-order="stroke"/><path class="feather" d="M931.50 344.00C939.61 343.51 946.31 344.56 952.04 346.62C957.76 348.68 962.51 351.77 966.69 355.37C970.87 358.98 974.48 363.11 977.96 367.26C981.43 371.40 984.76 375.57 988.36 379.25C991.96 382.94 995.89 386.07 1000.30 388.68C1004.72 391.29 1009.62 393.38 1015.18 394.98C1008.20 397.82 1002.03 398.65 996.50 398.02C990.97 397.40 986.07 395.32 981.65 392.35C977.22 389.38 973.26 385.51 969.61 381.30C965.95 377.10 962.60 372.56 959.37 368.24C956.15 363.92 953.05 359.83 949.92 356.51C947.54 353.99 944.41 351.94 941.14 349.99C937.87 348.03 934.45 346.16 931.50 344.00Z" fill="url(#lg)" stroke="url(#bgp)" stroke-width="0" data-stroke="7" stroke-linejoin="round" stroke-linecap="round" paint-order="stroke"/></g>
+<g mask="url(#mBody)"><g clip-path="url(#k0)"><rect x="262" y="14" width="884" height="878" fill="url(#lg)"/></g></g><g clip-path="url(#kH)"><rect x="262" y="14" width="884" height="878" fill="url(#lg)"/></g>
+<g id="wu"><path class="feather" d="M1013.50 23.00C1016.69 26.17 1019.61 30.37 1022.12 35.27C1024.63 40.16 1026.71 45.75 1028.22 51.69C1029.72 57.62 1030.65 63.91 1030.84 70.20C1031.03 76.49 1030.48 82.79 1029.03 88.75C1027.49 95.09 1025.43 101.08 1022.94 106.78C1020.45 112.49 1017.53 117.91 1014.30 123.12C1011.07 128.33 1007.51 133.33 1003.75 138.17C999.98 143.02 995.99 147.72 991.90 152.34C987.80 156.96 983.60 161.50 979.38 166.02C975.17 170.55 970.95 175.06 966.83 179.63C962.71 184.20 958.68 188.83 954.86 193.57C951.03 198.32 947.41 203.19 944.10 208.25C940.78 213.31 937.77 218.56 935.17 224.07C932.57 229.58 930.39 235.34 928.71 241.43C927.04 247.52 925.88 253.94 925.34 260.75C924.88 266.51 925.18 273.70 925.35 280.98C925.51 288.25 925.55 295.62 924.56 301.74C923.57 307.87 921.56 312.74 917.64 315.03C918.88 310.01 919.09 304.76 918.79 299.42C918.49 294.08 917.67 288.64 916.87 283.24C916.06 277.83 915.27 272.46 915.01 267.25C914.62 259.30 914.92 251.95 915.78 245.11C916.64 238.27 918.07 231.92 919.93 225.98C921.78 220.03 924.07 214.48 926.65 209.23C929.23 203.98 932.11 199.02 935.15 194.25C938.42 189.12 941.82 184.02 945.29 178.90C948.77 173.78 952.32 168.64 955.89 163.47C959.46 158.30 963.05 153.09 966.60 147.82C970.15 142.54 973.66 137.20 977.07 131.77C980.49 126.33 983.82 120.80 986.99 115.15C990.16 109.49 993.18 103.72 996.00 97.80C998.81 91.88 1001.42 85.80 1003.76 79.55C1006.10 73.31 1008.18 66.88 1009.94 60.25C1010.58 57.85 1011.47 53.55 1012.20 49.20C1012.93 44.85 1013.50 40.45 1013.50 37.87Z" fill="url(#lg)" stroke="url(#bgp)" stroke-width="0" data-stroke="8" stroke-linejoin="round" stroke-linecap="round" paint-order="stroke"/><path class="feather" d="M1046.12 71.50C1049.93 78.69 1052.63 85.62 1054.38 92.30C1056.12 98.98 1056.90 105.41 1056.85 111.59C1056.81 117.78 1055.94 123.71 1054.39 129.41C1052.84 135.12 1050.61 140.58 1047.83 145.81C1045.05 151.04 1041.73 156.05 1038.00 160.83C1034.28 165.61 1030.15 170.16 1025.75 174.51C1021.36 178.85 1016.70 182.97 1011.91 186.89C1007.13 190.81 1002.22 194.52 997.32 198.03C992.43 201.53 987.55 204.84 982.82 207.95C978.10 211.07 973.53 213.99 969.25 216.72C964.88 219.66 960.73 223.02 956.84 226.75C952.94 230.48 949.30 234.59 945.96 239.04C942.62 243.49 939.58 248.28 936.88 253.38C934.18 258.48 931.83 263.88 929.86 269.56C929.86 261.98 931.13 254.41 933.23 247.14C935.32 239.88 938.23 232.93 941.49 226.60C944.74 220.26 948.35 214.55 951.84 209.75C955.53 204.86 959.41 200.15 963.43 195.56C967.44 190.97 971.58 186.49 975.78 182.06C979.97 177.63 984.22 173.25 988.44 168.84C992.67 164.43 996.87 159.99 1000.98 155.46C1005.09 150.93 1009.10 146.30 1012.94 141.51C1016.78 136.72 1020.46 131.76 1023.88 126.56C1027.31 121.36 1030.49 115.93 1033.36 110.19C1036.22 104.45 1038.77 98.40 1040.92 91.98C1043.07 85.55 1044.83 78.75 1046.12 71.50Z" fill="url(#lg)" stroke="url(#bgp)" stroke-width="0" data-stroke="8" stroke-linejoin="round" stroke-linecap="round" paint-order="stroke"/><path class="feather" d="M1066.03 128.33C1068.79 134.83 1070.47 141.37 1071.22 147.78C1071.98 154.19 1071.81 160.49 1070.87 166.52C1069.93 172.55 1068.22 178.31 1065.89 183.65C1063.57 189.00 1060.63 193.93 1057.24 198.30C1053.84 202.67 1049.99 206.48 1045.83 209.58C1040.75 213.37 1035.51 216.55 1030.18 219.35C1024.86 222.15 1019.44 224.56 1014.02 226.79C1008.59 229.01 1003.15 231.06 997.76 233.14C992.38 235.22 987.06 237.33 981.86 239.68C976.67 242.02 971.61 244.61 966.75 247.65C961.89 250.69 957.23 254.17 952.85 258.32C948.46 262.47 944.36 267.27 940.60 272.95C938.42 276.24 936.56 280.13 934.80 284.08C933.04 288.04 931.38 292.05 929.61 295.58C929.68 288.67 930.84 281.93 932.73 275.55C934.63 269.17 937.25 263.14 940.26 257.66C943.27 252.17 946.65 247.23 950.07 243.02C953.87 238.42 958.19 234.23 962.85 230.30C967.50 226.38 972.50 222.73 977.65 219.23C982.81 215.73 988.11 212.37 993.39 209.03C998.67 205.69 1003.92 202.36 1008.96 198.93C1013.99 195.49 1018.82 191.94 1023.25 188.15C1027.80 184.15 1032.24 180.03 1036.46 175.68C1040.68 171.34 1044.69 166.78 1048.39 161.91C1052.08 157.05 1055.47 151.88 1058.44 146.31C1061.41 140.74 1063.98 134.78 1066.03 128.33Z" fill="url(#lg)" stroke="url(#bgp)" stroke-width="0" data-stroke="8" stroke-linejoin="round" stroke-linecap="round" paint-order="stroke"/><path class="feather" d="M1074.20 188.56C1076.12 188.56 1074.39 205.48 1074.00 207.38C1072.42 215.08 1070.24 221.50 1067.53 226.87C1064.83 232.24 1061.61 236.56 1057.97 240.07C1054.34 243.59 1050.29 246.29 1045.92 248.41C1041.55 250.54 1036.86 252.09 1031.96 253.30C1027.05 254.51 1021.92 255.38 1016.68 256.15C1011.43 256.92 1006.07 257.58 1000.68 258.37C995.29 259.17 989.88 260.09 984.55 261.39C979.21 262.68 973.95 264.34 968.87 266.60C963.79 268.87 958.88 271.73 954.25 275.44C950.05 278.81 946.49 282.78 943.11 286.94C939.73 291.09 936.52 295.43 933.00 299.50C935.26 292.99 938.09 287.01 941.42 281.54C944.76 276.07 948.61 271.10 952.91 266.64C957.21 262.17 961.97 258.19 967.13 254.70C972.29 251.20 977.85 248.19 983.75 245.63C990.18 242.84 996.94 240.43 1003.72 238.00C1010.49 235.58 1017.28 233.15 1023.75 230.33C1028.81 228.13 1033.77 225.58 1038.55 222.71C1043.34 219.84 1047.94 216.64 1052.27 213.14C1056.59 209.63 1060.65 205.82 1064.33 201.71C1068.02 197.61 1071.34 193.22 1074.20 188.56Z" fill="url(#lg)" stroke="url(#bgp)" stroke-width="0" data-stroke="8" stroke-linejoin="round" stroke-linecap="round" paint-order="stroke"/></g>
+</g>
+</svg>
+    </div>
+    <p class="name reveal">Julia Wróbel</p>
+    <p class="brand reveal"><span>Azyl Piękna</span></p>
+    <h1 class="tagline reveal">Head spa <i aria-hidden="true">·</i> kosmetologia <i aria-hidden="true">·</i> paznokcie <i aria-hidden="true">·</i> Lubin</h1>
+    <div class="divider reveal" aria-hidden="true"></div>
+    <p class="hero-title reveal">Chwila tylko <em>dla Ciebie</em></p>
+    <p class="lead reveal">Moją specjalnością jest head spa z trichoskopią. Zajmę się też Twoją twarzą, dłońmi, stopami i brwiami.</p>
+    <div class="cta reveal">
+      <a class="btn" href="https://azylpieknajw.booksy.com/" target="_blank" rel="noopener">Umów wizytę w Booksy<span class="visually-hidden"> (otwiera się w nowej karcie)</span></a>
+      <a class="btn btn-line" href="#head-spa">Zobacz ofertę</a>
+    </div>
+    <a class="rating reveal" href="https://azylpieknajw.booksy.com/" target="_blank" rel="noopener"><b>5,0</b><svg class="stars" viewBox="0 0 84 16" role="img" aria-label="na 5 gwiazdek"><defs><linearGradient id="star-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F5E5B8"/><stop offset=".55" stop-color="#D2AE6A"/><stop offset="1" stop-color="#B28A4D"/></linearGradient><path id="star" d="M8 .9l2.1 4.6 5 .6-3.7 3.4 1 4.9L8 12l-4.4 2.4 1-4.9L.9 6.1l5-.6z"/></defs><use href="#star"/><use href="#star" x="17"/><use href="#star" x="34"/><use href="#star" x="51"/><use href="#star" x="68"/></svg><span>ponad 230 opinii w Booksy</span><span class="visually-hidden"> (otwiera się w nowej karcie)</span></a>
+    <nav class="social reveal" aria-label="Media społecznościowe">
+      <a href="https://www.instagram.com/azylpieknajw/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle class="dot" cx="17" cy="7" r="1"/></svg>Instagram<span class="visually-hidden"> (otwiera się w nowej karcie)</span></a>
+      <a href="https://www.facebook.com/azylpieknajw/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M13 20.5V10c0-1.7.9-2.6 2.5-2.6h1.2M10.2 13h6"/></svg>Facebook<span class="visually-hidden"> (otwiera się w nowej karcie)</span></a>
+    </nav>
+  </div>
+</section>
+
+<!-- O MNIE: zaraz za stroną powitalną, jasny pas (tekst z opisu Julii w Booksy) -->
+<section id="o-mnie" class="about">
+  <div class="wrap split">
+    <div class="frame photo portrait rise">
+      <img src="assets/img/foto/julia-4x5.jpg" alt="Julia Wróbel w białej marynarce" width="1000" height="1250" loading="lazy">
+    </div>
+    <div>
+      <h2 class="rise">Cześć, jestem <em>Julia</em></h2>
+      <p class="quote rise">„Dbam o to, by każda wizyta była czasem poświęconym Tobie.”</p>
+      <!-- zdanie o studiach: z wiadomości właścicielki (06.12.2026), do potwierdzenia przed publikacją -->
+      <p class="lead rise">O własnym gabinecie myślałam już na studiach. Dziś jestem magistrem kosmetologii i trychologiem, a Azyl Piękna prowadzę osobiście.</p>
+      <p class="more rise">Najbardziej lubię head spa, bo łączy troskę o zdrowie skóry głowy i włosów z chwilą prawdziwego relaksu.</p>
+      <p class="more rise">Każdą wizytę, także manicure czy zabieg na twarz, zaczynam od rozmowy o Twoich potrzebach. Zależy mi, żeby u mnie było spokojnie, wygodnie i bez pośpiechu.</p>
+    </div>
+  </div>
+</section>
+
+<!-- HEAD SPA: specjalność (co to jest i jak przebiega, w jednej sekcji) -->
+<section id="head-spa" class="dark">
+  <div class="wrap split">
+    <div class="frame photo rise"><img src="assets/img/foto/head-spa-4x5.jpg" alt="Rytuał head spa: mycie skóry głowy przy złotej myjni" width="1000" height="1250" loading="lazy"></div>
+    <div>
+      <p class="label rise">Moja specjalność</p>
+      <h2 class="rise">Pielęgnacja skóry głowy, <em>która uspokaja</em></h2>
+      <p class="lead rise">Zdrowe włosy zaczynają się od skóry, z której rosną. Head spa ją oczyszcza, poprawia mikrokrążenie i pozwala Ci naprawdę odpocząć. Polecam go raz lub dwa razy w miesiącu.</p>
+      <ol class="steps rise">
+        <li><span class="n" aria-hidden="true">1</span><h3>Trichoskopia</h3><p>Oglądam skórę głowy w kamerze i sprawdzam, czego potrzebuje.</p></li>
+        <li><span class="n" aria-hidden="true">2</span><h3>Peeling i mycie</h3><p>Oczyszczanie skóry głowy i odżywka dobrana do włosów.</p></li>
+        <li><span class="n" aria-hidden="true">3</span><h3>Sauna i hydromasaż</h3><p>Ciepła para i woda z naparem ziołowym lub olejkami.</p></li>
+        <li><span class="n" aria-hidden="true">4</span><h3>Masaż</h3><p>Dłońmi i masażerami, w wersjach Face także twarz, kark i dekolt.</p></li>
+        <li><span class="n" aria-hidden="true">5</span><h3>Efekt</h3><p>Odżywka termoochronna, suszenie i ponowne zdjęcie w kamerze.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- RYTUAŁY: karta pod łukiem, jak karta zabiegów w spa -->
+<section id="rytualy" class="dark">
+  <div class="wrap">
+    <div class="ritual-card">
+      <h2 class="rise">Rytuały <em>head spa</em></h2>
+      <p class="lead rise">Cztery wersje jednego rytuału. Wybierz tę, na którą masz dziś czas.</p>
+      <div class="divider rise" aria-hidden="true"></div>
+      <ul class="rituals">
+        <li class="rise">
+          <div class="r-row"><h3>Head Spa Classic</h3><span class="fill" aria-hidden="true"></span><span class="time">1 h 30 min</span></div>
+          <p>Rytuał dla skóry głowy i włosów, bez masażu twarzy.</p>
+        </li>
+        <li class="rise" style="--d:.06s">
+          <div class="r-row"><h3>Head &amp; Face Spa</h3><span class="fill" aria-hidden="true"></span><span class="time">2 h</span></div>
+          <p>Classic oraz masaż twarzy, ramion, dekoltu i karku z aromaterapią.</p>
+        </li>
+        <li class="rise" style="--d:.12s">
+          <p class="pick">najpełniejsza wersja</p>
+          <div class="r-row"><h3>Head &amp; Face Spa Premium</h3><span class="fill" aria-hidden="true"></span><span class="time">2 h 30 min</span></div>
+          <p>Head &amp; Face Spa i jeden rytuał do wyboru: kąpiel stóp z solą magnezową, maska parafinowa z masażem dłoni albo oksybrazja skóry głowy z ampułką.</p>
+        </li>
+        <li class="rise" style="--d:.18s">
+          <div class="r-row"><h3>Head Spa Kids</h3><span class="fill" aria-hidden="true"></span><span class="time">1 h</span></div>
+          <p>Łagodna wersja dla dzieci w wieku 5-13 lat: chwila wyciszenia, na przykład po szkole.</p>
+        </li>
+      </ul>
+      <div class="consult rise">
+        <p class="pick">polecana na pierwszą wizytę</p>
+        <div class="r-row"><h3>Konsultacja trychologiczna</h3><span class="fill" aria-hidden="true"></span><span class="time">1 h</span></div>
+        <p>Przy wypadaniu włosów, łupieżu, swędzeniu lub przetłuszczaniu skóry głowy. Wywiad, trichoskopia i indywidualne zalecenia.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OFERTA: twarz, brwi, dłonie i stopy (teksty na podstawie opisów w Booksy) -->
+<section class="pillars">
+  <div class="wrap split rev" id="twarz">
+    <div class="frame photo rise"><img src="assets/img/foto/twarz-4x5.jpg" alt="Nakładanie maski pędzelkiem podczas zabiegu na twarz" width="1000" height="1250" loading="lazy"></div>
+    <div>
+      <p class="label rise">Kosmetologia</p>
+      <h2 class="rise">Zabiegi <em>na twarz</em></h2>
+      <p class="lead rise">Pielęgnację dobieram do potrzeb Twojej skóry, także wrażliwej. Jeśli nie wiesz, od czego zacząć, na początku wizyty ocenię skórę i dobiorę zabieg.</p>
+      <ul class="offer rise">
+        <li><h3>Zabieg dobrany do potrzeb skóry</h3><p>Oczyszczanie, złuszczanie, nawilżenie i odżywienie kosmetykami PCA Skin, a na koniec zalecenia do pielęgnacji domowej.</p></li>
+        <li><h3>Peelingi chemiczne PCA Skin</h3><p>Trzy poziomy, od najdelikatniejszego na start. Na twarz albo twarz, szyję i dekolt.</p></li>
+        <li><h3>Oxygenating Trio</h3><p>Dotlenienie i detoksykacja bez rekonwalescencji, od razu wracasz do codziennych zajęć.</p></li>
+        <li><h3>Oczyszczanie wodorowe</h3><p>Głębokie oczyszczenie porów, także przy cerze wrażliwej i trądzikowej.</p></li>
+      </ul>
+      <p class="also rise">Także peeling kawitacyjny z sonoforezą lub oksybrazją, zabieg bankietowy PCA Skin przed ważnym wyjściem oraz masaż twarzy, szyi i dekoltu.</p>
+    </div>
+  </div>
+
+  <div class="wrap brows rise" id="brwi">
+    <h2>Brwi <em>i rzęsy</em></h2>
+    <ul class="offer">
+      <li><h3>Henna brwi z regulacją</h3><p>Kształt i kolor podczas jednej wizyty.</p></li>
+      <li><h3>Henna rzęs</h3><p>Delikatnie podkreślone spojrzenie.</p></li>
+      <li><h3>Depilacja twarzy woskiem</h3><p>Wąsik, broda i inne okolice twarzy.</p></li>
+    </ul>
+  </div>
+
+  <div class="wrap split" id="dlonie-i-stopy">
+    <div class="frame photo rise"><img src="assets/img/foto/dlonie-4x5.jpg" alt="Manicure hybrydowy w kolorze czekoladowego brązu" width="1000" height="1250" loading="lazy"></div>
+    <div>
+      <p class="label rise">Manicure i pedicure</p>
+      <h2 class="rise">Dłonie <em>i stopy</em></h2>
+      <p class="lead rise">Od trwałego koloru po pielęgnację, która wzmacnia naturalną płytkę. Manicure i pedicure wykonuję także dla panów.</p>
+      <ul class="offer rise">
+        <li><h3>Manicure hybrydowy</h3><p>Kolor dobieramy razem. W pakiecie z pedicure SPA hybrydowym zrobisz dłonie i stopy podczas jednej wizyty.</p></li>
+        <li><h3>Paznokcie żelowe</h3><p>Przedłużanie w trzech długościach, uzupełnianie i french konstrukcyjny, w którym biała końcówka jest częścią stylizacji.</p></li>
+        <li><h3>Manicure japoński i laminacja Yokaba</h3><p>Pielęgnacja bez lakieru, która wzmacnia cienkie i łamliwe paznokcie.</p></li>
+        <li><h3>Pedicure SPA</h3><p>Hybrydowy, japoński lub klasyczny, z usunięciem zrogowaceń i wygładzeniem pięt.</p></li>
+      </ul>
+      <p class="also rise">Także manicure klasyczny, manicure męski oraz pedicure męski klasyczny i japoński SPA.</p>
+    </div>
+  </div>
+
+  <div class="wrap closing rise">
+    <p>Ceny, pełne opisy i wolne terminy wszystkich zabiegów są w Booksy.</p>
+    <a class="btn btn-ink" href="https://azylpieknajw.booksy.com/" target="_blank" rel="noopener">Pełna oferta w Booksy<span class="visually-hidden"> (otwiera się w nowej karcie)</span></a>
+  </div>
+</section>
+
+<!-- PREZENT: prawdziwy voucher z materiałów marki -->
+<section id="prezent" class="dark gift">
+  <div class="wrap">
+    <div class="rise">
+      <p class="label">Na prezent</p>
+      <h2>Podaruj <em>chwilę spokoju</em></h2>
+      <p>Voucher podarunkowy na rytuał head spa albo dowolny zabieg, do odebrania w gabinecie.</p>
+      <a class="btn" href="tel:+48660249109">Zapytaj o voucher</a>
+      <p class="small">Voucher wystawiam na kwotę od 50 zł.</p>
+    </div>
+    <div class="voucher rise" style="--d:.1s"><img class="voucher-img" src="assets/img/voucher-przod.jpg" alt="Voucher podarunkowy Azyl Piękna: złote logo JW na brązowym tle" width="1100" height="519" loading="lazy"></div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="faq">
+  <div class="wrap split">
+    <div class="rise">
+      <h2>Zanim <em>przyjdziesz</em></h2>
+      <p class="lead">Masz inne pytanie? Zadzwoń albo napisz.</p>
+    </div>
+    <div class="rise" style="--d:.1s">
+      <details class="q" open><summary>Czy muszę umyć włosy przed head spa?</summary><p>Nie. Mycie, odżywka i suszenie są częścią rytuału.</p></details>
+      <details class="q"><summary>Jak przygotować się do konsultacji trychologicznej?</summary><p>Nie myj głowy przez 24-48 godzin przed wizytą, nie używaj kosmetyków do stylizacji i nie farbuj włosów przez co najmniej 7 dni. Zabierz listę leków, suplementów i kosmetyków oraz aktualne wyniki badań krwi, jeśli je masz.</p></details>
+      <details class="q"><summary>Mam stylizację paznokci z innego salonu. Co zrobić?</summary><p>Napisz do mnie przed rezerwacją, ustalimy zakres i czas wizyty.</p></details>
+      <details class="q"><summary>Jak dbać o skórę po peelingu chemicznym?</summary><p>Przez 2-5 dni codziennie stosuj krem z filtrem SPF 50, unikaj sauny, basenu, siłowni i opalania i nie zdzieraj łuszczącego się naskórka. Pełną listę zaleceń dostaniesz w gabinecie.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- KONTAKT -->
+<section id="kontakt" class="dark contact">
+  <div class="wrap">
+    <div class="rise">
+      <h2>Do zobaczenia <em>w Azylu</em></h2>
+      <p class="lead">Wolne terminy sprawdzisz i zarezerwujesz w Booksy. W innych sprawach zadzwoń albo napisz.</p>
+      <a class="btn" id="contact-cta" href="https://azylpieknajw.booksy.com/" target="_blank" rel="noopener">Umów wizytę w Booksy<span class="visually-hidden"> (otwiera się w nowej karcie)</span></a>
+      <!-- w hero są profile (obserwuj), tu rozmowa (napisz): każdy przycisk otwiera od razu czat -->
+      <p class="label write-label">Napisz do mnie</p>
+      <nav class="write" aria-label="Napisz do mnie">
+        <a href="https://wa.me/48660249109" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.6a8.5 8.5 0 0 1-12.4 7.6L3.5 20.5l1.4-4.4a8.5 8.5 0 1 1 15.6-4.5z"/><path d="M9.2 8.3c.3-.4.7-.4.9 0l.8 1.7c.1.3 0 .5-.2.7l-.5.5c.5 1 1.4 1.9 2.4 2.4l.5-.5c.2-.2.4-.3.7-.2l1.7.8c.4.2.4.6 0 .9-.7.6-1.5.8-2.4.5-2-.7-3.6-2.3-4.3-4.3-.3-.9-.1-1.8.4-2.5z"/></svg>WhatsApp<span class="visually-hidden"> (otwiera się w nowej karcie)</span></a>
+        <a href="https://ig.me/m/azylpieknajw" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle class="dot" cx="17" cy="7" r="1"/></svg>Instagram<span class="visually-hidden"> (wiadomość, otwiera się w nowej karcie)</span></a>
+        <a href="https://m.me/azylpieknajw" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c-4.7 0-8.5 3.5-8.5 7.9 0 2.5 1.2 4.7 3.2 6.1v3l2.9-1.6c.8.2 1.6.3 2.4.3 4.7 0 8.5-3.5 8.5-7.8S16.7 3.5 12 3.5z"/><path d="M7.6 13.6l3-3.2 2.1 1.8 3.7-2.5-3 3.2-2.1-1.8z"/></svg>Messenger<span class="visually-hidden"> (otwiera się w nowej karcie)</span></a>
+      </nav>
+    </div>
+    <ul class="rows rise" style="--d:.1s">
+      <li><span>Adres</span><div>ul. Grabowa 55B, 59-300 Lubin<br><a class="route" href="https://www.google.com/maps/dir/?api=1&amp;destination=ul.%20Grabowa%2055B%2C%2059-300%20Lubin" target="_blank" rel="noopener">Wyznacz trasę<span class="visually-hidden"> w Mapach Google (otwiera się w nowej karcie)</span></a></div></li>
+      <!-- godziny z Booksy (30.11.2026); sprawdzić po przeprowadzce -->
+      <li><span>Godziny</span><div>pon.-pt. 10:00-19:00<br>sob. 10:00-14:00<br>niedz. nieczynne</div></li>
+      <li><span>Telefon</span><div><a href="tel:+48660249109">+48&nbsp;660&nbsp;249&nbsp;109</a></div></li>
+      <li><span>E-mail</span><div><a href="mailto:azylpieknajw@gmail.com">azylpieknajw@gmail.com</a></div></li>
+    </ul>
+    <!-- mapa OpenStreetMap: bez klucza i bez ciasteczek reklamowych (Mapy Google wymagałyby banera zgody).
+         Punkt to budynek Grabowa 55B z bazy OSM. Mapa jest statyczna, żeby nie łapała przewijania strony;
+         kliknięcie otwiera wyznaczanie trasy (ten sam cel co link przy adresie, więc link jest ukryty przed klawiaturą). -->
+    <div class="map rise" style="--d:.15s">
+      <iframe src="https://www.openstreetmap.org/export/embed.html?bbox=16.1773%2C51.4020%2C16.1973%2C51.4066&amp;layer=mapnik" title="Mapa: Azyl Piękna, ul. Grabowa 55B w Lubinie" loading="lazy" referrerpolicy="no-referrer" tabindex="-1"></iframe>
+      <span class="map-pin" aria-hidden="true"><span>Azyl Piękna</span></span>
+      <a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=ul.%20Grabowa%2055B%2C%2059-300%20Lubin" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <p>Azyl Piękna Julia Wróbel <i aria-hidden="true">·</i> NIP 9131641483 <i aria-hidden="true">·</i> ul. Grabowa 55B, 59-300 Lubin <i aria-hidden="true">·</i> <a href="mailto:azylpieknajw@gmail.com">azylpieknajw@gmail.com</a> <i aria-hidden="true">·</i> <a href="https://azylpieknajw.pl/polityka-prywatnosci.html">Polityka prywatności</a></p>
+  <p class="credit">© 2026 Azyl Piękna <i aria-hidden="true">·</i> Projekt i realizacja: <a href="https://github.com/m4hazar" target="_blank" rel="noopener">Paweł Hejna</a></p>
+</footer>
+
+<nav class="mbar" aria-label="Szybka rezerwacja">
+  <a class="btn" href="https://azylpieknajw.booksy.com/" target="_blank" rel="noopener">Umów wizytę<span class="visually-hidden"> w Booksy (otwiera się w nowej karcie)</span></a>
+  <a class="btn btn-line" href="tel:+48660249109" aria-label="Zadzwoń: +48 660 249 109">Zadzwoń</a>
+</nav>
+
+<script>
+(() => {
+  'use strict';
+  const doc = document.documentElement;
+  doc.classList.add('js');
+
+  /* Sierotki: twarda spacja po jednoliterowych wyrazach (na produkcji lepiej przy budowaniu strony). */
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+    acceptNode: (n) => n.parentElement.closest('script,style,svg') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT
+  });
+  for (let n; (n = walker.nextNode());) {
+    const t = n.nodeValue.replace(/(^|[\s„(])([aiouwzAIOUWZ])\s+/g, '$1$2 ');
+    if (t !== n.nodeValue) n.nodeValue = t;
+  }
+
+  /* Lot kolibra: pierwszy gest (przewinięcie, dotyk, klawisz) przyspiesza go, żeby nikt nie czekał na rezerwację.
+     Bezpiecznik: gdyby intro utknęło, po 10 s oglądania (karta w tle się nie liczy) treść i przewijanie wracają. */
+  if (doc.classList.contains('intro')) {
+    const gestures = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
+    const hurry = () => {
+      if (!doc.classList.contains('intro')) return;
+      if (window.gsap) gsap.globalTimeline.timeScale(5);
+      else addEventListener('load', hurry, { once: true });   // gest przed wczytaniem GSAP: zastosuj, gdy się wczyta
+    };
+    gestures.forEach((t) => addEventListener(t, hurry, { passive: true }));
+    document.addEventListener('intro:end', () => {
+      if (window.gsap) gsap.globalTimeline.timeScale(1);
+      gestures.forEach((t) => removeEventListener(t, hurry));
+    }, { once: true });
+    let seen = 0;
+    const guard = setInterval(() => {
+      if (!doc.classList.contains('intro')) return clearInterval(guard);
+      if (document.visibilityState === 'visible' && (seen += 500) >= 10000) {
+        doc.classList.remove('intro', 'lock');
+        clearInterval(guard);
+      }
+    }, 500);
+  }
+
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+
+  /* Menu na telefonie: rozwija się i zwija płynnie; zamyka się po wyborze sekcji, klawiszem Escape i dotknięciem obok. */
+  const menu = document.querySelector('.menu');
+  const summary = menu.querySelector('summary');
+  let closing = 0;
+  const closeMenu = () => {
+    if (!menu.open || closing) return;
+    menu.classList.add('closing');
+    closing = setTimeout(() => {
+      menu.open = false;
+      menu.classList.remove('closing');
+      closing = 0;
+    }, reduce.matches ? 0 : 260);
+  };
+  summary.addEventListener('click', (e) => { if (menu.open) { e.preventDefault(); closeMenu(); } });
+  menu.addEventListener('click', (e) => { if (e.target.closest('a')) closeMenu(); });
+  addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && menu.open) { closeMenu(); summary.focus(); }
+  });
+  document.addEventListener('click', (e) => { if (menu.open && !menu.contains(e.target)) closeMenu(); });
+
+  /* Linki do sekcji: płynny przejazd, który łagodnie rusza i hamuje; czas zależy od odległości.
+     Przewinięcie kółkiem lub dotyk w trakcie przerywa przejazd. Sekcja dostaje fokus (czytniki ekranu, klawiatura). */
+  const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  let glide = 0;
+  const stopGlide = () => { if (glide) { cancelAnimationFrame(glide); glide = 0; } };
+  ['wheel', 'touchstart'].forEach((t) => addEventListener(t, stopGlide, { passive: true }));
+  const glideTo = (target) => {
+    const pad = parseFloat(getComputedStyle(doc).scrollPaddingTop) || 0;
+    const to = Math.max(0, Math.min(target.getBoundingClientRect().top + scrollY - pad, doc.scrollHeight - innerHeight));
+    const from = scrollY;
+    const dist = to - from;
+    stopGlide();
+    if (reduce.matches || Math.abs(dist) < 2) { scrollTo(0, to); return; }
+    const dur = Math.min(1400, Math.max(700, Math.abs(dist) * 0.3));
+    let start = 0;
+    const step = (now) => {
+      if (!start) start = now;
+      const p = Math.min(1, (now - start) / dur);
+      scrollTo(0, from + dist * ease(p));
+      glide = p < 1 ? requestAnimationFrame(step) : 0;
+    };
+    glide = requestAnimationFrame(step);
+  };
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a || a.classList.contains('skip') || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const target = document.getElementById(decodeURIComponent(a.hash.slice(1)));
+    if (!target) return;
+    e.preventDefault();
+    if (location.hash !== a.hash) history.pushState(null, '', a.hash);
+    if (!target.matches('a,button,input,select,textarea,[tabindex]')) target.setAttribute('tabindex', '-1');
+    target.focus({ preventScroll: true });
+    glideTo(target);
+  });
+
+  /* Bieżąca sekcja: w pasku podświetla się link, a złota kreska przesuwa się pod niego; w menu na telefonie
+     przy pozycji pojawia się krótka złota linia. Sekcja jest bieżąca, gdy jej góra minie 35% wysokości okna. */
+  const navLinks = [...document.querySelectorAll('.nav a, .menu a')];
+  const ink = document.querySelector('.nav-ink');
+  // w kolejności na stronie; rytuały należą do „Head spa”
+  const spy = [
+    ['#o-mnie', '#o-mnie'], ['#head-spa', '#head-spa'], ['#rytualy', '#head-spa'], ['#twarz', '#twarz'],
+    ['#brwi', '#brwi'], ['#dlonie-i-stopy', '#dlonie-i-stopy'], ['#prezent', '#prezent'],
+    ['#faq', '#faq'], ['#kontakt', '#kontakt']
+  ].map(([sel, href]) => ({ el: document.querySelector(sel), href })).filter((s) => s.el);
+  let current = null;
+  const placeInk = () => {
+    const a = document.querySelector('.nav a[aria-current]');
+    if (!a || !a.offsetParent) { ink.style.opacity = '0'; return; }
+    const hidden = ink.style.opacity !== '1';
+    if (hidden) ink.style.transition = 'none';   // pierwsze pojawienie: bez przejazdu z lewej krawędzi
+    ink.style.width = (a.offsetWidth - (parseFloat(getComputedStyle(a).letterSpacing) || 0)) + 'px';
+    ink.style.transform = `translateX(${a.offsetLeft}px)`;
+    if (hidden) { void ink.offsetWidth; ink.style.transition = ''; }
+    ink.style.opacity = '1';
+  };
+  const setCurrent = (href) => {
+    if (href === current) return;
+    current = href;
+    for (const a of navLinks) {
+      const h = a.getAttribute('href');
+      // w pasku nie ma osobnego linku do brwi, więc wtedy świeci się „Twarz”
+      const on = !!href && (h === href || (href === '#brwi' && h === '#twarz' && !!a.closest('.nav')));
+      if (on) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
+    }
+    placeInk();
+  };
+  const spyNow = () => {
+    const line = innerHeight * 0.35;
+    let href = '';
+    for (const s of spy) if (s.el.getBoundingClientRect().top <= line) href = s.href;
+    if (innerHeight + scrollY >= doc.scrollHeight - 4) href = spy[spy.length - 1].href;
+    setCurrent(href);
+  };
+
+  /* Nagłówek ciemnieje od pierwszego przewinięcia, a logo i przycisk pokazują się za hero. Pasek rezerwacji
+     na telefonie pojawia się za przyciskami w hero i chowa się przy przycisku w Kontakcie. */
+  const top = document.querySelector('.top');
+  const bar = document.querySelector('.mbar');
+  const heroCta = document.querySelector('.hero .cta');
+  const contactCta = document.getElementById('contact-cta');
+  const onScroll = () => {
+    top.classList.toggle('solid', scrollY > 8);
+    top.classList.toggle('scrolled', scrollY > innerHeight * 0.6);
+    const c = contactCta.getBoundingClientRect();
+    const contactVisible = c.top < innerHeight && c.bottom > 0;
+    bar.classList.toggle('show', heroCta.getBoundingClientRect().bottom < 0 && !contactVisible);
+    spyNow();
+  };
+  addEventListener('scroll', onScroll, { passive: true });   // przeglądarki wysyłają scroll najwyżej raz na klatkę
+  addEventListener('resize', () => { onScroll(); placeInk(); }, { passive: true });
+  addEventListener('load', onScroll);   // po skoku do #sekcji z adresu
+  onScroll();
+  if (document.fonts) document.fonts.ready.then(placeInk);   // szerokość linków zmienia się po wczytaniu fontu
+
+  /* Sekcje pojawiają się przy przewijaniu (ten sam ruch co .reveal w intro). */
+  const items = document.querySelectorAll('.rise');
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    items.forEach((el) => el.classList.add('in'));
+    return;
+  }
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    }
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+  items.forEach((el) => io.observe(el));
+})();
+</script>
+</body>
+</html>
