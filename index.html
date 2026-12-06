@@ -331,7 +331,8 @@ section{padding:clamp(72px,9vw,124px) 0}
 
 /* faq */
 .faq{background:radial-gradient(55% 60% at 88% 18%,rgb(234 213 168 / 22%),transparent 70%),linear-gradient(180deg,var(--ivory) 0%,#F3E9DB 100%)}
-.faq .split{align-items:start;grid-template-columns:.8fr 1.2fr}
+/* nagłówek FAQ wyśrodkowany w pionie względem listy pytań, jak kolumny w Kontakcie */
+.faq .split{align-items:center;grid-template-columns:.8fr 1.2fr}
 details.q{border-top:1px solid rgb(122 90 40 / 28%);padding:22px 0}
 details.q:last-of-type{border-bottom:1px solid rgb(122 90 40 / 28%)}
 details.q summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;font-family:var(--f-display);font-size:24px;line-height:1.25}
@@ -671,9 +672,11 @@ details.q p{margin:12px 0 0;color:var(--ink-soft);max-width:62ch}
     </div>
     <div class="rise" style="--d:.1s">
       <details class="q" open><summary>Czy muszę umyć włosy przed head spa?</summary><p>Nie. Mycie, odżywka i suszenie są częścią rytuału.</p></details>
+      <details class="q"><summary>Czy head spa pomoże, jeśli wypadają mi włosy?</summary><p>Head spa to przede wszystkim pielęgnacja skóry głowy i relaks. Przy wypadaniu włosów zacznij od konsultacji trychologicznej: obejrzę skórę głowy w trichoskopie i dobiorę dalsze kroki.</p></details>
       <details class="q"><summary>Jak przygotować się do konsultacji trychologicznej?</summary><p>Nie myj głowy przez 24-48 godzin przed wizytą, nie używaj kosmetyków do stylizacji i nie farbuj włosów przez co najmniej 7 dni. Zabierz listę leków, suplementów i kosmetyków oraz aktualne wyniki badań krwi, jeśli je masz.</p></details>
       <details class="q"><summary>Mam stylizację paznokci z innego salonu. Co zrobić?</summary><p>Napisz do mnie przed rezerwacją, ustalimy zakres i czas wizyty.</p></details>
       <details class="q"><summary>Jak dbać o skórę po peelingu chemicznym?</summary><p>Przez 2-5 dni codziennie stosuj krem z filtrem SPF 50, unikaj sauny, basenu, siłowni i opalania i nie zdzieraj łuszczącego się naskórka. Pełną listę zaleceń dostaniesz w gabinecie.</p></details>
+      <details class="q"><summary>Jak odwołać albo przełożyć wizytę?</summary><p>W Booksy, w szczegółach swojej rezerwacji, albo telefonicznie. Daj znać jak najwcześniej, żeby ktoś inny mógł skorzystać z tego terminu.</p></details>
     </div>
   </div>
 </section>
