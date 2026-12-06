@@ -122,7 +122,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.07;mi
 img{display:block;max-width:100%}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--ink);outline-offset:4px}
-.dark :focus-visible,.hero :focus-visible,.top :focus-visible,.mbar :focus-visible,.site-footer :focus-visible,.cookie-notice :focus-visible{outline-color:var(--gold-mid)}
+.dark :focus-visible,.hero :focus-visible,.top :focus-visible,.mbar :focus-visible,.site-footer :focus-visible,.cookie-notice :focus-visible,.tour-frame :focus-visible{outline-color:var(--gold-mid)}
 ::selection{background:rgb(210 174 106 / 32%)}
 /* dotyk: bez prostokątnego błysku przeglądarki; potwierdzenie naciśnięcia daje :active niżej */
 a,button,summary{-webkit-tap-highlight-color:transparent}
@@ -354,6 +354,48 @@ html.intro .mbar{visibility:hidden}
 .quote{font-family:var(--f-display);font-style:italic;font-size:clamp(26px,2.8vw,34px);line-height:1.3;color:var(--gold-ink);margin:6px 0 26px}
 .about .lead{margin-bottom:16px}
 .about .more{color:var(--ink-soft);max-width:56ch}
+/* wirtualny spacer: pod tekstem o mnie, w tym samym jasnym pasie (pas dostaje więcej miejsca u dołu, żeby nie kończył się
+   ciemną ramą tuż przy ciemnym head spa). Ciemna rama pod łukiem o tej samej wysokości co karta rytuałów, z cienką
+   wewnętrzną linią. Bez spaceru pokazuje zapowiedź, ze spacerem przycisk; po kliknięciu łuk płynnie się prostuje,
+   żeby nie zasłaniać przycisków spaceru w rogach. */
+#o-mnie{padding-bottom:clamp(104px,13vw,170px)}
+.tour{margin-top:clamp(64px,8vw,110px);text-align:center}
+.tour .label{justify-content:center}
+.tour .label span{margin-right:-.22em}
+.tour .label::after{content:"";flex:none;width:32px;height:1px;background:linear-gradient(90deg,currentcolor,rgb(178 138 77 / 0%))}
+.tour-title{font-size:clamp(30px,3.4vw,42px);margin:0 0 clamp(22px,3vw,34px)}
+.tour-title em{font-style:italic;color:var(--gold-ink)}
+.tour-frame{--ay:clamp(110px,24vw,250px);position:relative;aspect-ratio:16/9;max-width:880px;margin-inline:auto;overflow:hidden;border-radius:50% 50% var(--r) var(--r) / var(--ay) var(--ay) var(--r) var(--r);background:radial-gradient(55% 60% at 50% 46%,rgb(245 229 184 / 11%),transparent 72%),linear-gradient(180deg,var(--night-2),var(--night));box-shadow:0 30px 60px -38px rgb(42 26 15 / 60%)}
+.js .tour-frame.rise{transition:opacity 1.2s var(--ease-out) var(--d,0s),translate 1.2s var(--ease-out) var(--d,0s),border-radius .9s var(--ease-out),max-width .9s var(--ease-out)}
+.tour-frame::after{content:"";position:absolute;inset:10px;z-index:2;border:1px solid rgb(245 229 184 / 30%);border-radius:50% 50% 5px 5px / calc(var(--ay) - 10px) calc(var(--ay) - 10px) 5px 5px;pointer-events:none}
+.tour-frame::after,.tour-cover{transition:opacity .6s,visibility 0s .6s}
+.tour-cover{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(12px,1.6vw,18px);padding:clamp(64px,9vw,110px) 24px clamp(28px,4vw,44px);color:var(--on-dark)}
+/* „360°” jak imię w hero: złoty gradient w kursywie, bez żadnej ikony */
+.tour-360{font-family:var(--f-display);font-style:italic;font-size:clamp(64px,9vw,118px);line-height:1;color:var(--gold-mid)}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){.tour-360{padding:0 .08em;background:linear-gradient(100deg,var(--gold) 0%,var(--gold-mid) 38%,var(--gold-pale) 55%,var(--gold-mid) 72%,var(--gold) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}}
+/* „Wkrótce” w tym samym kroju i rozstawie co podpisy sekcji, z kreskami po obu stronach */
+.tour-soon{display:flex;align-items:center;gap:14px;margin:0;font-family:var(--f-label);font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-mid)}
+.tour-soon span{margin-right:-.22em}
+.tour-soon::before,.tour-soon::after{content:"";width:32px;height:1px;background:linear-gradient(90deg,rgb(210 174 106 / 0%),var(--gold-mid))}
+.tour-soon::after{background:linear-gradient(90deg,var(--gold-mid),rgb(210 174 106 / 0%))}
+.tour-text{max-width:36ch;margin:0;font-size:clamp(15px,1.4vw,17px);line-height:1.65;color:var(--mute);text-wrap:balance}
+.tour-cover .btn{white-space:nowrap}
+.tour-cover .btn-line{margin-top:4px}
+.tour-frame:not(.ready) .when-ready,.tour-frame.ready .when-soon,.tour-frame:not(.has-sample) .when-sample{display:none}
+/* pod uruchomionym przykładem krótka informacja, że to nie jest ten gabinet */
+.tour-note{display:none;margin:14px 0 0;font-size:14px;color:var(--ink-soft)}
+.tour-frame.is-sample+.tour-note{display:block}
+.tour-frame iframe{position:absolute;inset:0;z-index:1;width:100%;height:100%;border:0}
+/* uruchomiony spacer (chodzenie po pomieszczeniach makiety 3D) dostaje całą szerokość strony */
+.tour-frame.playing{max-width:100%;border-radius:var(--r)}
+.tour-frame.playing::after,.tour-frame.playing .tour-cover{opacity:0;visibility:hidden}
+/* sama zapowiedź jest niższa; uruchomiony spacer ma pełne 16:9 */
+@media (min-width:861px){.tour-frame:not(.ready):not(.has-sample){aspect-ratio:2/1}}
+@media (max-width:860px){.tour-frame{aspect-ratio:4/3}}
+@media (max-width:560px){.tour-frame{--ay:clamp(110px,40vw,170px);aspect-ratio:4/5}}
+@media (max-width:360px){.tour-cover .btn{padding-inline:20px}}
+/* bez JavaScriptu spacer nie wystartuje, więc rama się nie pokazuje */
+html:not(.js) .tour{display:none}
 /* prezent: osobny ciemny pas między ofertą a FAQ */
 .gift .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(36px,6vw,96px);align-items:center}
 .gift p{color:var(--on-dark);max-width:44ch}
@@ -560,11 +602,11 @@ html:not(.js) .voucher-hint{display:none}
 @media print{
   html,body,.hero,.dark,.about,.pillars,.faq,.site-footer{background:#fff!important;color:#2A1A0F!important}
   .js .rise,.intro .reveal{opacity:1!important;translate:none!important;transform:none!important}
-  .top,.mbar,.sparks,.social,.skip,.cookie-notice,.map,.logo-anim,.voucher-hint,.hero::before,body::after{display:none!important}
+  .top,.mbar,.sparks,.social,.skip,.cookie-notice,.map,.tour,.logo-anim,.voucher-hint,.hero::before,body::after{display:none!important}
   .hero{min-height:0;padding:0 0 24px}
   .hero-title,.hero .lead,.brand,.tagline,.dark h2,.dark h3,.dark p,.dark li,.dark .label,.dark .lead,.r-row .time,.rows span,.rows a,.site-footer a{color:#2A1A0F!important}
   .name,h2 em,.hero-title em{background:none!important;color:#7A5A28!important;-webkit-text-fill-color:#7A5A28}
-  section{padding:28px 0}
+  section,#o-mnie{padding:28px 0}
   .photo{max-width:240px}
   .frame,.ritual-card,.steps li,.rituals li,.consult,details.q,.rows li{break-inside:avoid}
 }
@@ -667,6 +709,33 @@ html:not(.js) .voucher-hint{display:none}
       <p class="more rise">Najbardziej lubię head spa, bo łączy troskę o zdrowie skóry głowy i włosów z chwilą prawdziwego relaksu.</p>
       <p class="more rise">Każdą wizytę, także manicure czy zabieg na twarz, zaczynam od rozmowy o Twoich potrzebach. Zależy mi, żeby u mnie było spokojnie, wygodnie i bez pośpiechu.</p>
     </div>
+  </div>
+  <!-- WIRTUALNY SPACER po gabinecie. Teraz rama pokazuje zapowiedź.
+       Spacer to makieta 3D gabinetu, po której chodzi się z pomieszczenia do pomieszczenia (obsługuje to sam serwis spaceru).
+       Żeby włączyć spacer, wklej CAŁY kod <iframe ...></iframe> z serwisu spaceru (np. Matterport, Sketchfab, Kuula)
+       między <template class="tour-embed"> a </template> poniżej, w miejsce komentarza. Nic więcej nie trzeba zmieniać:
+       zapowiedź sama zmieni się w przycisk „Rozpocznij spacer”, a spacer wczyta się dopiero po kliknięciu
+       (wcześniej strona nie łączy się z tym serwisem). Liczy się tylko adres z src, który musi zaczynać się od https://.
+       Przy włączaniu zaktualizuj też teksty o prywatności, bo spacer będzie drugim zewnętrznym serwisem obok mapy:
+       w polityce prywatności w „Pliki cookies” zdanie „Jedynym wyjątkiem jest mapa dojazdu” (wyjątki to mapa i spacer),
+       dopisz akapit o serwisie spaceru i jego plikach cookies po kliknięciu, i sprawdź komunikat o cookies na dole strony. -->
+  <div class="wrap tour" id="spacer">
+    <p class="label rise"><span>Wirtualny spacer</span></p>
+    <h3 class="tour-title rise">Zajrzyj <em>do gabinetu</em></h3>
+    <div class="tour-frame rise" data-tour-title="Wirtualny spacer po gabinecie Azyl Piękna">
+      <template class="tour-embed"><!-- tu wklej kod <iframe> spaceru --></template>
+      <!-- przykład pokazywany przyciskiem „Zobacz przykład”, dopóki nie ma spaceru gabinetu: publiczny spacer Matterport
+           „The Marmara Spa” (Stambuł). Po wklejeniu spaceru gabinetu przykład sam znika; można wtedy usunąć ten szablon. -->
+      <template class="tour-sample"><iframe width="853" height="480" src="https://my.matterport.com/show/?m=gb1VL8Hfqck" frameborder="0" allowfullscreen allow="autoplay; fullscreen; web-share; xr-spatial-tracking;"></iframe></template>
+      <div class="tour-cover">
+        <span class="tour-360" aria-hidden="true">360°</span>
+        <p class="tour-soon when-soon"><span>Wkrótce</span></p>
+        <p class="tour-text when-soon">Gabinet jest właśnie wykańczany. Kiedy będzie gotowy, oprowadzę Cię po nim tutaj.</p>
+        <button type="button" class="btn btn-line tour-sample-start when-sample">Zobacz przykład</button>
+        <button type="button" class="btn tour-start when-ready">Rozpocznij spacer</button>
+      </div>
+    </div>
+    <p class="tour-note">To przykładowy spacer po innym spa.</p>
   </div>
 </section>
 
@@ -1113,6 +1182,48 @@ html:not(.js) .voucher-hint{display:none}
     };
     zoomIn.addEventListener('click', () => setZoom(1));
     zoomOut.addEventListener('click', () => setZoom(-1));
+  }
+
+  /* Wirtualny spacer. Kod <iframe> w <template class="tour-embed"> to spacer gabinetu: rama pokazuje wtedy przycisk
+     „Rozpocznij spacer”. Dopóki go nie ma, zostaje zapowiedź, a jeśli jest <template class="tour-sample">, także przycisk
+     „Zobacz przykład” z przykładowym spacerem. Zawartość <template> nic nie wczytuje; spacer, czyli ramka z serwisu,
+     który go wyświetla, ładuje się dopiero po kliknięciu. */
+  const tour = document.querySelector('.tour-frame');
+  const tourFrom = (sel) => {
+    const pasted = tour && tour.querySelector(sel)?.content.querySelector('iframe[src]');
+    let src = ((pasted && pasted.getAttribute('src')) || '').trim();
+    if (!/^https:\/\//.test(src)) return null;
+    // klient już kliknął przycisk na stronie, więc prosimy serwis o start bez jego własnego przycisku
+    try {
+      const u = new URL(src);
+      if (/(^|\.)matterport\.com$/.test(u.hostname) && !u.searchParams.has('play')) u.searchParams.set('play', '1');
+      if (/(^|\.)sketchfab\.com$/.test(u.hostname) && !u.searchParams.has('autostart')) u.searchParams.set('autostart', '1');
+      src = u.href;
+    } catch { }
+    // uprawnienia z kodu serwisu plus to, czego potrzebuje spacer 3D: pełny ekran, gogle VR, żyroskop telefonu
+    const allow = new Set(['fullscreen', 'autoplay', 'accelerometer', 'gyroscope', 'xr-spatial-tracking',
+      ...(pasted.getAttribute('allow') || '').split(';').map((s) => s.trim()).filter(Boolean)]);
+    return { src, allow: [...allow].join('; ') };
+  };
+  const playTour = (t, sample) => {
+    const frame = document.createElement('iframe');
+    frame.title = sample ? 'Przykładowy wirtualny spacer po innym spa' : (tour.dataset.tourTitle || 'Wirtualny spacer');
+    frame.allow = t.allow;
+    frame.allowFullscreen = true;
+    frame.src = t.src;
+    tour.append(frame);
+    tour.classList.add('playing');
+    tour.classList.toggle('is-sample', sample);
+    frame.focus();
+  };
+  const ownTour = tourFrom('template.tour-embed');
+  const sampleTour = ownTour ? null : tourFrom('template.tour-sample');
+  if (ownTour) {
+    tour.classList.add('ready');
+    tour.querySelector('.tour-start').addEventListener('click', () => playTour(ownTour, false), { once: true });
+  } else if (sampleTour) {
+    tour.classList.add('has-sample');
+    tour.querySelector('.tour-sample-start').addEventListener('click', () => playTour(sampleTour, true), { once: true });
   }
 
   /* Voucher: kliknięcie, dotknięcie, Enter lub spacja obraca go na drugą stronę. Napis i opis dla czytnika
