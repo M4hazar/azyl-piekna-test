@@ -81,7 +81,7 @@
   "telephone": "+48 660 249 109",
   "email": "azylpieknajw@gmail.com",
   "address": {"@type": "PostalAddress", "streetAddress": "ul. Grabowa 55B", "postalCode": "59-300", "addressLocality": "Lubin", "addressCountry": "PL"},
-  "geo": {"@type": "GeoCoordinates", "latitude": 51.40429, "longitude": 16.18730},
+  "geo": {"@type": "GeoCoordinates", "latitude": 51.40430, "longitude": 16.18730},
   "hasMap": "https://www.google.com/maps/dir/?api=1&destination=ul.%20Grabowa%2055B%2C%2059-300%20Lubin",
   "areaServed": {"@type": "City", "name": "Lubin"},
   "openingHoursSpecification": [
@@ -420,10 +420,26 @@ details.q p{margin:12px 0 0;color:var(--ink-soft);max-width:62ch}
 @media (hover:hover){.write a:hover{background:linear-gradient(115deg,rgb(234 213 168 / 4%),rgb(234 213 168 / 14%));border-color:var(--gold-light);color:var(--gold-pale)}}
 /* mapa: ciemna i ciepła jak reszta pasa (odwrócone kolory mapy + sepia), cienka złota ramka jak przy zdjęciach */
 .map{position:relative;grid-column:1/-1;height:clamp(260px,30vw,380px);margin-top:clamp(8px,2vw,20px);border-radius:var(--r);overflow:hidden;background:var(--night-2);box-shadow:0 0 0 1px var(--line-soft),0 28px 50px -34px rgb(0 0 0 / 80%)}
-/* mapa jest wyższa o 64 px i wysunięta w górę: chowa nieaktywne przyciski +/-, podpis OSM na dole zostaje.
-   Środek mapy (punkt Grabowa 55B) wypada więc 32 px nad środkiem ramki i tam stoi złoty znacznik. */
-.map iframe{position:absolute;left:0;top:-64px;width:100%;height:calc(100% + 64px);border:0;pointer-events:none;filter:invert(.92) hue-rotate(180deg) sepia(.45) saturate(.75) brightness(.92) contrast(.92)}
-.map-pin{position:absolute;left:50%;top:calc(50% - 32px);z-index:2;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:radial-gradient(circle at 35% 35%,var(--gold-pale),var(--gold) 70%);box-shadow:0 0 0 4px rgb(210 174 106 / 22%),0 0 18px 4px rgb(210 174 106 / 35%);pointer-events:none}
+/* mapa jest wyższa o 128 px i wysunięta 64 px w górę: u góry chowa nieaktywne przyciski +/-, na dole pasek OSM
+   (zgłoś błąd, darowizna, warunki). Środek mapy (punkt Grabowa 55B) zostaje na środku ramki i tam stoi złoty znacznik. */
+.map iframe{position:absolute;left:0;top:-64px;width:100%;height:calc(100% + 128px);border:0;pointer-events:none;filter:invert(.92) hue-rotate(180deg) sepia(.45) saturate(.75) brightness(.92) contrast(.92)}
+/* licencja OpenStreetMap wymaga podpisu danych: zostaje tylko on, mały, nad warstwą kliknięcia */
+.map-osm{position:absolute;right:16px;bottom:16px;z-index:3;padding:3px 10px;border-radius:999px;background:rgb(30 19 11 / 78%);font-size:10.5px;letter-spacing:.03em;color:rgb(210 174 106 / 75%);text-decoration:none;transition:color .3s}
+@media (hover:hover){.map-osm:hover{color:var(--gold-light)}}
+/* przybliżanie i oddalanie: pionowa pastylka plus/minus w rogu; nowy widok mapy wczytuje się pod spodem
+   (.map-next) i płynnie przykrywa poprzedni dopiero, gdy jest gotowy */
+.map iframe.map-next{opacity:0;transition:opacity .5s var(--ease-out)}
+.map iframe.map-next.shown{opacity:1}
+.map-zoom{position:absolute;top:16px;right:16px;z-index:3;display:flex;flex-direction:column;border:1px solid var(--line-soft);border-radius:999px;background:rgb(30 19 11 / 82%);box-shadow:0 10px 24px -14px rgb(0 0 0 / 70%);overflow:hidden}
+.map-zoom button{display:grid;place-items:center;width:38px;height:38px;padding:0;border:0;background:none;color:var(--gold-light);cursor:pointer;transition:background-color .3s,color .3s}
+.map-zoom button+button{border-top:1px solid var(--line-soft)}
+.map-zoom button:focus-visible{outline-color:var(--gold-mid);outline-offset:-5px;border-radius:999px}
+.map-zoom svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round}
+.map-zoom button:disabled{color:rgb(210 174 106 / 28%);cursor:default}
+@media (hover:hover){.map-zoom button:not(:disabled):hover{background:rgb(210 174 106 / 10%);color:var(--gold-pale)}}
+@media (hover:none){.map-zoom button:not(:disabled):active{background:rgb(210 174 106 / 14%)}}
+html:not(.js) .map-zoom{display:none}
+.map-pin{position:absolute;left:50%;top:50%;z-index:2;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:radial-gradient(circle at 35% 35%,var(--gold-pale),var(--gold) 70%);box-shadow:0 0 0 4px rgb(210 174 106 / 22%),0 0 18px 4px rgb(210 174 106 / 35%);pointer-events:none}
 .map-pin::after{content:"";position:absolute;inset:-14px;border:1px solid rgb(210 174 106 / 60%);border-radius:50%;animation:pin 2.8s var(--ease-out) infinite}
 @keyframes pin{from{transform:scale(.4);opacity:1}to{transform:scale(1.6);opacity:0}}
 .map-pin span{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);white-space:nowrap;padding:7px 14px;border-radius:999px;background:rgb(30 19 11 / 88%);border:1px solid var(--line-soft);font-family:var(--f-label);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-light)}
@@ -820,12 +836,17 @@ html:not(.js) .voucher-hint{display:none}
       <li><span>E-mail</span><div><a href="mailto:azylpieknajw@gmail.com">azylpieknajw@gmail.com</a></div></li>
     </ul>
     <!-- mapa OpenStreetMap: bez klucza i bez ciasteczek (opisana w polityce prywatności). Środek to punkt Grabowa 55B.
-         Mapa jest statyczna, żeby nie łapała przewijania strony; kliknięcie otwiera wyznaczanie trasy
+         Mapa nie łapie przewijania strony (przybliża się tylko przyciskami plus i minus); kliknięcie otwiera wyznaczanie trasy
          (ten sam cel co link przy adresie, więc ten jest ukryty przed klawiaturą i czytnikiem ekranu). -->
     <div class="map rise" style="--d:.15s">
       <iframe src="https://www.openstreetmap.org/export/embed.html?bbox=16.1773%2C51.4020%2C16.1973%2C51.4066&amp;layer=mapnik" title="Mapa: Azyl Piękna, ul. Grabowa 55B w Lubinie" loading="lazy" referrerpolicy="no-referrer" tabindex="-1" inert></iframe>
       <span class="map-pin" aria-hidden="true"><span>Azyl Piękna</span></span>
       <a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=ul.%20Grabowa%2055B%2C%2059-300%20Lubin" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"></a>
+      <div class="map-zoom" role="group" aria-label="Powiększenie mapy">
+        <button type="button" class="zoom-in" aria-label="Przybliż mapę"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v11M2.5 8h11"/></svg></button>
+        <button type="button" class="zoom-out" aria-label="Oddal mapę"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11"/></svg></button>
+      </div>
+      <a class="map-osm" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© autorzy OpenStreetMap<span class="visually-hidden"> (otwiera się w nowej karcie)</span></a>
     </div>
   </div>
 </section>
@@ -1049,6 +1070,50 @@ html:not(.js) .voucher-hint{display:none}
   addEventListener('load', () => { centerNav(); onScroll(); });   // po skoku do #sekcji z adresu
   onScroll();
   if (document.fonts) document.fonts.ready.then(() => { centerNav(); placeInk(); });   // szerokość linków zmienia się po wczytaniu fontu
+
+  /* Mapa: plus i minus zmieniają powiększenie o jeden stopień. Osadzonej mapy OSM nie da się sterować z zewnątrz,
+     więc wczytuje się z dwa razy węższym albo szerszym wycinkiem wokół salonu. Nowy widok ładuje się pod spodem
+     i płynnie przykrywa poprzedni dopiero wtedy, gdy jest gotowy; starsze widoki są potem usuwane. */
+  const mapBox = document.querySelector('.map');
+  const zoom = mapBox && mapBox.querySelector('.map-zoom');
+  if (zoom) {
+    const center = { lon: 16.1873, lat: 51.4043 }, span = { lon: 0.02, lat: 0.0046 };   // jak w pierwszym adresie mapy
+    const MIN = -3, MAX = 2;
+    const zoomIn = zoom.querySelector('.zoom-in'), zoomOut = zoom.querySelector('.zoom-out');
+    const pin = mapBox.querySelector('.map-pin');
+    let level = 0, token = 0;
+    const mapSrc = (l) => {
+      const k = 2 ** -l, w = span.lon * k / 2, h = span.lat * k / 2;
+      const bbox = [center.lon - w, center.lat - h, center.lon + w, center.lat + h].map((v) => v.toFixed(5)).join('%2C');
+      return `https://www.openstreetmap.org/export/embed.html?bbox=${bbox}&layer=mapnik`;
+    };
+    const setZoom = (step) => {
+      const next = Math.max(MIN, Math.min(MAX, level + step));
+      if (next === level) return;
+      level = next;
+      zoomIn.disabled = level >= MAX;
+      zoomOut.disabled = level <= MIN;
+      const t = ++token;
+      // wczytywania, które nie zdążyły się pokazać, są już nieaktualne
+      mapBox.querySelectorAll('iframe.map-next:not(.shown)').forEach((f) => f.remove());
+      const frame = mapBox.querySelector('iframe').cloneNode(false);
+      frame.className = 'map-next';
+      frame.loading = 'eager';
+      frame.src = mapSrc(level);
+      pin.before(frame);
+      frame.addEventListener('load', () => setTimeout(() => {   // chwila na dociągnięcie kafelków mapy
+        if (t !== token || !frame.isConnected) return;
+        frame.classList.add('shown');
+        setTimeout(() => {
+          if (!frame.isConnected) return;
+          while (frame.previousElementSibling && frame.previousElementSibling.tagName === 'IFRAME') frame.previousElementSibling.remove();
+          frame.className = '';
+        }, 550);
+      }, 800), { once: true });
+    };
+    zoomIn.addEventListener('click', () => setZoom(1));
+    zoomOut.addEventListener('click', () => setZoom(-1));
+  }
 
   /* Voucher: kliknięcie, dotknięcie, Enter lub spacja obraca go na drugą stronę. Napis i opis dla czytnika
      ekranu mówią, którą stronę widać. */
