@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<!--
+  Azyl Piękna · salon kosmetologiczny, Lubin
+  Projekt i realizacja: Paweł Hejna · https://github.com/m4hazar
+-->
+<html lang="pl" class="legal">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Polityka prywatności i cookies · Azyl Piękna</title>
+<meta name="description" content="Polityka prywatności i informacja o plikach cookies strony salonu Azyl Piękna w Lubinie.">
+<meta name="author" content="Paweł Hejna">
+<meta name="theme-color" content="#1E130B">
+<meta name="color-scheme" content="dark">
+<meta name="format-detection" content="telephone=no">
+<link rel="canonical" href="https://azylpieknajw.pl/polityka-prywatnosci.html">
+<link rel="author" href="humans.txt">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/CormorantGaramond-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/fonts.css">
+<script src="assets/js/boot.js"></script>
+<style>
+:root{
+  --night:#1E130B;--night-2:#2A1A0F;--night-3:#3a2516;
+  --gold:#B28A4D;--gold-mid:#D2AE6A;--gold-light:#EAD5A8;--gold-pale:#F5E5B8;
+  --ivory:#F6EEE2;--on-dark:#E9DFD1;--mute:#B5A48F;
+  --line:rgb(210 174 106 / 45%);--line-soft:rgb(210 174 106 / 22%);
+  --f-display:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --f-body:"Source Sans 3","Segoe UI",Roboto,Arial,sans-serif;
+  --f-label:"Tenor Sans","Source Sans 3","Segoe UI",sans-serif;
+  --ease-out:cubic-bezier(.16,1,.3,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scrollbar-gutter:stable;scrollbar-color:rgb(210 174 106 / 45%) var(--night);background:var(--night)}
+body{display:flex;flex-direction:column;min-height:100svh;margin:0;background:radial-gradient(120% 80% at 50% 0%,var(--night-3) 0%,var(--night-2) 38%,var(--night) 75%) fixed var(--night);color:var(--on-dark);font-family:var(--f-body);font-size:17px;line-height:1.75;-webkit-font-smoothing:antialiased;font-variant-numeric:lining-nums proportional-nums}
+/* ziarno jak na stronie głównej */
+body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.07;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+::selection{background:rgb(210 174 106 / 32%)}
+a,button{-webkit-tap-highlight-color:transparent}
+a{color:var(--gold-light);text-decoration-color:rgb(210 174 106 / 50%);text-underline-offset:3px;transition:color .3s,text-decoration-color .3s}
+@media (hover:hover){a:hover{color:var(--gold-pale);text-decoration-color:var(--gold-mid)}}
+:focus-visible{outline:2px solid var(--gold-mid);outline-offset:4px}
+@media (prefers-reduced-motion:no-preference){.legal{scroll-behavior:smooth}}
+
+.doc{flex:1;width:100%;max-width:46rem;margin:0 auto;padding:clamp(40px,8vh,90px) 20px 64px}
+h1,h2{font-family:var(--f-display);font-weight:400;line-height:1.1;text-wrap:balance}
+h1{margin:36px 0 10px;color:var(--ivory);font-size:clamp(2.3rem,5.4vw,3.6rem)}
+h1 em{font-style:italic;color:var(--gold-mid)}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){
+  h1 em{padding-right:.06em;background:linear-gradient(100deg,var(--gold) 0%,var(--gold-mid) 35%,var(--gold-pale) 60%,var(--gold-mid) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+}
+h2{margin:44px 0 10px;color:var(--gold-light);font-size:1.65rem}
+p{margin:0 0 14px;text-wrap:pretty}
+ul{margin:0 0 14px;padding-left:1.2em}
+li{margin-bottom:4px}
+li::marker{color:var(--gold)}
+.muted{color:var(--mute);font-size:.92rem}
+/* złota kreska pod nagłówkiem, rysuje się od środka jak w hero */
+.rule{width:min(240px,50vw);height:1px;margin:22px 0 8px;background:linear-gradient(90deg,var(--gold),transparent);transform-origin:left;animation:rule-in 1.4s cubic-bezier(.87,0,.13,1) .2s backwards}
+@keyframes rule-in{from{transform:scaleX(0)}}
+
+/* pigułka „Strona główna” i przycisk „na górę”, jak na obecnej stronie */
+.back-link,.to-top{display:inline-flex;align-items:center;border:1px solid var(--line);color:var(--gold-light);text-decoration:none;transition:background-color .45s var(--ease-out),border-color .45s var(--ease-out),opacity .35s,visibility .35s,translate .35s}
+.back-link{gap:12px;min-height:44px;padding:12px 22px 12px 18px;border-radius:999px;font-family:var(--f-label);font-size:12px;letter-spacing:.2em;text-transform:uppercase}
+.back-link svg,.to-top svg{width:18px;height:18px;fill:none;stroke:currentcolor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s var(--ease-out)}
+.to-top{position:fixed;z-index:5;right:max(18px,env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));justify-content:center;width:46px;height:46px;border-radius:50%;background-color:rgb(30 19 11 / 55%);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:0;visibility:hidden;translate:0 10px}
+.to-top.show{opacity:1;visibility:visible;translate:none}
+@media (hover:hover){
+  .back-link:hover,.to-top:hover{background-color:rgb(234 213 168 / 10%);border-color:var(--gold-light);color:var(--gold-light)}
+  .back-link:hover svg{transform:translateX(-4px)}
+  .to-top:hover svg{transform:translateY(-3px)}
+}
+@media (hover:none){.back-link:active,.to-top:active{background-color:rgb(234 213 168 / 10%);border-color:var(--gold-light)}}
+
+/* stopka jak na stronie głównej */
+.site-footer{border-top:1px solid rgb(178 138 77 / 18%);padding:22px 20px calc(22px + env(safe-area-inset-bottom,0px));color:var(--mute);font-size:.8rem;text-align:center}
+.site-footer p{margin:0;line-height:1.8}
+.site-footer i{margin:0 .35em;color:var(--gold);font-style:normal}
+.site-footer a{color:var(--on-dark)}
+.site-footer .credit{margin-top:6px;color:rgb(181 164 143 / 78%);font-family:var(--f-label);font-size:.72rem;letter-spacing:.22em;text-transform:uppercase}
+.site-footer .credit a{padding-bottom:3px;background:linear-gradient(currentcolor,currentcolor) 0 100%/0 1px no-repeat;color:var(--gold-mid);text-decoration:none;transition:background-size .45s ease,color .3s}
+.site-footer .credit a:hover,.site-footer .credit a:focus-visible{background-size:100% 1px;color:var(--gold-light)}
+@media (max-width:560px){
+  .site-footer i{display:block;height:0;overflow:hidden}
+  .site-footer{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+}
+
+/* przejście ze stroną główną: miękkie przenikanie, treść polityki wyłania się od dołu */
+@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+::view-transition-group(root){animation-duration:.45s}
+.doc{view-transition-name:legal-main}
+::view-transition-new(legal-main){animation:legal-in .7s var(--ease-out) .15s both}
+@keyframes legal-in{from{opacity:0;transform:translateY(18px)}}
+@keyframes page-fade{from{opacity:0}}
+.page-in body{animation:page-fade .6s var(--ease-out) backwards}
+.leaving body{opacity:0;transition:opacity .25s ease-in}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+@media print{
+  html,body{background:#fff!important;color:#2A1A0F!important}
+  h1,h2,a,.muted,.site-footer{color:#2A1A0F!important}
+  h1 em{background:none!important;color:#7A5A28!important;-webkit-text-fill-color:#7A5A28}
+  .back-link,.to-top,body::after{display:none!important}
+}
+</style>
+</head>
+<body id="top">
+<main class="doc">
+  <a class="back-link" href="./"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Strona główna</a>
+  <h1>Polityka prywatności <em>i cookies</em></h1>
+  <div class="rule" aria-hidden="true"></div>
+  <p class="muted">Obowiązuje od 6 grudnia 2026 r.</p>
+
+  <h2>Administrator</h2>
+  <p>Administratorem danych jest Julia Wróbel, prowadząca działalność gospodarczą pod firmą Julia Wróbel (salon Azyl Piękna), ul. Grabowa 55B, 59-300 Lubin, NIP 9131641483, REGON 541454943. W sprawach dotyczących danych możesz napisać na adres <a href="mailto:azylpieknajw@gmail.com">azylpieknajw@gmail.com</a>, zadzwonić pod numer <a href="tel:+48660249109">+48&nbsp;660&nbsp;249&nbsp;109</a> albo wysłać list na adres salonu.</p>
+
+  <h2>Pliki cookies</h2>
+  <p>Ta strona nie zapisuje plików cookies i nie korzysta z narzędzi analitycznych, reklamowych ani śledzących. Czcionki, zdjęcia i skrypty są ładowane z tego samego serwera, bez udziału zewnętrznych dostawców. Jedynym wyjątkiem jest mapa dojazdu, opisana niżej. Ona również nie zapisuje plików cookies.</p>
+  <p>W pamięci Twojej przeglądarki (localStorage) zapisujemy tylko jedną informację: że zamknięto komunikat o cookies, aby nie pokazywał się przy każdej wizycie. Nie zawiera ona danych osobowych, nie jest nigdzie wysyłana i możesz ją usunąć w ustawieniach przeglądarki.</p>
+
+  <h2>Dane przetwarzane podczas wizyty na stronie</h2>
+  <p>Strona nie ma formularzy i nie zbiera danych osobowych. Serwer, na którym działa strona, może automatycznie zapisywać standardowe dane techniczne (adres IP, datę i godzinę wizyty, adres otwartej podstrony, typ przeglądarki) w dziennikach serwera. Służą one wyłącznie zapewnieniu bezpieczeństwa i prawidłowego działania strony (art. 6 ust. 1 lit. f RODO) i są przechowywane przez okres określony przez dostawcę hostingu.</p>
+
+  <h2>Mapa dojazdu</h2>
+  <p>Mapa w sekcji Kontakt pochodzi z serwisu OpenStreetMap, prowadzonego przez OpenStreetMap Foundation z siedzibą w Wielkiej Brytanii. Wczytuje się dopiero wtedy, gdy przewiniesz stronę w pobliże tej sekcji. Twoja przeglądarka pobiera wówczas fragmenty mapy bezpośrednio z serwerów OpenStreetMap, które otrzymują Twój adres IP i podstawowe dane techniczne, takie jak typ przeglądarki oraz data i godzina. Adresu naszej strony nie przekazujemy. Mapę pokazujemy, żeby łatwiej było do nas trafić, co jest naszym prawnie uzasadnionym interesem (art. 6 ust. 1 lit. f RODO). Dla Wielkiej Brytanii Komisja Europejska wydała decyzję stwierdzającą odpowiedni stopień ochrony danych osobowych (art. 45 RODO). Szczegóły znajdziesz w <a href="https://osmfoundation.org/wiki/Privacy_Policy" target="_blank" rel="noopener">polityce prywatności OpenStreetMap Foundation</a>.</p>
+
+  <h2>Rezerwacje i kontakt</h2>
+  <p>Wizyty rezerwujesz w serwisie Booksy. Dane podane przy rezerwacji są przetwarzane w celu umówienia i przeprowadzenia wizyty (art. 6 ust. 1 lit. b RODO), a w zakresie działania samego serwisu zgodnie z polityką prywatności Booksy.</p>
+  <p>Możesz też zadzwonić, napisać e-mail albo wiadomość na WhatsAppie, Instagramie lub w Messengerze. Dane przekazane w ten sposób, na przykład imię, numer telefonu, nazwę profilu i treść wiadomości, wykorzystujemy tylko do odpowiedzi i umówienia wizyty (art. 6 ust. 1 lit. b i f RODO) i przechowujemy tak długo, jak jest to do tego potrzebne. Podanie danych jest dobrowolne, ale bez nich nie odpowiemy na wiadomość ani nie umówimy wizyty.</p>
+
+  <h2>Odnośniki i media społecznościowe</h2>
+  <p>Strona zawiera zwykłe odnośniki do serwisów Booksy, Instagram, Facebook, Messenger, WhatsApp, Mapy Google (wyznaczanie trasy) i GitHub (autor strony). Dopóki ich nie klikniesz, strona nie przekazuje tym serwisom żadnych danych. Po przejściu obowiązują zasady danego serwisu, w tym jego pliki cookies. Instagram, Facebook i Messenger prowadzi Meta Platforms Ireland Limited, a WhatsApp prowadzi WhatsApp Ireland Limited.</p>
+
+  <h2>Odbiorcy danych</h2>
+  <p>Dane mogą otrzymać tylko podmioty, które pomagają nam prowadzić stronę i kontakt z Tobą: dostawca hostingu, Google (poczta Gmail), Booksy oraz Meta, gdy korzystasz z ich serwisów. Poza mapą opisaną wyżej nie przekazujemy danych poza Europejski Obszar Gospodarczy. Google, Booksy i Meta mogą przetwarzać dane także poza EOG, na zasadach i z zabezpieczeniami opisanymi w swoich politykach prywatności. Dane nie podlegają zautomatyzowanemu podejmowaniu decyzji, w tym profilowaniu.</p>
+
+  <h2>Twoje prawa</h2>
+  <ul>
+    <li>dostęp do swoich danych oraz otrzymanie ich kopii,</li>
+    <li>sprostowanie, usunięcie lub ograniczenie przetwarzania danych,</li>
+    <li>wniesienie sprzeciwu wobec przetwarzania opartego na prawnie uzasadnionym interesie,</li>
+    <li>przeniesienie danych podanych w celu umówienia i przeprowadzenia wizyty,</li>
+    <li>skarga do Prezesa Urzędu Ochrony Danych Osobowych (ul. Stawki 2, 00-193 Warszawa).</li>
+  </ul>
+
+  <h2>Opinie</h2>
+  <p>Ocena i liczba opinii na stronie głównej pochodzą z profilu salonu w serwisie Booksy. Zasady dodawania i weryfikowania opinii określa Booksy.</p>
+</main>
+
+<footer class="site-footer">
+  <p>Azyl Piękna Julia Wróbel <i aria-hidden="true">·</i> NIP 9131641483 <i aria-hidden="true">·</i> ul. Grabowa 55B, 59-300 Lubin</p>
+  <p class="credit">© 2026 Azyl Piękna <i aria-hidden="true">·</i> Projekt i realizacja: <a href="https://github.com/m4hazar" target="_blank" rel="noopener">Paweł Hejna</a></p>
+</footer>
+
+<a class="to-top" href="#top" aria-label="Przewiń na górę"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 18.5V6M6.5 11.5 12 6l5.5 5.5"/></svg></a>
+
+<script>
+(() => {
+  'use strict';
+  const doc = document.documentElement;
+
+  /* Sierotki: twarda spacja po jednoliterowych wyrazach, jak na stronie głównej. */
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+    acceptNode: (n) => n.parentElement.closest('script,style,svg') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT
+  });
+  for (let n; (n = walker.nextNode());) {
+    const t = n.nodeValue.replace(/(^|[\s„(])([aiouwzAIOUWZ])\s+/g, '$1$2 ');
+    if (t !== n.nodeValue) n.nodeValue = t;
+  }
+
+  /* Strzałka „na górę”: pojawia się w rogu po przewinięciu o pół ekranu (jak na obecnej stronie). */
+  const toTop = document.querySelector('.to-top');
+  const update = () => toTop.classList.toggle('show', scrollY > innerHeight * 0.5);
+  addEventListener('scroll', update, { passive: true });
+  update();
+
+  /* Przeglądarki bez View Transitions (klasa .no-vt z boot.js): treść płynnie znika przed przejściem na stronę główną. */
+  if (doc.classList.contains('no-vt')) {
+    document.addEventListener('click', (e) => {
+      const link = e.target.closest('a[href]');
+      if (!link || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      if (link.target || link.hasAttribute('download')) return;
+      const url = new URL(link.href, location.href);
+      if (url.origin !== location.origin || url.pathname === location.pathname) return;
+      e.preventDefault();
+      doc.classList.add('leaving');
+      setTimeout(() => location.assign(url.href), 250);
+    });
+    addEventListener('pageshow', (e) => { if (e.persisted) doc.classList.remove('leaving'); });
+  }
+})();
+</script>
+</body>
+</html>

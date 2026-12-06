@@ -1,13 +1,7 @@
 <!DOCTYPE html>
 <!--
-  Azyl Piękna · makieta strony głównej (head spa jako specjalność + pełna oferta, rezerwacje w Booksy)
-  - Intro (lot kolibra do sygnetu) to niezmienione pliki z azylpieknajw.pl: boot.js, gsap.min.js, flap.js, intro.js
-    i animowane logo <svg class="logo-anim">. Tło hero jest identyczne jak na obecnej stronie, bo obrysy piór są malowane tłem.
-  - Kolory i kroje z site.css. Fonty z Google Fonts tylko w podglądzie; na produkcji własny fonts.css (strona bez połączeń z Google).
-  - Zdjęcia: kadry 4:5 z oryginałów w folderze marki, z jedną lekką, ciepłą korektą (assets/img/foto). Bez fotomontaży i bez stocku.
-    Przed publikacją: pisemne zgody osób widocznych na zdjęciach zabiegów.
-  - Usługi, czasy, godziny i opis „O mnie” z Booksy (eksport 30.11.2026). Cen celowo nie ma: cennik jest tylko w Booksy.
-  - Favicon, og-image i polityka prywatności wskazują na obecną stronę; na produkcji ścieżki względne.
+  Azyl Piękna · salon kosmetologiczny, Lubin
+  Projekt i realizacja: Paweł Hejna · https://github.com/m4hazar
 -->
 <html lang="pl" class="home">
 <head>
@@ -16,8 +10,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Azyl Piękna · Head spa, twarz, manicure i pedicure w Lubinie</title>
 <meta name="description" content="Head spa z trichoskopią, zabiegi na twarz PCA Skin, manicure i pedicure (także dla panów) oraz henna brwi w Lubinie, ul. Grabowa 55B. Rezerwacja w Booksy.">
+<meta name="author" content="Paweł Hejna">
 <meta name="theme-color" content="#1E130B">
+<meta name="color-scheme" content="dark">
+<meta name="format-detection" content="telephone=no">
 <link rel="canonical" href="https://azylpieknajw.pl/">
+<link rel="author" href="humans.txt">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pl_PL">
 <meta property="og:site_name" content="Azyl Piękna">
@@ -29,25 +27,40 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Logo salonu Azyl Piękna: złote litery JW w okręgu z kolibrem">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="https://azylpieknajw.pl/favicon.ico" sizes="any">
-<link rel="icon" href="https://azylpieknajw.pl/assets/img/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="https://azylpieknajw.pl/assets/img/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,400&family=Source+Sans+3:wght@400;600&family=Tenor+Sans&display=swap" rel="stylesheet">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/CormorantGaramond-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/fonts.css">
 <script src="assets/js/boot.js"></script>
 <script>
-/* Strona jest długa, a lot kolibra zakłada widok od góry. Wejście linkiem do sekcji (#kontakt itp.): bez intro.
-   Zwykłe wejście lub odświeżenie: przeglądarka nie przywraca przewinięcia, lot zawsze startuje w hero. */
+/* Kiedy leci koliber. Lot przy zwykłym wejściu i przy każdym odświeżeniu, także gdy w adresie została #sekcja
+   albo strona była wcześniej otwarta z innej podstrony (przeglądarka zostawia wtedy stary referrer).
+   Bez lotu: wstecz/dalej, powrót z polityki prywatności, wejście linkiem prosto do sekcji (#kontakt) i ograniczony ruch.
+   Strona jest długa, a lot zakłada widok od góry, więc w czasie lotu przeglądarka nie przywraca przewinięcia. */
 (() => {
   const doc = document.documentElement;
-  if (!doc.classList.contains('intro')) return;
-  if (location.hash.length > 1) {
-    doc.classList.remove('intro');
-    return;
+  doc.classList.add('js');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const type = performance.getEntriesByType('navigation')[0]?.type || 'navigate';
+  let fromPolicy = false;
+  try { fromPolicy = /\/polityka-prywatnosci(\.html)?$/.test(new URL(document.referrer).pathname); } catch { /* brak referrera */ }
+  const intro = type === 'reload' || (type !== 'back_forward' && !fromPolicy && location.hash.length < 2);
+  doc.classList.toggle('intro', intro);
+  if (!intro) return;
+  doc.classList.remove('page-in');
+  if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+  if ('scrollRestoration' in history) {
+    history.scrollRestoration = 'manual';
+    // po locie przewinięcie znowu pamięta przeglądarka: „wstecz” z polityki wraca do stopki
+    document.addEventListener('intro:end', () => { history.scrollRestoration = 'auto'; }, { once: true });
   }
-  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-  scrollTo(0, 0);
+  const toTop = () => { if (doc.classList.contains('intro')) scrollTo(0, 0); };
+  toTop();
+  addEventListener('DOMContentLoaded', toTop, { once: true });
+  addEventListener('load', toTop, { once: true });
+  // jak w boot.js: gdyby intro.js się nie wczytał, treść pokaże się po 4 s
+  setTimeout(() => { if (!doc.classList.contains('animated')) doc.classList.remove('intro'); }, 4000);
 })();
 </script>
 <script src="assets/js/gsap.min.js" defer></script>
@@ -66,6 +79,8 @@
   "telephone": "+48 660 249 109",
   "email": "azylpieknajw@gmail.com",
   "address": {"@type": "PostalAddress", "streetAddress": "ul. Grabowa 55B", "postalCode": "59-300", "addressLocality": "Lubin", "addressCountry": "PL"},
+  "geo": {"@type": "GeoCoordinates", "latitude": 51.40429, "longitude": 16.18730},
+  "hasMap": "https://www.google.com/maps/dir/?api=1&destination=ul.%20Grabowa%2055B%2C%2059-300%20Lubin",
   "areaServed": {"@type": "City", "name": "Lubin"},
   "openingHoursSpecification": [
     {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "10:00", "closes": "19:00"},
@@ -97,14 +112,18 @@
   --wrap:1160px;--top-h:76px;
 }
 *,*::before,*::after{box-sizing:border-box}
-html{scrollbar-gutter:stable;background:var(--night);scroll-padding-top:calc(var(--top-h) + 16px)}
+/* ciemny pasek przewijania w złotym odcieniu zamiast jasnego systemowego przy ciemnym hero */
+html{scrollbar-gutter:stable;scrollbar-color:rgb(210 174 106 / 45%) var(--night);background:var(--night);scroll-padding-top:calc(var(--top-h) + 16px)}
 body{margin:0;font-family:var(--f-body);font-size:17px;line-height:1.65;color:var(--ink);background:var(--ivory);-webkit-font-smoothing:antialiased;overflow-x:hidden;font-variant-numeric:lining-nums proportional-nums}
 /* ziarno na całej stronie, jak na obecnej stronie */
 body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.07;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 img{display:block;max-width:100%}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--ink);outline-offset:4px}
-.dark :focus-visible,.hero :focus-visible,.top :focus-visible,.mbar :focus-visible,.site-footer :focus-visible{outline-color:var(--gold-mid)}
+.dark :focus-visible,.hero :focus-visible,.top :focus-visible,.mbar :focus-visible,.site-footer :focus-visible,.cookie-notice :focus-visible{outline-color:var(--gold-mid)}
+::selection{background:rgb(210 174 106 / 32%)}
+/* dotyk: bez prostokątnego błysku przeglądarki; potwierdzenie naciśnięcia daje :active niżej */
+a,button,summary{-webkit-tap-highlight-color:transparent}
 .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .skip{position:fixed;left:12px;top:-60px;z-index:40;padding:12px 18px;border-radius:999px;background:var(--ivory);color:var(--ink);font-family:var(--f-label);font-size:12px;letter-spacing:.16em;text-transform:uppercase;text-decoration:none}
 .skip:focus{top:12px}
@@ -139,7 +158,10 @@ section{padding:clamp(72px,9vw,124px) 0}
 }
 
 /* nagłówek: przezroczysty nad hero, ciemny od pierwszego przewinięcia; logo i przycisk dopiero za hero */
-.top{position:fixed;inset:0 0 auto;z-index:20;transition:background-color .4s,border-color .4s;border-bottom:1px solid transparent}
+.top{position:fixed;inset:0 0 auto;z-index:20;border-bottom:1px solid transparent;transition:background-color .4s,border-color .4s,opacity 1s var(--ease-out) .5s,translate 1s var(--ease-out) .5s}
+/* w czasie lotu kolibra pasek czeka, potem spływa z góry, gdy treść hero zaczyna się pojawiać */
+html.intro .top{opacity:0;visibility:hidden;translate:0 -14px;transition:none}
+html.intro .mbar{visibility:hidden}
 .top.solid{background:rgb(30 19 11 / 92%);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom-color:var(--line-soft)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;height:var(--top-h)}
 .top-brand,.top .btn{opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s}
@@ -198,8 +220,11 @@ section{padding:clamp(72px,9vw,124px) 0}
 
 /* ===== hero = obecna strona: to samo tło, sygnet z lotem kolibra ===== */
 .lock,.lock body{overflow:hidden}
+/* przewijanie zablokowane od pierwszego malowania, a nie dopiero, gdy wczyta się intro.js */
+.intro:not(.animated),.intro:not(.animated) body{overflow:hidden}
 .hero{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:100px 20px 56px;text-align:center;color:var(--on-dark);background-color:var(--night);clip-path:inset(0)}
-/* tło przypięte do okna przez position:fixed (iOS ignoruje background-attachment:fixed); intro.js liczy obrysy piór z tego samego gradientu */
+/* tło i iskry przypięte do okna przez position:fixed (iOS ignoruje background-attachment:fixed), przycięte do hero przez clip-path;
+   kolejność jak na obecnej stronie: tło (::before), iskry (1), treść (2). intro.js liczy obrysy piór z tego samego gradientu */
 .hero::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(120% 80% at 50% 28%,var(--night-3) 0%,var(--night-2) 38%,var(--night) 75%);pointer-events:none}
 .hero-inner{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center}
 .sparks{position:fixed;inset:0;z-index:1;width:100%;height:100%;pointer-events:none}
@@ -210,7 +235,9 @@ section{padding:clamp(72px,9vw,124px) 0}
 .logo-wrap::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;-webkit-mask:url("assets/img/sygnet-zloty.svg") center/100% 100% no-repeat;mask:url("assets/img/sygnet-zloty.svg") center/100% 100% no-repeat;background:linear-gradient(110deg,transparent 38%,rgb(255 246 222 / 80%) 50%,transparent 62%) 100% 0/300% 100% no-repeat}
 .shine .logo-wrap::after{animation:shine 1.7s cubic-bezier(.45,0,.2,1)}
 @keyframes shine{from{opacity:1;background-position:100% 0}to{opacity:1;background-position:0 0}}
-.intro .reveal{opacity:0}
+.intro .reveal{opacity:0;pointer-events:none}
+/* kliknięcie w sygnet odtwarza lot (jak dawny przycisk „Odtwórz lot ponownie”) */
+.animated .mark{cursor:pointer}
 .intro:not(.animated) .logo{opacity:0}
 .name{margin:0;padding-left:.16em;color:var(--gold-mid);font-family:var(--f-display);font-size:clamp(1.7rem,4vw,2.5rem);font-weight:500;line-height:1.05;letter-spacing:.16em;text-transform:uppercase}
 @supports ((-webkit-background-clip:text) or (background-clip:text)){.name{margin-block:-.25em;padding-block:.25em;background:linear-gradient(100deg,var(--gold) 0%,var(--gold-mid) 38%,var(--gold-pale) 55%,var(--gold-mid) 72%,var(--gold) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}}
@@ -220,7 +247,7 @@ section{padding:clamp(72px,9vw,124px) 0}
 .brand::after{background:linear-gradient(90deg,var(--gold),rgb(178 138 77 / 0%))}
 .tagline{margin:12px 0 0;padding-left:.3em;color:var(--mute);font-family:var(--f-label);font-size:.69rem;font-weight:400;line-height:1.9;letter-spacing:.3em;text-transform:uppercase}
 .tagline i{margin:0 .35em;color:var(--gold);font-style:normal}
-.divider{width:min(240px,50vw);height:1px;margin:clamp(20px,3.4vh,32px) auto;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.divider,.rule{width:min(240px,50vw);height:1px;margin:clamp(20px,3.4vh,32px) auto;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
 .hero-title{margin:0;font-family:var(--f-display);color:var(--ivory);font-size:clamp(2.4rem,5.4vw,4.2rem);line-height:1.05;text-wrap:balance}
 .hero-title em{font-style:italic}
 .hero .lead{max-width:36rem;margin:16px auto 0;font-size:clamp(1rem,1.6vw,1.12rem);line-height:1.7;color:var(--on-dark)}
@@ -240,6 +267,12 @@ section{padding:clamp(72px,9vw,124px) 0}
    Właściwość translate, żeby nie gryzła się z transform przy hover. */
 .js .rise{opacity:0;translate:0 24px;transition:opacity 1.2s var(--ease-out) var(--d,0s),translate 1.2s var(--ease-out) var(--d,0s),transform .35s var(--ease-out),border-color .35s}
 .js .rise.in{opacity:1;translate:none}
+/* złote kreski w sekcjach rysują się od środka tym samym ruchem co kreska w hero po locie (expo.inOut, 1,4 s) */
+.js .rule{transform:scaleX(0);transition:transform 1.4s cubic-bezier(.87,0,.13,1) .15s}
+.js .rule.in{transform:none}
+/* zdjęcie w łuku lekko „osiada” przy pojawieniu się */
+.js .frame.rise img{scale:1.06;transition:scale 1.8s var(--ease-out) var(--d,0s)}
+.js .frame.rise.in img{scale:none}
 
 /* zdjęcie w łuku z cienką wewnętrzną linią (jak ramka vouchera); łuk jest półkolem przy każdej szerokości */
 .frame{position:relative;overflow:hidden;border-radius:50% 50% var(--r) var(--r) / 40% 40% var(--r) var(--r)}
@@ -272,7 +305,7 @@ section{padding:clamp(72px,9vw,124px) 0}
 .ritual-card::after{content:"";position:absolute;inset:10px;border:1px solid rgb(210 174 106 / 11%);border-radius:50% 50% 5px 5px / calc(var(--ay) - 10px) calc(var(--ay) - 10px) 5px 5px;pointer-events:none}
 .ritual-card h2{margin-bottom:14px}
 .ritual-card .lead{margin:0 auto;max-width:40ch;text-wrap:balance}
-.ritual-card .divider{margin:clamp(26px,3.4vw,38px) auto clamp(10px,1.6vw,18px)}
+.ritual-card .rule{margin:clamp(26px,3.4vw,38px) auto clamp(10px,1.6vw,18px)}
 .rituals{margin:0;padding:0;list-style:none;text-align:left}
 .rituals li{padding:clamp(16px,2vw,22px) 0}
 .r-row{display:flex;align-items:baseline;gap:16px}
@@ -335,7 +368,7 @@ section{padding:clamp(72px,9vw,124px) 0}
 .faq-head{text-align:center}
 .faq-head h2{margin-bottom:14px}
 .faq-head .lead{margin:0 auto;max-width:40ch}
-.faq-head .divider{margin:clamp(26px,3.4vw,38px) auto clamp(30px,4vw,48px)}
+.faq-head .rule{margin:clamp(26px,3.4vw,38px) auto clamp(30px,4vw,48px)}
 .faq-list{max-width:820px;margin-inline:auto}
 details.q{border-top:1px solid rgb(122 90 40 / 28%);padding:22px 0}
 details.q:last-of-type{border-bottom:1px solid rgb(122 90 40 / 28%)}
@@ -344,6 +377,12 @@ details.q summary::-webkit-details-marker{display:none}
 details.q summary::after{content:"";flex:none;width:14px;height:14px;margin-top:.55em;background:linear-gradient(var(--gold-ink),var(--gold-ink)) center/100% 1px no-repeat,linear-gradient(var(--gold-ink),var(--gold-ink)) center/1px 100% no-repeat;transition:transform .4s var(--ease-out)}
 details.q[open] summary::after{transform:rotate(45deg)}
 details.q p{margin:12px 0 0;color:var(--ink-soft);max-width:62ch}
+/* odpowiedź rozwija się miękko (Chrome i Edge; inne przeglądarki otwierają ją od razu, jak dotąd) */
+@media (prefers-reduced-motion:no-preference){
+  :root{interpolate-size:allow-keywords}
+  details.q::details-content{block-size:0;opacity:0;overflow:clip;transition:block-size .55s var(--ease-out),opacity .45s var(--ease-out),content-visibility .55s allow-discrete}
+  details.q[open]::details-content{block-size:auto;opacity:1}
+}
 
 /* kontakt */
 /* kolumny wyśrodkowane względem siebie w pionie: krótsza ma tyle samo miejsca nad sobą co pod sobą */
@@ -354,8 +393,8 @@ details.q p{margin:12px 0 0;color:var(--ink-soft);max-width:62ch}
 .rows li{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:16px 0;border-top:1px solid var(--line-soft)}
 .rows li:last-child{border-bottom:1px solid var(--line-soft)}
 .rows span{font-family:var(--f-label);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);padding-top:3px}
-.rows a{text-decoration:none;color:var(--gold-light);border-bottom:1px solid rgb(210 174 106 / 35%)}
-.rows a:hover{color:var(--gold-pale);border-color:var(--gold-mid)}
+.rows a{text-decoration:none;color:var(--gold-light);border-bottom:1px solid rgb(210 174 106 / 35%);transition:border-color .3s,color .3s}
+@media (hover:hover){.rows a:hover{color:var(--gold-pale);border-color:var(--gold-mid)}}
 .rows .route{display:inline-block;margin-top:6px;font-size:15px}/* „napisz do mnie”: małe obrysowane pigułki pod przyciskiem Booksy, cienkie ikony jak przy linkach w hero */
 .write-label{margin:clamp(34px,4vw,46px) 0 14px}
 .write{display:flex;flex-wrap:wrap;gap:8px}
@@ -373,17 +412,44 @@ details.q p{margin:12px 0 0;color:var(--ink-soft);max-width:62ch}
 @keyframes pin{from{transform:scale(.4);opacity:1}to{transform:scale(1.6);opacity:0}}
 .map-pin span{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);white-space:nowrap;padding:7px 14px;border-radius:999px;background:rgb(30 19 11 / 88%);border:1px solid var(--line-soft);font-family:var(--f-label);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-light)}
 .map::after{content:"";position:absolute;inset:8px;border:1px solid rgb(210 174 106 / 30%);border-radius:8px;pointer-events:none}
-.map-link{position:absolute;inset:0;z-index:1}
+.map-link{position:absolute;inset:0;z-index:1;transition:background-color .5s var(--ease-out)}
 @media (hover:hover){.map-link:hover{background:rgb(210 174 106 / 6%)}}
-/* stopka: jak na obecnej stronie */
+/* stopka: jak na obecnej stronie; złota linia pod nazwiskiem autora rysuje się przy najechaniu */
 .site-footer{background:var(--night);color:var(--mute);border-top:1px solid rgb(178 138 77 / 18%);padding:22px 20px calc(22px + env(safe-area-inset-bottom,0px));font-size:.8rem;text-align:center}
 .site-footer p{margin:0;line-height:1.8}
 .site-footer i{margin:0 .35em;color:var(--gold);font-style:normal}
-.site-footer a{color:var(--on-dark);text-decoration-color:rgb(210 174 106 / 50%);text-underline-offset:3px}
+.site-footer a{color:var(--on-dark);text-decoration-color:rgb(210 174 106 / 50%);text-underline-offset:3px;transition:color .3s,text-decoration-color .3s}
+@media (hover:hover){.site-footer a:hover{color:var(--gold-light);text-decoration-color:var(--gold-mid)}}
 .site-footer .credit{margin-top:6px;color:rgb(181 164 143 / 78%);font-family:var(--f-label);font-size:.72rem;letter-spacing:.22em;text-transform:uppercase}
-.site-footer .credit a{color:var(--gold-mid);text-decoration:none}
+.site-footer .credit a{padding-bottom:3px;background:linear-gradient(currentcolor,currentcolor) 0 100%/0 1px no-repeat;color:var(--gold-mid);text-decoration:none;transition:background-size .45s ease,color .3s}
+.site-footer .credit a:hover,.site-footer .credit a:focus-visible{background-size:100% 1px;color:var(--gold-light)}
+
+/* informacja o cookies: jak na obecnej stronie (pojawia się po locie kolibra), w kształcie pigułki jak przyciski */
+.cookie-notice{position:fixed;z-index:35;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:12px 18px;width:min(560px,calc(100% - 24px));padding:10px 10px 10px 24px;border:1px solid var(--line-soft);border-radius:999px;background:rgb(42 26 15 / 92%);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 18px 40px -20px rgb(0 0 0 / 70%);color:var(--on-dark);font-size:14px;line-height:1.5;translate:-50% 0;transition:bottom .4s var(--ease-out)}
+.cookie-notice[hidden]{display:none}
+.cookie-notice.show{animation:cookie-in .7s var(--ease-out) both}
+.cookie-notice.hide{animation:cookie-out .35s ease-in both}
+@keyframes cookie-in{from{opacity:0;translate:-50% 20px}}
+@keyframes cookie-out{to{opacity:0;translate:-50% 12px}}
+.cookie-notice p{flex:1;margin:0}
+.cookie-notice a{color:var(--gold-light);text-decoration-color:rgb(210 174 106 / 50%);text-underline-offset:3px}
+.cookie-notice .btn{flex:none;padding:11px 22px;font-size:11px;box-shadow:none;cursor:pointer}
 
 .mbar{display:none}
+
+/* przejście między stroną główną a polityką prywatności, jak na obecnej stronie: miękkie przenikanie.
+   Bez View Transitions to samo robią klasy .page-in (boot.js) i .leaving (skrypt na dole).
+   Tylko przezroczystość: przesunięcie body albo main odpięłoby przypięte do okna tło hero. */
+@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+::view-transition-group(root){animation-duration:.45s}
+@keyframes page-fade{from{opacity:0}}
+.page-in body{animation:page-fade .6s var(--ease-out) backwards}
+.leaving body{opacity:0;transition:opacity .25s ease-in}
+
+/* bez JavaScriptu: nagłówek od razu ciemny i pełny, pasek rezerwacji stale na telefonie, bez podpisu o obracaniu vouchera */
+html:not(.js) .top{background:rgb(30 19 11 / 92%);border-bottom-color:var(--line-soft)}
+html:not(.js) .top-brand,html:not(.js) .top .btn{opacity:1;visibility:visible}
+html:not(.js) .voucher-hint{display:none}
 
 /* 900-1100 px: pełna nawigacja się mieści, gdy przy logo zostaje sam sygnet, a odstępy są ciaśniejsze */
 @media (max-width:1100px){
@@ -417,6 +483,9 @@ details.q p{margin:12px 0 0;color:var(--ink-soft);max-width:62ch}
   .mbar.show{opacity:1;visibility:visible;translate:none}
   .mbar .btn{flex:1;min-height:48px;padding:12px 14px;letter-spacing:.16em;white-space:nowrap;box-shadow:none}
   .mbar .btn-line{flex:0 0 auto;padding-inline:22px;background:none;border-color:var(--line)}
+  html:not(.js) .mbar{opacity:1;visibility:visible;translate:none}
+  /* informacja o cookies podjeżdża nad pasek rezerwacji, gdy ten jest widoczny */
+  .mbar.show ~ .cookie-notice{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
   .site-footer{padding-bottom:calc(90px + env(safe-area-inset-bottom,0px))}
 }
 @media (max-width:360px){
@@ -426,26 +495,48 @@ details.q p{margin:12px 0 0;color:var(--ink-soft);max-width:62ch}
   /* na wąskim ekranie bez linii prowadzącej: czas pod nazwą */
   .r-row{flex-direction:column;align-items:flex-start;gap:0}
   .r-row .fill{display:none}
-  .r-row .time{font-size:19px}  .hero .btn{width:100%}
+  .r-row .time{font-size:19px}
+  .hero .btn{width:100%}
   .cta{width:100%}
   .closing .btn{width:100%}
   .site-footer i{display:block;height:0;overflow:hidden}
+  .cookie-notice{flex-direction:column;align-items:stretch;border-radius:20px;padding:16px 16px 14px 20px}
+  .cookie-notice .btn{width:100%}
+}
+/* dotyk: delikatne potwierdzenie naciśnięcia, jak :active na obecnej stronie */
+@media (hover:none){
+  .btn:active{background-position:100% 0;border-color:var(--gold-pale);transition-duration:.15s}
+  .btn-line:active,.mbar .btn-line:active,.write a:active{background:linear-gradient(115deg,rgb(234 213 168 / 4%),rgb(234 213 168 / 14%));border-color:var(--gold-light)}
+  .btn-ink:active{background:linear-gradient(115deg,rgb(122 90 40 / 3%),rgb(122 90 40 / 9%));border-color:var(--gold-ink)}
+  .social a:active,.rows a:active{border-color:var(--gold-mid);color:var(--gold-light)}
+  .rating:active{color:var(--gold-light);border-color:var(--line)}
+  .menu ul a:active{color:var(--gold-light)}
+  .voucher-card.flipped .voucher-hint svg{transform:rotate(-360deg)}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition:none!important;animation:none!important}
   .js .rise{opacity:1;translate:none}
+  .js .rule{transform:none}
+  .js .frame.rise img{scale:none}
 }
+/* wydruk: jasne tło, ciemny tekst, złote kursywy jako zwykły kolor, bez paska, mapy i elementów ruchu */
 @media print{
+  html,body,.hero,.dark,.about,.pillars,.faq,.site-footer{background:#fff!important;color:#2A1A0F!important}
   .js .rise,.intro .reveal{opacity:1!important;translate:none!important;transform:none!important}
-  .top,.mbar,.sparks,.social,.skip,body::after{display:none}
+  .top,.mbar,.sparks,.social,.skip,.cookie-notice,.map,.logo-anim,.voucher-hint,.hero::before,body::after{display:none!important}
+  .hero{min-height:0;padding:0 0 24px}
+  .hero-title,.hero .lead,.brand,.tagline,.dark h2,.dark h3,.dark p,.dark li,.dark .label,.dark .lead,.r-row .time,.rows span,.rows a,.site-footer a{color:#2A1A0F!important}
+  .name,h2 em,.hero-title em{background:none!important;color:#7A5A28!important;-webkit-text-fill-color:#7A5A28}
+  section{padding:28px 0}
+  .photo{max-width:240px}
+  .frame,.ritual-card,.steps li,.rituals li,.consult,details.q,.rows li{break-inside:avoid}
 }
 </style>
 </head>
 <body>
-<a class="skip" href="#o-mnie">Przejdź do treści</a>
-<canvas class="sparks" aria-hidden="true"></canvas>
+<a class="skip" href="#start">Przejdź do treści</a>
 
-<header class="top reveal">
+<header class="top">
   <div class="wrap">
     <a class="top-brand" href="#start" aria-label="Azyl Piękna, na górę strony">
       <img class="brand-mark" src="assets/img/sygnet-96.png" srcset="assets/img/sygnet-96.png 96w, assets/img/sygnet-152.png 152w" sizes="38px" alt="" width="38" height="38">
@@ -484,9 +575,10 @@ details.q p{margin:12px 0 0;color:var(--ink-soft);max-width:62ch}
 
 <!-- HERO: ta sama scena co obecna strona; koliber ląduje w sygnecie, potem pojawia się treść -->
 <section class="hero">
+  <canvas class="sparks" aria-hidden="true"></canvas>
   <div class="hero-inner">
-    <div class="mark">
-      <span class="logo-wrap"><img class="logo" src="assets/img/sygnet-zloty.svg" alt="" width="884" height="878"></span>
+    <div class="mark replay" title="Odtwórz lot kolibra">
+      <span class="logo-wrap"><img class="logo" src="assets/img/sygnet-zloty.svg" alt="" width="884" height="878" fetchpriority="high"></span>
 <svg class="logo-anim" viewBox="262 14 884 878" aria-hidden="true">
 <defs><linearGradient id="lg" gradientUnits="userSpaceOnUse" x1="76.36170196533203" y1="23.0" x2="935.3572624206544" y2="1212.697998046875">
  <stop offset="0" stop-color="#BA904D"/><stop offset=".24" stop-color="#F1DEAA"/>
@@ -529,12 +621,11 @@ details.q p{margin:12px 0 0;color:var(--ink-soft);max-width:62ch}
 <section id="o-mnie" class="about">
   <div class="wrap split">
     <div class="frame photo portrait rise">
-      <img src="assets/img/foto/julia-4x5.jpg" alt="Julia Wróbel w białej marynarce" width="1000" height="1250" loading="lazy">
+      <img src="assets/img/foto/julia-4x5.jpg" alt="Julia Wróbel w białej marynarce" width="1000" height="1250" loading="lazy" decoding="async">
     </div>
     <div>
       <h2 class="rise">Cześć, jestem <em>Julia</em></h2>
       <p class="quote rise">„Dbam o to, by każda wizyta była czasem poświęconym Tobie.”</p>
-      <!-- zdanie o studiach: z wiadomości właścicielki (06.12.2026), do potwierdzenia przed publikacją -->
       <p class="lead rise">O własnym gabinecie myślałam już na studiach. Dziś jestem magistrem kosmetologii i trychologiem, a Azyl Piękna prowadzę osobiście.</p>
       <p class="more rise">Najbardziej lubię head spa, bo łączy troskę o zdrowie skóry głowy i włosów z chwilą prawdziwego relaksu.</p>
       <p class="more rise">Każdą wizytę, także manicure czy zabieg na twarz, zaczynam od rozmowy o Twoich potrzebach. Zależy mi, żeby u mnie było spokojnie, wygodnie i bez pośpiechu.</p>
@@ -545,7 +636,7 @@ details.q p{margin:12px 0 0;color:var(--ink-soft);max-width:62ch}
 <!-- HEAD SPA: specjalność (co to jest i jak przebiega, w jednej sekcji) -->
 <section id="head-spa" class="dark">
   <div class="wrap split">
-    <div class="frame photo rise"><img src="assets/img/foto/head-spa-4x5.jpg" alt="Rytuał head spa: mycie skóry głowy przy złotej myjni" width="1000" height="1250" loading="lazy"></div>
+    <div class="frame photo rise"><img src="assets/img/foto/head-spa-4x5.jpg" alt="Rytuał head spa: mycie skóry głowy przy złotej myjni" width="1000" height="1250" loading="lazy" decoding="async"></div>
     <div>
       <p class="label rise">Moja specjalność</p>
       <h2 class="rise">Pielęgnacja skóry głowy, <em>która uspokaja</em></h2>
@@ -567,7 +658,7 @@ details.q p{margin:12px 0 0;color:var(--ink-soft);max-width:62ch}
     <div class="ritual-card">
       <h2 class="rise">Rytuały <em>head spa</em></h2>
       <p class="lead rise">Cztery wersje jednego rytuału. Wybierz tę, na którą masz dziś czas.</p>
-      <div class="divider rise" aria-hidden="true"></div>
+      <div class="rule" aria-hidden="true"></div>
       <ul class="rituals">
         <li class="rise">
           <div class="r-row"><h3>Head Spa Classic</h3><span class="fill" aria-hidden="true"></span><span class="time">1 h 30 min</span></div>
@@ -599,7 +690,7 @@ details.q p{margin:12px 0 0;color:var(--ink-soft);max-width:62ch}
 <!-- OFERTA: twarz, brwi, dłonie i stopy (teksty na podstawie opisów w Booksy) -->
 <section class="pillars">
   <div class="wrap split rev" id="twarz">
-    <div class="frame photo rise"><img src="assets/img/foto/twarz-4x5.jpg" alt="Nakładanie maski pędzelkiem podczas zabiegu na twarz" width="1000" height="1250" loading="lazy"></div>
+    <div class="frame photo rise"><img src="assets/img/foto/twarz-4x5.jpg" alt="Nakładanie maski pędzelkiem podczas zabiegu na twarz" width="1000" height="1250" loading="lazy" decoding="async"></div>
     <div>
       <p class="label rise">Kosmetologia</p>
       <h2 class="rise">Zabiegi <em>na twarz</em></h2>
@@ -624,7 +715,7 @@ details.q p{margin:12px 0 0;color:var(--ink-soft);max-width:62ch}
   </div>
 
   <div class="wrap split" id="dlonie-i-stopy">
-    <div class="frame photo rise"><img src="assets/img/foto/dlonie-4x5.jpg" alt="Manicure hybrydowy w kolorze czekoladowego brązu" width="1000" height="1250" loading="lazy"></div>
+    <div class="frame photo rise"><img src="assets/img/foto/dlonie-4x5.jpg" alt="Manicure hybrydowy w kolorze czekoladowego brązu" width="1000" height="1250" loading="lazy" decoding="async"></div>
     <div>
       <p class="label rise">Manicure i pedicure</p>
       <h2 class="rise">Dłonie <em>i stopy</em></h2>
@@ -658,8 +749,8 @@ details.q p{margin:12px 0 0;color:var(--ink-soft);max-width:62ch}
     <div class="voucher rise" style="--d:.1s">
       <button type="button" class="voucher-card" aria-label="Voucher podarunkowy, przód: złote logo JW na brązowym tle. Obróć, aby zobaczyć tył.">
         <span class="voucher-tilt"><span class="voucher-inner">
-          <span class="voucher-side voucher-front"><img src="assets/img/voucher-przod.jpg" alt="" width="1100" height="519" loading="lazy"></span>
-          <span class="voucher-side voucher-back"><img src="assets/img/voucher-tyl.jpg" alt="" width="1100" height="519" loading="lazy"></span>
+          <span class="voucher-side voucher-front"><img src="assets/img/voucher-przod.jpg" alt="" width="1100" height="519" loading="lazy" decoding="async"></span>
+          <span class="voucher-side voucher-back"><img src="assets/img/voucher-tyl.jpg" alt="" width="1100" height="519" loading="lazy" decoding="async"></span>
         </span></span>
         <span class="voucher-hint" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19.5 12.5a7.5 7.5 0 1 1-2.2-5.8M19.5 3.5v4.6h-4.6"/></svg><span class="voucher-hint-text">Obróć, aby zobaczyć tył</span></span>
       </button>
@@ -673,7 +764,7 @@ details.q p{margin:12px 0 0;color:var(--ink-soft);max-width:62ch}
     <div class="faq-head rise">
       <h2>Zanim <em>przyjdziesz</em></h2>
       <p class="lead">Masz inne pytanie? Zadzwoń albo napisz.</p>
-      <div class="divider" aria-hidden="true"></div>
+      <div class="rule" aria-hidden="true"></div>
     </div>
     <div class="faq-list rise" style="--d:.1s">
       <details class="q" open><summary>Czy muszę umyć włosy przed head spa?</summary><p>Nie. Mycie, odżywka i suszenie są częścią rytuału.</p></details>
@@ -703,16 +794,15 @@ details.q p{margin:12px 0 0;color:var(--ink-soft);max-width:62ch}
     </div>
     <ul class="rows rise" style="--d:.1s">
       <li><span>Adres</span><div>ul. Grabowa 55B, 59-300 Lubin<br><a class="route" href="https://www.google.com/maps/dir/?api=1&amp;destination=ul.%20Grabowa%2055B%2C%2059-300%20Lubin" target="_blank" rel="noopener">Wyznacz trasę<span class="visually-hidden"> w Mapach Google (otwiera się w nowej karcie)</span></a></div></li>
-      <!-- godziny z Booksy (30.11.2026); sprawdzić po przeprowadzce -->
       <li><span>Godziny</span><div>pon.-pt. 10:00-19:00<br>sob. 10:00-14:00<br>niedz. nieczynne</div></li>
       <li><span>Telefon</span><div><a href="tel:+48660249109">+48&nbsp;660&nbsp;249&nbsp;109</a></div></li>
       <li><span>E-mail</span><div><a href="mailto:azylpieknajw@gmail.com">azylpieknajw@gmail.com</a></div></li>
     </ul>
-    <!-- mapa OpenStreetMap: bez klucza i bez ciasteczek reklamowych (Mapy Google wymagałyby banera zgody).
-         Punkt to budynek Grabowa 55B z bazy OSM. Mapa jest statyczna, żeby nie łapała przewijania strony;
-         kliknięcie otwiera wyznaczanie trasy (ten sam cel co link przy adresie, więc link jest ukryty przed klawiaturą). -->
+    <!-- mapa OpenStreetMap: bez klucza i bez ciasteczek (opisana w polityce prywatności). Środek to punkt Grabowa 55B.
+         Mapa jest statyczna, żeby nie łapała przewijania strony; kliknięcie otwiera wyznaczanie trasy
+         (ten sam cel co link przy adresie, więc ten jest ukryty przed klawiaturą i czytnikiem ekranu). -->
     <div class="map rise" style="--d:.15s">
-      <iframe src="https://www.openstreetmap.org/export/embed.html?bbox=16.1773%2C51.4020%2C16.1973%2C51.4066&amp;layer=mapnik" title="Mapa: Azyl Piękna, ul. Grabowa 55B w Lubinie" loading="lazy" referrerpolicy="no-referrer" tabindex="-1"></iframe>
+      <iframe src="https://www.openstreetmap.org/export/embed.html?bbox=16.1773%2C51.4020%2C16.1973%2C51.4066&amp;layer=mapnik" title="Mapa: Azyl Piękna, ul. Grabowa 55B w Lubinie" loading="lazy" referrerpolicy="no-referrer" tabindex="-1" inert></iframe>
       <span class="map-pin" aria-hidden="true"><span>Azyl Piękna</span></span>
       <a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=ul.%20Grabowa%2055B%2C%2059-300%20Lubin" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"></a>
     </div>
@@ -722,7 +812,7 @@ details.q p{margin:12px 0 0;color:var(--ink-soft);max-width:62ch}
 </main>
 
 <footer class="site-footer">
-  <p>Azyl Piękna Julia Wróbel <i aria-hidden="true">·</i> NIP 9131641483 <i aria-hidden="true">·</i> ul. Grabowa 55B, 59-300 Lubin <i aria-hidden="true">·</i> <a href="mailto:azylpieknajw@gmail.com">azylpieknajw@gmail.com</a> <i aria-hidden="true">·</i> <a href="https://azylpieknajw.pl/polityka-prywatnosci.html">Polityka prywatności</a></p>
+  <p>Azyl Piękna Julia Wróbel <i aria-hidden="true">·</i> NIP 9131641483 <i aria-hidden="true">·</i> ul. Grabowa 55B, 59-300 Lubin <i aria-hidden="true">·</i> <a href="mailto:azylpieknajw@gmail.com">azylpieknajw@gmail.com</a> <i aria-hidden="true">·</i> <a href="polityka-prywatnosci.html">Polityka prywatności i cookies</a></p>
   <p class="credit">© 2026 Azyl Piękna <i aria-hidden="true">·</i> Projekt i realizacja: <a href="https://github.com/m4hazar" target="_blank" rel="noopener">Paweł Hejna</a></p>
 </footer>
 
@@ -731,11 +821,29 @@ details.q p{margin:12px 0 0;color:var(--ink-soft);max-width:62ch}
   <a class="btn btn-line" href="tel:+48660249109" aria-label="Zadzwoń: +48 660 249 109">Zadzwoń</a>
 </nav>
 
+<!-- informacja o cookies jak na obecnej stronie: tylko informuje, jeden przycisk „Rozumiem” (zgoda nie jest potrzebna) -->
+<div class="cookie-notice" role="region" aria-label="Informacja o plikach cookies" hidden>
+  <p>Ta strona nie używa plików cookies ani narzędzi śledzących. <a href="polityka-prywatnosci.html">Więcej</a></p>
+  <button type="button" class="btn">Rozumiem</button>
+</div>
+
 <script>
 (() => {
   'use strict';
   const doc = document.documentElement;
-  doc.classList.add('js');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+
+  /* Sekcje i złote kreski pojawiają się przy przewijaniu (ten sam ruch co .reveal w intro).
+     Na początku skryptu: błąd w dalszej części nie zostawi ukrytych sekcji. Klasę .js ustawia skrypt w <head>. */
+  const items = document.querySelectorAll('.rise, .rule');
+  if (!('IntersectionObserver' in window) || reduce.matches) {
+    items.forEach((el) => el.classList.add('in'));
+  } else {
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+    items.forEach((el) => io.observe(el));
+  }
 
   /* Sierotki: twarda spacja po jednoliterowych wyrazach (na produkcji lepiej przy budowaniu strony). */
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
@@ -746,31 +854,57 @@ details.q p{margin:12px 0 0;color:var(--ink-soft);max-width:62ch}
     if (t !== n.nodeValue) n.nodeValue = t;
   }
 
-  /* Lot kolibra: pierwszy gest (przewinięcie, dotyk, klawisz) przyspiesza go, żeby nikt nie czekał na rezerwację.
-     Bezpiecznik: gdyby intro utknęło, po 10 s oglądania (karta w tle się nie liczy) treść i przewijanie wracają. */
+  /* Lot kolibra: pierwszy gest (przewinięcie, dotyk, kliknięcie, klawisz) łagodnie go przyspiesza, żeby nikt nie czekał
+     na rezerwację. Gdy treść zaczyna się pojawiać, tempo wraca do zwykłego, a przewijanie od razu działa.
+     Bezpiecznik: gdy intro.js nie ruszy w 4 s albo lot trwa ponad 10 s oglądania (karta w tle się nie liczy),
+     lot jest od razu kończony, więc logo i treść zawsze się pokażą. */
   if (doc.classList.contains('intro')) {
     const gestures = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
-    const hurry = () => {
-      if (!doc.classList.contains('intro')) return;
-      if (window.gsap) gsap.globalTimeline.timeScale(5);
-      else addEventListener('load', hurry, { once: true });   // gest przed wczytaniem GSAP: zastosuj, gdy się wczyta
+    let hurried = false;
+    const hurry = (e) => {
+      if (hurried || !doc.classList.contains('intro')) return;
+      if (e && e.type === 'keydown' && ['Shift', 'Control', 'Alt', 'Meta'].includes(e.key)) return;
+      if (!window.gsap || !doc.classList.contains('animated')) {   // gest, zanim intro.js wystartował
+        document.addEventListener('DOMContentLoaded', () => hurry(), { once: true });
+        return;
+      }
+      hurried = true;
+      const t0 = performance.now();
+      const ramp = (now) => {
+        if (!doc.classList.contains('intro')) return;
+        const p = Math.min(1, (now - t0) / 400);
+        gsap.globalTimeline.timeScale(1 + 2.5 * p * p);   // płynnie do 3,5x zamiast skoku
+        if (p < 1) requestAnimationFrame(ramp);
+      };
+      requestAnimationFrame(ramp);
     };
     gestures.forEach((t) => addEventListener(t, hurry, { passive: true }));
-    document.addEventListener('intro:end', () => {
-      if (window.gsap) gsap.globalTimeline.timeScale(1);
-      gestures.forEach((t) => removeEventListener(t, hurry));
-    }, { once: true });
+
     let seen = 0;
     const guard = setInterval(() => {
-      if (!doc.classList.contains('intro')) return clearInterval(guard);
-      if (document.visibilityState === 'visible' && (seen += 500) >= 10000) {
-        doc.classList.remove('intro', 'lock');
-        clearInterval(guard);
+      if (document.visibilityState !== 'visible') return;
+      seen += 500;
+      if (seen < (doc.classList.contains('animated') ? 10000 : 4000)) return;
+      if (window.gsap) {
+        gsap.globalTimeline.getChildren(false, false, true).forEach((tl) => tl.progress(1));   // koniec lotu jak w intro.js
+        gsap.set('.reveal', { opacity: 1, y: 0, overwrite: true });
+        gsap.set('.divider', { scaleX: 1 });
       }
+      doc.classList.remove('intro', 'lock');
+      document.dispatchEvent(new CustomEvent('intro:end'));
     }, 500);
-  }
 
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+    // treść zaczyna się pojawiać (intro.js, boot.js albo bezpiecznik zdjął .intro)
+    const ended = new MutationObserver(() => {
+      if (doc.classList.contains('intro')) return;
+      ended.disconnect();
+      clearInterval(guard);
+      gestures.forEach((t) => removeEventListener(t, hurry));
+      if (window.gsap) gsap.globalTimeline.timeScale(1);
+      doc.classList.remove('lock');
+    });
+    ended.observe(doc, { attributes: true, attributeFilter: ['class'] });
+  }
 
   /* Menu na telefonie: rozwija się i zwija płynnie; zamyka się po wyborze sekcji, klawiszem Escape i dotknięciem obok. */
   const menu = document.querySelector('.menu');
@@ -821,7 +955,8 @@ details.q p{margin:12px 0 0;color:var(--ink-soft);max-width:62ch}
     const target = document.getElementById(decodeURIComponent(a.hash.slice(1)));
     if (!target) return;
     e.preventDefault();
-    if (location.hash !== a.hash) history.pushState(null, '', a.hash);
+    // adres pokazuje sekcję, ale bez nowego wpisu w historii: „wstecz” wraca tam, skąd ktoś przyszedł; sygnet czyści adres
+    if (location.hash !== a.hash) history.replaceState(history.state, '', a.hash === '#start' ? location.pathname + location.search : a.hash);
     if (!target.matches('a,button,input,select,textarea,[tabindex]')) target.setAttribute('tabindex', '-1');
     target.focus({ preventScroll: true });
     glideTo(target);
@@ -903,18 +1038,42 @@ details.q p{margin:12px 0 0;color:var(--ink-soft);max-width:62ch}
     });
   }
 
-  /* Sekcje pojawiają się przy przewijaniu (ten sam ruch co .reveal w intro). */
-  const items = document.querySelectorAll('.rise');
-  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    items.forEach((el) => el.classList.add('in'));
-    return;
+  /* Informacja o cookies (jak na obecnej stronie): pojawia się po locie kolibra (zdarzenie intro:end z intro.js;
+     ten skrypt działa przed intro.js, więc nasłuch jest gotowy). Zamknięcie pamięta localStorage pod tym samym
+     kluczem co obecna strona, więc kto zamknął komunikat na starej stronie, nie zobaczy go znowu. */
+  const notice = document.querySelector('.cookie-notice');
+  const NOTICE_KEY = 'ap-info';
+  let noticeSeen = false;
+  try { noticeSeen = localStorage.getItem(NOTICE_KEY) === '1'; } catch { /* zablokowany localStorage */ }
+  if (notice && !noticeSeen) {
+    document.addEventListener('intro:end', () => { notice.hidden = false; notice.classList.add('show'); }, { once: true });
+    notice.querySelector('button').addEventListener('click', () => {
+      try { localStorage.setItem(NOTICE_KEY, '1'); } catch { /* tryb prywatny: komunikat wróci przy następnej wizycie */ }
+      if (reduce.matches) { notice.hidden = true; return; }
+      notice.classList.replace('show', 'hide');
+      notice.addEventListener('animationend', () => { notice.hidden = true; notice.classList.remove('hide'); }, { once: true });
+    });
   }
-  const io = new IntersectionObserver((entries) => {
-    for (const e of entries) {
-      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-    }
-  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
-  items.forEach((el) => io.observe(el));
+
+  /* Przeglądarki bez View Transitions (klasa .no-vt z boot.js): treść płynnie znika, zanim przeglądarka przejdzie
+     na inną podstronę tej witryny (np. politykę prywatności), jak na obecnej stronie. */
+  if (doc.classList.contains('no-vt')) {
+    document.addEventListener('click', (e) => {
+      const link = e.target.closest('a[href]');
+      if (!link || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      if (link.target || link.hasAttribute('download')) return;
+      const url = new URL(link.href, location.href);
+      if (url.origin !== location.origin || url.pathname === location.pathname) return;
+      e.preventDefault();
+      doc.classList.add('leaving');
+      setTimeout(() => location.assign(url.href), 250);
+    });
+    // powrót przyciskiem „wstecz” z pamięci podręcznej: strona musi być znowu widoczna
+    addEventListener('pageshow', (e) => { if (e.persisted) doc.classList.remove('leaving'); });
+  }
+
+  // wydruk: wszystkie odpowiedzi w FAQ rozwinięte
+  addEventListener('beforeprint', () => document.querySelectorAll('details.q').forEach((d) => { d.open = true; }));
 })();
 </script>
 </body>
