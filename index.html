@@ -171,12 +171,24 @@ html.intro .mbar{visibility:hidden}
 .top-brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--gold-light)}
 /* mały sygnet w nagłówku: PNG narysowany w 384 px i zmniejszony do 96/152 px (przeglądarka bierze wersję pod ekran).
    Wektor przy 38 px robił schodki na piórach i pierścieniu, zwykły obrazek SVG był rozmyty. */
-.top-brand .brand-mark{display:block;flex:none;width:38px;height:38px}
+/* środek kółka leży 8,8% wysokości poniżej środka obrazka (koliber wystaje w górę), więc podnosimy sygnet,
+   żeby kółko stało w jednej linii z napisem i ze środkiem paska */
+.top-brand .brand-mark{display:block;flex:none;width:38px;height:38px;translate:0 -8.8%}
 .top-brand span{font-family:var(--f-display);font-size:24px;white-space:nowrap}
 .top-right{display:flex;align-items:center;gap:clamp(18px,2.4vw,30px)}
 /* nawigacja: po najechaniu linka rozwija się od środka cienka linia; bieżącą sekcję wskazuje złota kreska,
    która płynnie przesuwa się między linkami (ustawia ją skrypt na dole strony) */
-.nav{position:relative;display:flex;gap:clamp(16px,2vw,26px)}
+.nav{position:relative;display:flex;gap:clamp(16px,2vw,26px);transition:translate .8s var(--ease-out)}
+/* od 900 px nawigacja ma własną, środkową kolumnę, więc stoi na osi strony, kiedy po bokach mieści się logo i przycisk.
+   Nad hero logo i przycisk są ukryte, a nawigacja stoi dokładnie na osi hero (przesunięcie --nav-shift liczy skrypt);
+   po przewinięciu płynnie wraca na swoje miejsce, gdy pojawiają się logo i przycisk */
+@media (min-width:900px){
+  .top .wrap{display:grid;grid-template-columns:1fr auto 1fr}
+  .top-right{display:contents}
+  .top-brand{justify-self:start}
+  .top .btn{justify-self:end}
+}
+.top:not(.scrolled) .nav{translate:var(--nav-shift,0px) 0}
 .nav a{position:relative;padding:8px 0;font-family:var(--f-label);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--on-dark);text-decoration:none;white-space:nowrap;transition:color .4s var(--ease-out)}
 .nav a::after{content:"";position:absolute;left:0;right:.2em;bottom:0;height:1px;background:rgb(210 174 106 / 45%);transform:scaleX(0);transition:transform .5s var(--ease-out)}
 .nav a[aria-current]{color:var(--gold-light)}
@@ -230,7 +242,9 @@ html.intro .mbar{visibility:hidden}
 .hero::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(120% 80% at 50% 28%,var(--night-3) 0%,var(--night-2) 38%,var(--night) 75%);pointer-events:none}
 .hero-inner{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center}
 .sparks{position:fixed;inset:0;z-index:1;width:100%;height:100%;pointer-events:none}
-.mark{position:relative;width:clamp(130px,min(30vw,22vh),230px);aspect-ratio:884/878;margin-bottom:clamp(18px,3vh,32px);perspective:900px}
+/* sygnet stoi na osi strony środkiem kółka, nie całego rysunku: koliber wystaje w prawo,
+   więc środek kółka leży 8,27% szerokości na lewo od środka pliku i o tyle przesuwamy całość w prawo */
+.mark{--mark-w:clamp(130px,min(30vw,22vh),230px);position:relative;left:calc(var(--mark-w) * .0827);width:var(--mark-w);aspect-ratio:884/878;margin-bottom:clamp(18px,3vh,32px);perspective:900px}
 .logo-wrap{position:relative;display:block;width:100%;height:100%;filter:drop-shadow(0 10px 30px rgb(0 0 0 / 35%))}
 .logo{display:block;width:100%;height:100%}
 .logo-anim{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;opacity:0}
@@ -456,6 +470,7 @@ html:not(.js) .voucher-hint{display:none}
 /* 900-1100 px: pełna nawigacja się mieści, gdy przy logo zostaje sam sygnet, a odstępy są ciaśniejsze */
 @media (max-width:1100px){
   .top-brand span{display:none}
+  .top .wrap{column-gap:18px}
   .top-right{gap:18px}
   .nav{gap:18px}
   .nav a{letter-spacing:.14em}
@@ -492,6 +507,10 @@ html:not(.js) .voucher-hint{display:none}
 }
 @media (max-width:360px){
   .rating{gap:8px;font-size:14px}
+  /* 320 px: logo z nazwą i przycisk menu mieszczą się w marginesach */
+  .top .wrap{gap:12px}
+  .top-brand{gap:10px}
+  .top-brand span{font-size:22px}
 }
 @media (max-width:560px){
   /* na wąskim ekranie bez linii prowadzącej: czas pod nazwą */
@@ -609,7 +628,7 @@ html:not(.js) .voucher-hint{display:none}
     <p class="lead reveal">Moją specjalnością jest head spa z trichoskopią. Zajmę się też Twoją twarzą, dłońmi, stopami i brwiami.</p>
     <div class="cta reveal">
       <a class="btn" href="https://azylpieknajw.booksy.com/" target="_blank" rel="noopener">Umów wizytę w Booksy<span class="visually-hidden"> (otwiera się w nowej karcie)</span></a>
-      <a class="btn btn-line" href="#head-spa">Zobacz ofertę</a>
+      <a class="btn btn-line" href="#head-spa">Zobacz pełną ofertę</a>
     </div>
     <a class="rating reveal" href="https://azylpieknajw.booksy.com/" target="_blank" rel="noopener"><b>5,0</b><svg class="stars" viewBox="0 0 84 16" role="img" aria-label="na 5 gwiazdek"><defs><linearGradient id="star-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F5E5B8"/><stop offset=".55" stop-color="#D2AE6A"/><stop offset="1" stop-color="#B28A4D"/></linearGradient><path id="star" d="M8 .9l2.1 4.6 5 .6-3.7 3.4 1 4.9L8 12l-4.4 2.4 1-4.9L.9 6.1l5-.6z"/></defs><use href="#star"/><use href="#star" x="17"/><use href="#star" x="34"/><use href="#star" x="51"/><use href="#star" x="68"/></svg><span>ponad 230 opinii w Booksy</span><span class="visually-hidden"> (otwiera się w nowej karcie)</span></a>
     <nav class="social reveal" aria-label="Media społecznościowe">
@@ -1010,6 +1029,13 @@ html:not(.js) .voucher-hint{display:none}
   const bar = document.querySelector('.mbar');
   const heroCta = document.querySelector('.hero .cta');
   const contactCta = document.getElementById('contact-cta');
+  // o ile przesunąć nawigację, żeby nad hero stała na osi strony (offsetLeft nie liczy samego przesunięcia)
+  const navBar = document.querySelector('.nav');
+  const centerNav = () => {
+    const w = navBar.offsetWidth;
+    top.style.setProperty('--nav-shift', w ? (top.clientWidth / 2 - navBar.offsetLeft - w / 2).toFixed(1) + 'px' : '0px');
+  };
+  centerNav();
   const onScroll = () => {
     top.classList.toggle('solid', scrollY > 8);
     top.classList.toggle('scrolled', scrollY > innerHeight * 0.6);
@@ -1019,10 +1045,10 @@ html:not(.js) .voucher-hint{display:none}
     spyNow();
   };
   addEventListener('scroll', onScroll, { passive: true });   // przeglądarki wysyłają scroll najwyżej raz na klatkę
-  addEventListener('resize', () => { onScroll(); placeInk(); }, { passive: true });
-  addEventListener('load', onScroll);   // po skoku do #sekcji z adresu
+  addEventListener('resize', () => { centerNav(); onScroll(); placeInk(); }, { passive: true });
+  addEventListener('load', () => { centerNav(); onScroll(); });   // po skoku do #sekcji z adresu
   onScroll();
-  if (document.fonts) document.fonts.ready.then(placeInk);   // szerokość linków zmienia się po wczytaniu fontu
+  if (document.fonts) document.fonts.ready.then(() => { centerNav(); placeInk(); });   // szerokość linków zmienia się po wczytaniu fontu
 
   /* Voucher: kliknięcie, dotknięcie, Enter lub spacja obraca go na drugą stronę. Napis i opis dla czytnika
      ekranu mówią, którą stronę widać. */
