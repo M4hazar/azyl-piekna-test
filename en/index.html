@@ -511,17 +511,23 @@ details.q p{margin:12px 0 0;color:var(--ink-soft);max-width:62ch}
 @media (hover:hover){.write a:hover{background:linear-gradient(115deg,rgb(234 213 168 / 4%),rgb(234 213 168 / 14%));border-color:var(--gold-light);color:var(--gold-pale)}}
 /* mapa: ciemna i ciepła jak reszta pasa (odwrócone kolory mapy + sepia), cienka złota ramka jak przy zdjęciach */
 .map{position:relative;grid-column:1/-1;height:clamp(260px,30vw,380px);margin-top:clamp(8px,2vw,20px);border-radius:var(--r);overflow:hidden;background:var(--night-2);box-shadow:0 0 0 1px var(--line-soft),0 28px 50px -34px rgb(0 0 0 / 80%)}
-/* mapa jest wyższa o 128 px i wysunięta 64 px w górę: u góry chowa nieaktywne przyciski +/-, na dole pasek OSM
-   (zgłoś błąd, darowizna, warunki). Środek mapy (punkt Grabowa 55B) zostaje na środku ramki i tam stoi złoty znacznik. */
-.map iframe{position:absolute;left:0;top:-64px;width:100%;height:calc(100% + 128px);border:0;pointer-events:none;filter:invert(.92) hue-rotate(180deg) sepia(.45) saturate(.75) brightness(.92) contrast(.92)}
+/* mapa z kafelków OSM: jedna warstwa na każdy stopień przybliżenia, zaczepiona w środku ramki (punkt Grabowa 55B,
+   tam stoi złoty znacznik). Skrypt skaluje warstwy wokół tego punktu. Tło to kolor lądu z mapy, żeby miejsca
+   jeszcze niewczytanych kafelków nie odcinały się od reszty. Filtr działa raz na całą mapę, nie na każdą warstwę. */
+.map-tiles{position:absolute;inset:0;overflow:hidden;contain:strict;background:#F2EFE9}
+.map-tiles .lyr{position:absolute;left:var(--ox,50%);top:var(--oy,50%);width:0;height:0;transform-origin:0 0;will-change:transform,opacity}
+.map-tiles img{position:absolute;width:256px;height:256px;max-width:none;-webkit-user-select:none;user-select:none}
+html:not(.js) .map-tiles{display:none}
+/* bez JavaScriptu zostaje osadzona mapa OSM: wyższa o 128 px i wysunięta 64 px w górę, żeby schować jej paski
+   (przyciski +/- u góry, zgłoś błąd, darowizna i warunki na dole). Środek mapy zostaje na środku ramki. */
+.map iframe{position:absolute;left:0;top:-64px;width:100%;height:calc(100% + 128px);border:0;pointer-events:none}
+.map iframe,.map-tiles{filter:invert(.92) hue-rotate(180deg) sepia(.45) saturate(.75) brightness(.92) contrast(.92)}
 /* licencja OpenStreetMap wymaga podpisu danych: zostaje tylko on, mały, nad warstwą kliknięcia */
 .map-osm{position:absolute;right:16px;bottom:16px;z-index:3;padding:3px 10px;border-radius:999px;background:rgb(30 19 11 / 78%);font-size:10.5px;letter-spacing:.03em;color:rgb(210 174 106 / 75%);text-decoration:none;transition:color .3s}
 @media (hover:hover){.map-osm:hover{color:var(--gold-light)}}
-/* przybliżanie i oddalanie: pionowa pastylka plus/minus w rogu; sąsiednie stopnie przybliżenia czekają w tle
-   jako niewidoczne warstwy (.map-layer), a skrypt płynnie skaluje stary i nowy widok (animacja przybliżenia) */
-.map iframe.map-layer{opacity:0}
+/* przybliżanie i oddalanie: pionowa pastylka plus/minus w rogu */
 .map-zoom{position:absolute;top:16px;right:16px;z-index:3;display:flex;flex-direction:column;border:1px solid var(--line-soft);border-radius:999px;background:rgb(30 19 11 / 82%);box-shadow:0 10px 24px -14px rgb(0 0 0 / 70%);overflow:hidden}
-.map-zoom button{display:grid;place-items:center;width:38px;height:38px;padding:0;border:0;background:none;color:var(--gold-light);cursor:pointer;transition:background-color .3s,color .3s}
+.map-zoom button{display:grid;place-items:center;width:38px;height:38px;padding:0;border:0;background:none;color:var(--gold-light);cursor:pointer;touch-action:manipulation;transition:background-color .3s,color .3s}
 .map-zoom button+button{border-top:1px solid var(--line-soft)}
 .map-zoom button:focus-visible{outline-color:var(--gold-mid);outline-offset:-5px;border-radius:999px}
 .map-zoom svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round}
@@ -950,11 +956,13 @@ html:not(.js) .voucher-hint{display:none}
       <li><span>Phone</span><div><a href="tel:+48660249109">+48&nbsp;660&nbsp;249&nbsp;109</a></div></li>
       <li><span>Email</span><div><a href="mailto:azylpieknajw@gmail.com">azylpieknajw@gmail.com</a></div></li>
     </ul>
-    <!-- mapa OpenStreetMap: bez klucza i bez ciasteczek (opisana w polityce prywatności). Środek to punkt Grabowa 55B.
+    <!-- mapa z kafelków OpenStreetMap: bez klucza i bez ciasteczek (opisana w polityce prywatności). Środek to punkt Grabowa 55B.
+         Kafelki układa skrypt na dole strony; bez JavaScriptu zostaje zwykła osadzona mapa OSM (noscript).
          Mapa nie łapie przewijania strony (przybliża się tylko przyciskami plus i minus); kliknięcie otwiera wyznaczanie trasy
          (ten sam cel co link przy adresie, więc ten jest ukryty przed klawiaturą i czytnikiem ekranu). -->
     <div class="map rise" style="--d:.15s">
-      <iframe src="https://www.openstreetmap.org/export/embed.html?bbox=16.1773%2C51.4020%2C16.1973%2C51.4066&amp;layer=mapnik" title="Map: Azyl Piękna, ul. Grabowa 55B, Lubin" loading="lazy" referrerpolicy="no-referrer" tabindex="-1" inert></iframe>
+      <div class="map-tiles" role="img" aria-label="Map: Azyl Piękna, ul. Grabowa 55B, Lubin"></div>
+      <noscript><iframe src="https://www.openstreetmap.org/export/embed.html?bbox=16.1773%2C51.4020%2C16.1973%2C51.4066&amp;layer=mapnik" title="Map: Azyl Piękna, ul. Grabowa 55B, Lubin" loading="lazy" referrerpolicy="no-referrer" tabindex="-1" inert></iframe></noscript>
       <span class="map-pin" aria-hidden="true"><span>Azyl Piękna</span></span>
       <a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=ul.%20Grabowa%2055B%2C%2059-300%20Lubin" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"></a>
       <div class="map-zoom" role="group" aria-label="Map zoom">
@@ -1201,83 +1209,140 @@ html:not(.js) .voucher-hint{display:none}
   // powrót przyciskiem „wstecz” z pamięci przeglądarki: suwak wraca na bieżący język
   addEventListener('pageshow', () => document.querySelectorAll('a.lang.go').forEach((a) => a.classList.remove('go')));
 
-  /* Mapa: plus i minus płynnie przybliżają i oddalają o jeden stopień. Osadzonej mapy OSM nie da się sterować
-     z zewnątrz, więc każdy stopień to osobny widok z dwa razy węższym albo szerszym wycinkiem wokół salonu.
-     Sąsiednie stopnie wczytują się po cichu w tle. Przy kliknięciu obecny widok płynnie rośnie (albo maleje) dwa razy,
-     a w to samo miejsce wjeżdża ostry widok następnego stopnia: oba obrazy pokrywają się przez cały ruch. */
+  /* Mapa: plus i minus płynnie przybliżają i oddalają o jeden stopień. Mapa to kafelki OpenStreetMap (te same,
+     które pokazywała osadzona mapa OSM), ułożone wokół salonu, po jednej warstwie na każdy stopień przybliżenia.
+     Przy kliknięciu wszystkie warstwy razem rosną (albo maleją) dwa razy, a ostra warstwa nowego stopnia pojawia się
+     na wierzchu, gdy tylko dojdą jej kafelki. Ruch to samo skalowanie gotowych obrazków na karcie graficznej, więc się
+     nie zacina, a kolejne kliknięcie w trakcie ruchu płynnie zmienia jego cel. Zasady OpenStreetMap nie pozwalają
+     pobierać kafelków na zapas, więc następny stopień zaczyna się wczytywać dopiero przy naciśnięciu przycisku,
+     a obejrzane już stopnie zostają pod ręką do szybkiego powrotu. */
   const mapBox = document.querySelector('.map');
-  const zoom = mapBox && mapBox.querySelector('.map-zoom');
   if (mapBox && 'IntersectionObserver' in window) new IntersectionObserver(([e]) => mapBox.classList.toggle('off', !e.isIntersecting)).observe(mapBox);
-  if (zoom) {
-    const center = { lon: 16.1873, lat: 51.4043 }, span = { lon: 0.02, lat: 0.0046 };   // jak w pierwszym adresie mapy
+  const tiles = mapBox && mapBox.querySelector('.map-tiles');
+  const zoom = mapBox && mapBox.querySelector('.map-zoom');
+  if (tiles && zoom && 'IntersectionObserver' in window) {
+    const center = { lon: 16.1873, lat: 51.4043 }, span = { lon: 0.02, lat: 0.0046 };   // wycinek jak w dawnej mapie OSM
     // łagodne wyhamowanie, żeby samo przybliżanie było widać (ostrzejsza krzywa strony zrobiłaby z tego skok)
-    const MIN = -3, MAX = 2, ZOOM_MS = 600, EASE = 'cubic-bezier(.33,1,.68,1)';
+    const TILE = 256, MIN = -3, MAX = 2, KEEP = 4, ZOOM_MS = 600, FADE_MS = 300, EASE = 'cubic-bezier(.33,1,.68,1)';
     const zoomIn = zoom.querySelector('.zoom-in'), zoomOut = zoom.querySelector('.zoom-out');
-    const pin = mapBox.querySelector('.map-pin');
-    const base = mapBox.querySelector('iframe');
-    const frames = new Map([[0, base]]), ready = new Set();
-    let level = 0, busy = false;
-    const mapSrc = (l) => {
-      const k = 2 ** -l, w = span.lon * k / 2, h = span.lat * k / 2;
-      const bbox = [center.lon - w, center.lat - h, center.lon + w, center.lat + h].map((v) => v.toFixed(5)).join('%2C');
-      return `https://www.openstreetmap.org/export/embed.html?bbox=${bbox}&layer=mapnik`;
+    const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // rzut Merkatora jak w mapach OSM: piksel środka mapy na danym stopniu
+    const mercY = (lat) => { const r = lat * Math.PI / 180; return (1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2; };
+    const project = (z) => { const s = TILE * 2 ** z; return [Math.round((center.lon + 180) / 360 * s), Math.round(mercY(center.lat) * s)]; };
+    const layers = new Map();
+    let z0 = null, level = 0, cam = 0, stack = 0, turn = 0;
+    // punkt zaczepienia warstw w całych pikselach, żeby kafelki stykały się bez prześwitów
+    const place = () => {
+      tiles.style.setProperty('--ox', `${Math.round(tiles.clientWidth / 2)}px`);
+      tiles.style.setProperty('--oy', `${Math.round(tiles.clientHeight / 2)}px`);
     };
-    // widok uznajemy za gotowy chwilę po wczytaniu, kiedy dociągną się kafelki
-    const whenLoaded = (l, f) => f.addEventListener('load', () => setTimeout(() => ready.add(l), 500), { once: true });
-    const make = (l) => {
-      const f = base.cloneNode(false);
-      f.removeAttribute('loading');
-      f.classList.add('map-layer');
-      f.src = mapSrc(l);
-      whenLoaded(l, f);
-      pin.before(f);
-      frames.set(l, f);
-      return f;
+    // dokłada kafelki, których brakuje do wypełnienia ramki (przy pierwszym pokazaniu i po zmianie rozmiaru)
+    const fill = (L) => {
+      const [cx, cy] = project(L.z), n = 2 ** L.z, w = tiles.clientWidth / 2 + 1, h = tiles.clientHeight / 2 + 1;
+      for (let ty = Math.floor((cy - h) / TILE); ty <= Math.floor((cy + h) / TILE); ty++) {
+        for (let tx = Math.floor((cx - w) / TILE); tx <= Math.floor((cx + w) / TILE); tx++) {
+          const key = `${tx}/${ty}`;
+          if (ty < 0 || ty >= n || L.tiles.has(key)) continue;
+          const img = new Image();
+          img.alt = '';
+          img.decoding = 'async';
+          img.draggable = false;
+          img.referrerPolicy = 'strict-origin-when-cross-origin';   // zasady OSM wymagają adresu strony (idzie sama domena)
+          img.style.left = `${tx * TILE - cx}px`;
+          img.style.top = `${ty * TILE - cy}px`;
+          img.src = `https://tile.openstreetmap.org/${L.z}/${(tx % n + n) % n}/${ty}.png`;
+          L.el.append(img);
+          L.tiles.set(key, img.decode().catch(() => {}));
+        }
+      }
+      // warstwa jest gotowa, gdy dojdą wszystkie kafelki (najdłużej 4 s, żeby jeden zawieszony kafelek nie wstrzymał mapy)
+      L.ready = Promise.race([Promise.all(L.tiles.values()), new Promise((done) => setTimeout(done, 4000))]);
     };
-    const preload = () => {
-      [level - 1, level + 1].forEach((l) => { if (l >= MIN && l <= MAX && !frames.has(l)) make(l); });
-      frames.forEach((f, l) => { if (Math.abs(l - level) > 1) { f.remove(); frames.delete(l); ready.delete(l); } });
+    // warstwa danego stopnia: nowa albo wyjęta z pamięci, ustawiona w skali obecnego celu
+    const layer = (z) => {
+      let L = layers.get(z);
+      if (!L) {
+        L = { z, el: document.createElement('div'), tiles: new Map(), ready: null, anim: null, showing: null };
+        L.el.className = 'lyr';
+        L.el.style.opacity = 0;
+        tiles.append(L.el);
+        layers.set(z, L);
+      }
+      L.el.hidden = false;
+      L.el.style.transform = `scale(${2 ** (cam - z)})`;
+      fill(L);
+      return L;
     };
-    base.addEventListener('load', () => setTimeout(() => { ready.add(0); preload(); }, 500), { once: true });
-    const until = (l) => new Promise((done) => {
-      const t0 = performance.now();
-      const check = () => (ready.has(l) || performance.now() - t0 > 5000 ? done() : setTimeout(check, 100));
-      check();
-    });
-    const setZoom = async (step) => {
+    // nowa warstwa pojawia się łagodnie, gdy jej kafelki są gotowe
+    const reveal = (L) => {
+      L.showing = L.showing || L.ready.then(() => {
+        if (L.el.hidden) { L.showing = null; return null; }
+        L.el.style.opacity = 1;
+        return still() ? null : L.el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: FADE_MS, easing: 'ease-out' }).finished.catch(() => {});
+      });
+      return L.showing;
+    };
+    // po ruchu pozostałe warstwy się chowają (zostają w pamięci do szybkiego powrotu), a najdalsze stopnie znikają
+    const tidy = (keep) => {
+      layers.forEach((L) => {
+        if (L === keep || L.el.hidden) return;
+        if (L.anim) L.anim.cancel();
+        L.anim = null;
+        L.el.hidden = true;
+        L.el.style.opacity = 0;
+        L.showing = null;
+      });
+      [...layers.values()].sort((a, b) => Math.abs(b.z - cam) - Math.abs(a.z - cam)).slice(0, Math.max(0, layers.size - KEEP))
+        .forEach((L) => { L.el.remove(); layers.delete(L.z); });
+    };
+    const go = (step) => {
       const next = level + step;
-      if (busy || next < MIN || next > MAX) return;
-      busy = true;
-      const from = frames.get(level), to = frames.get(next) || make(next);
+      if (z0 === null || next < MIN || next > MAX) return;
+      // skala, w której mapa jest w tej chwili: nowy ruch zaczyna się dokładnie tam, nawet w połowie poprzedniego
+      let now = cam;
+      for (const L of layers.values()) {
+        if (L.anim && L.anim.playState === 'running') { now = L.z + Math.log2(new DOMMatrixReadOnly(getComputedStyle(L.el).transform).a); break; }
+      }
       level = next;
+      cam = z0 + level;
       zoomIn.disabled = level >= MAX;
       zoomOut.disabled = level <= MIN;
-      const k = 2 ** step, dur = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : ZOOM_MS;
-      // następny widok jeszcze się wczytuje: obecny od razu zaczyna ruch, żeby kliknięcie było widać
-      let lead = null, start = 1;
-      if (!ready.has(next)) {
-        start = Math.sqrt(k);
-        lead = from.animate([{ transform: 'scale(1)' }, { transform: `scale(${start})` }], { duration: dur * 0.6, easing: EASE, fill: 'forwards' });
-        await until(next);
-      }
-      // stary widok rośnie (maleje) pod spodem, nowy, ostry, wjeżdża na wierzch w tej samej skali
-      to.style.zIndex = 1;
-      // nowy widok wyostrza się w pierwszej połowie ruchu, więc przy oddalaniu nie prześwitują brzegi malejącej mapy
-      const anims = [
-        from.animate([{ transform: `scale(${start})` }, { transform: `scale(${k})` }], { duration: dur, easing: EASE, fill: 'forwards' }),
-        to.animate([{ transform: `scale(${start / k})` }, { transform: 'scale(1)' }], { duration: dur, easing: EASE, fill: 'forwards' }),
-        to.animate([{ opacity: 0 }, { opacity: 1 }], { duration: dur * 0.5, easing: 'ease-out', fill: 'forwards' }),
-      ];
-      await Promise.all(anims.map((a) => a.finished.catch(() => {})));
-      to.classList.remove('map-layer');
-      from.classList.add('map-layer');
-      to.style.zIndex = '';
-      [lead, ...anims].forEach((a) => a && a.cancel());
-      busy = false;
-      preload();
+      const target = layer(cam), dur = still() ? 0 : ZOOM_MS, my = ++turn, moves = [];
+      target.el.style.zIndex = ++stack;
+      layers.forEach((L) => {
+        if (L.el.hidden) return;
+        const to = `scale(${2 ** (cam - L.z)})`;
+        if (L.anim) L.anim.cancel();
+        L.el.style.transform = to;
+        L.anim = dur ? L.el.animate([{ transform: `scale(${2 ** (now - L.z)})` }, { transform: to }], { duration: dur, easing: EASE }) : null;
+        if (L.anim) moves.push(L.anim.finished.catch(() => {}));
+      });
+      Promise.all([...moves, reveal(target)]).then(() => { if (my === turn) tidy(target); });
     };
-    zoomIn.addEventListener('click', () => setZoom(1));
-    zoomOut.addEventListener('click', () => setZoom(-1));
+    // przy naciśnięciu przycisku następny stopień zaczyna się wczytywać, zanim palec albo mysz go puści
+    const prepare = (step) => { const l = level + step; if (z0 !== null && l >= MIN && l <= MAX) layer(z0 + l); };
+    const start = () => {
+      // stopień wyjściowy jak w dawnej mapie OSM: największy, przy którym cały wycinek mieści się w ramce
+      // (tamta mapa była wyższa o 128 px, bo chowała paski)
+      const W = tiles.clientWidth, H = tiles.clientHeight + 128;
+      const bx = span.lon / 360 * TILE, by = (mercY(center.lat - span.lat / 2) - mercY(center.lat + span.lat / 2)) * TILE;
+      z0 = Math.min(17, Math.max(3, Math.floor(Math.round(Math.log2(Math.min(W / bx, H / by)) * 100) / 100)));
+      cam = z0;
+      place();
+      const L = layer(z0);
+      L.el.style.zIndex = ++stack;
+      reveal(L);
+    };
+    // mapa wczytuje się dopiero, gdy strona dojedzie w pobliże sekcji Kontakt
+    const near = new IntersectionObserver(([e]) => { if (e.isIntersecting) { near.disconnect(); start(); } }, { rootMargin: '600px 0px' });
+    near.observe(mapBox);
+    if ('ResizeObserver' in window) {
+      new ResizeObserver(() => { if (z0 === null) return; place(); layers.forEach((L) => { if (!L.el.hidden) fill(L); }); }).observe(tiles);
+    }
+    zoomIn.addEventListener('pointerdown', () => prepare(1));
+    zoomOut.addEventListener('pointerdown', () => prepare(-1));
+    zoomIn.addEventListener('click', () => go(1));
+    zoomOut.addEventListener('click', () => go(-1));
   }
 
   /* Wirtualny spacer. Kod <iframe> w <template class="tour-embed"> to spacer salonu: rama pokazuje wtedy przycisk
