@@ -567,6 +567,28 @@ html:not(.js) .map-zoom{display:none}
 .cookie-notice p{flex:1;margin:0}
 .cookie-notice a{color:var(--gold-light);text-decoration-color:rgb(210 174 106 / 50%);text-underline-offset:3px}
 .cookie-notice .btn{flex:none;padding:11px 22px;font-size:11px;box-shadow:none;cursor:pointer}
+/* muzyka: okrągły przycisk w lewym dolnym rogu. Cztery złote kreski falują, gdy gra, a stoją nisko, gdy jest cisza.
+   --lift ustawia skrypt, żeby przycisk podjechał nad pasek rezerwacji i nad informację o cookies */
+.sound{position:fixed;z-index:34;left:calc(16px + env(safe-area-inset-left,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid var(--line);border-radius:50%;background:rgb(30 19 11 / 82%);box-shadow:0 10px 24px -14px rgb(0 0 0 / 70%);color:var(--gold-light);cursor:pointer;translate:0 calc(var(--lift,0px) * -1);transition:translate .4s var(--ease-out),border-color .3s,opacity .8s var(--ease-out),visibility .8s}
+.sound[hidden]{display:none}
+/* w czasie lotu kolibra przycisk znika jak pasek, ale nie wtedy, gdy muzyka już gra (powtórka lotu) */
+html.intro .sound:not(.on){opacity:0;visibility:hidden;transition:none}
+/* złoty pierścień na ciemnej obwódce: widoczny i na ciemnych, i na jasnych sekcjach */
+.sound:focus-visible{outline:2px solid var(--gold-light);outline-offset:2px;box-shadow:0 0 0 6px var(--night),0 10px 24px -14px rgb(0 0 0 / 70%)}
+.sound span{display:flex;align-items:flex-end;gap:2px;height:14px}
+.sound i{width:2px;height:14px;border-radius:1px;background:currentColor;transform:scaleY(.22);transform-origin:50% 100%;transition:transform .5s var(--ease-out)}
+/* włączona, ale czeka na pierwsze kliknięcie: kreski stoją wyżej, bez ruchu */
+.sound.armed i{transform:scaleY(.6)}
+.sound.armed i:nth-child(2n){transform:scaleY(.4)}
+.sound.on i{animation:eq 1.05s ease-in-out infinite alternate}
+.sound.on i:nth-child(2){animation-duration:.8s;animation-delay:-.3s}
+.sound.on i:nth-child(3){animation-duration:1.2s;animation-delay:-.7s}
+.sound.on i:nth-child(4){animation-duration:.9s;animation-delay:-.5s}
+@keyframes eq{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
+@media (hover:hover){.sound:hover{border-color:var(--gold-mid)}}
+@media (prefers-reduced-motion:reduce){.sound.on i{animation:none;transform:scaleY(.7)}.sound.on i:nth-child(2n){transform:scaleY(.45)}}
+/* tryb wysokiego kontrastu w Windows: kreski w kolorze tekstu przycisku, żeby było widać stan */
+@media (forced-colors:active){.sound i{background:ButtonText}}
 
 .mbar{display:none}
 
@@ -656,7 +678,7 @@ html:not(.js) .voucher-hint{display:none}
 @media print{
   html,body,.hero,.dark,.about,.pillars,.faq,.site-footer{background:#fff!important;color:#2A1A0F!important}
   .js .rise,.intro .reveal{opacity:1!important;translate:none!important;transform:none!important}
-  .top,.mbar,.sparks,.social,.skip,.cookie-notice,.map,.tour,.logo-anim,.voucher-hint,.hero::before,body::after{display:none!important}
+  .top,.mbar,.sparks,.social,.skip,.cookie-notice,.sound,.map,.tour,.logo-anim,.voucher-hint,.hero::before,body::after{display:none!important}
   .hero{min-height:0;padding:0 0 24px}
   .hero-title,.hero .lead,.brand,.tagline,.dark h2,.dark h3,.dark p,.dark li,.dark .label,.dark .lead,.r-row .time,.rows span,.rows a,.site-footer a{color:#2A1A0F!important}
   .name,h2 em,.hero-title em{background:none!important;color:#7A5A28!important;-webkit-text-fill-color:#7A5A28}
@@ -668,6 +690,10 @@ html:not(.js) .voucher-hint{display:none}
 </head>
 <body>
 <a class="skip" href="#start">Skip to content</a>
+<!-- muzyka w tle (plik z licencją właściciela): rusza przy pierwszym kliknięciu na stronie, przycisk w rogu ją wycisza.
+     Przycisk stoi na początku strony, żeby z klawiatury i czytnika ekranu dało się ją wyłączyć od razu. -->
+<button type="button" class="sound" aria-label="Background music" aria-pressed="false" hidden><span aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
+<audio class="music" src="../assets/audio/muzyka.mp3" preload="none"></audio>
 
 <header class="top">
   <div class="wrap">
@@ -1426,6 +1452,224 @@ html:not(.js) .voucher-hint{display:none}
       notice.classList.replace('show', 'hide');
       notice.addEventListener('animationend', () => { notice.hidden = true; notice.classList.remove('hide'); }, { once: true });
     });
+  }
+
+  /* Muzyka w tle (właściciel chce ją domyślnie włączoną). Przeglądarki pozwalają zagrać dopiero po pierwszym kliknięciu,
+     więc rusza przy pierwszym kliknięciu albo krótkim dotknięciu strony, cicho i łagodnie narastając. Okrągły przycisk
+     w lewym dolnym rogu pokazuje ustawienie i je zmienia; wyciszenie pamięta localStorage (ap-sound), bez ciasteczek.
+     Plik wczytuje się dopiero przy pierwszym graniu. Dwa odtwarzacze grają na zmianę: przed końcem nagrania drugi zaczyna
+     od początku i płynnie przejmuje (przenikanie), więc pętla nie ma przerwy. Gdy karta jest w tle, muzyka cichnie i czeka.
+     Miejsce w nagraniu pamięta sessionStorage (do zamknięcia karty), żeby na innej podstronie grała dalej. */
+  const music = document.querySelector('.music');
+  const soundBtn = document.querySelector('.sound');
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (music && soundBtn && AC) {
+    const KEY = 'ap-sound', POS = 'ap-sound-pos', VOL = 0.4, FADE_IN = 4, FADE_OUT = 1, XF = 6;
+    const stored = () => { try { return localStorage.getItem(KEY) === 'off'; } catch { return false; } };
+    let off = stored();
+    const remember = () => { try { if (off) localStorage.setItem(KEY, 'off'); else localStorage.removeItem(KEY); } catch { /* tryb prywatny */ } };
+    // tryb oszczędzania danych w telefonie: muzyka nie rusza sama, można ją włączyć przyciskiem
+    const saveData = Boolean(navigator.connection && navigator.connection.saveData);
+    let ctx = null, master = null, decks = [], cur = 0, on = false, armed = false, fading = false, single = false;
+    let pauseTimer = 0, xfTimer = 0, touchX = 0, touchY = 0, touchT = 0;
+    // przycisk pokazuje ustawienie: włączona (także gdy czeka na pierwsze kliknięcie) albo wyciszona; kreski falują, gdy gra
+    const show = () => {
+      const set = on || armed;
+      soundBtn.classList.toggle('on', on);
+      soundBtn.classList.toggle('armed', armed && !on);
+      soundBtn.setAttribute('aria-pressed', String(set));
+      soundBtn.title = set ? 'Turn music off' : 'Turn music on';
+    };
+    // przenikanie o stałej głośności (krzywa sinus/cosinus), żeby w połowie nie było dziury
+    const curve = (up) => Float32Array.from({ length: 64 }, (_, i) => Math.sin(((up ? i : 63 - i) / 63) * Math.PI / 2));
+    const ramp = (param, to, sec) => {
+      const t = ctx.currentTime, v = param.value;
+      param.cancelScheduledValues(t);
+      param.setValueAtTime(v, t);
+      param.linearRampToValueAtTime(to, t + sec);
+    };
+    const resume = () => { if (ctx.state !== 'running') { const r = ctx.resume(); if (r) r.catch(() => {}); } };
+    const pauseAll = (ms) => {
+      clearTimeout(pauseTimer);
+      pauseTimer = setTimeout(() => { if (!on || document.hidden) decks.forEach((d) => d.el.pause()); }, ms);
+    };
+    function tick() {
+      const a = decks[cur];
+      if (this !== a.el || fading || single || !on) return;
+      const d = a.el.duration;
+      if (!(d > XF * 3) || a.el.currentTime < d - XF) return;
+      fading = true;
+      const b = decks[1 - cur], t = ctx.currentTime;
+      b.el.currentTime = 0;
+      const pb = b.el.play();
+      if (pb) {
+        pb.catch((e) => {
+          if (!e || e.name !== 'NotAllowedError') return;
+          // przeglądarka nie pozwoliła ruszyć drugiemu odtwarzaczowi: pierwszy gra dalej w zwykłej pętli
+          clearTimeout(xfTimer);
+          const t2 = ctx.currentTime;
+          a.g.gain.cancelScheduledValues(t2);
+          a.g.gain.setValueAtTime(1, t2);
+          b.g.gain.cancelScheduledValues(t2);
+          b.g.gain.setValueAtTime(0, t2);
+          a.el.loop = true;
+          single = true;
+          fading = false;
+          cur = decks.indexOf(a);
+          if (a.el.paused && on) a.el.play().catch(() => {});
+        });
+      }
+      b.g.gain.cancelScheduledValues(t);
+      b.g.gain.setValueCurveAtTime(curve(true), t, XF);
+      a.g.gain.cancelScheduledValues(t);
+      a.g.gain.setValueCurveAtTime(curve(false), t, XF);
+      cur = 1 - cur;
+      xfTimer = setTimeout(() => { a.el.pause(); fading = false; }, XF * 1000 + 100);
+    }
+    // zapas: gdyby przenikanie nie zdążyło ruszyć przed końcem nagrania, następne granie zaczyna się od razu
+    function ended() {
+      if (this !== decks[cur].el || fading || single || !on) return;
+      const b = decks[1 - cur], t = ctx.currentTime;
+      b.el.currentTime = 0;
+      b.el.play().catch(() => {});
+      b.g.gain.cancelScheduledValues(t);
+      b.g.gain.setValueAtTime(1, t);
+      decks[cur].g.gain.cancelScheduledValues(t);
+      decks[cur].g.gain.setValueAtTime(0, t);
+      cur = 1 - cur;
+    }
+    // pauza spoza strony (klawisz multimediów, odłączone słuchawki, sterowanie w telefonie): przycisk pokazuje ciszę
+    function paused() {
+      if (this !== decks[cur].el || !on || fading || this.ended || document.hidden) return;
+      on = false;
+      ramp(master.gain, 0, 0.05);
+      show();
+    }
+    const setup = () => {
+      ctx = new AC();
+      master = ctx.createGain();
+      master.gain.value = 0;
+      master.connect(ctx.destination);
+      const second = music.cloneNode();
+      music.after(second);
+      decks = [music, second].map((el) => {
+        const g = ctx.createGain();
+        g.gain.value = 0;
+        // bez łańcucha connect().connect(): starszy Safari nie zwraca węzła
+        const node = ctx.createMediaElementSource(el);
+        node.connect(g);
+        g.connect(master);
+        el.addEventListener('timeupdate', tick);
+        el.addEventListener('ended', ended);
+        el.addEventListener('pause', paused);
+        return { el, g };
+      });
+      decks[0].g.gain.value = 1;
+      // Safari zdejmuje blokadę dźwięku z każdego odtwarzacza osobno i tylko w trakcie kliknięcia: drugi odblokowujemy teraz
+      second.load();
+      try {
+        const t = parseFloat(sessionStorage.getItem(POS));
+        if (t > 0) decks[0].el.currentTime = t;
+      } catch { /* brak sessionStorage: od początku */ }
+      if ('mediaSession' in navigator) {
+        try {
+          navigator.mediaSession.metadata = new MediaMetadata({ title: 'Background music', artist: 'Azyl Piękna' });
+          navigator.mediaSession.setActionHandler('play', () => { if (!on) { play(); off = false; remember(); } });
+          navigator.mediaSession.setActionHandler('pause', () => { if (on) { stop(); off = true; remember(); } });
+        } catch { /* przeglądarka bez sterowania multimediami */ }
+      }
+    };
+    function play() {
+      if (!ctx) setup();
+      resume();
+      on = true;
+      show();
+      const p = decks[cur].el.play();
+      // przeglądarka mimo wszystko zablokowała dźwięk: przycisk wraca do ciszy (przerwanie przez własną pauzę się nie liczy)
+      if (p) p.catch((e) => { if (e && e.name === 'NotAllowedError') { on = false; show(); } });
+      ramp(master.gain, VOL, FADE_IN);
+    }
+    function stop() {
+      on = false;
+      show();
+      if (!ctx) return;
+      ramp(master.gain, 0, FADE_OUT);
+      pauseAll(FADE_OUT * 1000 + 50);
+    }
+    // pierwsze kliknięcie albo krótkie dotknięcie gdziekolwiek włącza muzykę (przycisk muzyki ma własną obsługę).
+    // Na iPhonie dotknięcie zwykłego tekstu nie daje kliknięcia, dlatego liczy się też dotknięcie, ale nie przewijanie.
+    const touchStart = (e) => { const p = e.changedTouches[0]; touchX = p.clientX; touchY = p.clientY; touchT = e.timeStamp; };
+    const disarm = () => {
+      armed = false;
+      document.removeEventListener('click', first, true);
+      document.removeEventListener('touchstart', touchStart, true);
+      document.removeEventListener('touchend', first, true);
+    };
+    function first(e) {
+      if (e.target.closest && e.target.closest('.sound')) return;
+      if (e.type === 'touchend') {
+        const p = e.changedTouches[0];
+        if (Math.hypot(p.clientX - touchX, p.clientY - touchY) > 10 || e.timeStamp - touchT > 600) return;
+      }
+      disarm();
+      if (!on) play();
+      show();
+    }
+    if (!off && !saveData) {
+      document.addEventListener('click', first, true);
+      document.addEventListener('touchstart', touchStart, { capture: true, passive: true });
+      document.addEventListener('touchend', first, { capture: true, passive: true });
+      armed = true;
+    }
+    soundBtn.hidden = false;
+    show();
+    soundBtn.addEventListener('click', () => {
+      if (armed) {
+        // wyłączenie, zanim muzyka w ogóle zagrała (np. z klawiatury albo czytnika ekranu)
+        disarm();
+        off = true;
+      } else {
+        if (on) stop(); else play();
+        off = !on;
+      }
+      remember();
+      show();
+    });
+    // karta w tle: cisza i pauza, po powrocie muzyka wraca, chyba że w międzyczasie wyciszono ją na innej podstronie
+    document.addEventListener('visibilitychange', () => {
+      if (!ctx) return;
+      if (document.hidden) {
+        if (!on) return;
+        ramp(master.gain, 0, 0.3);
+        pauseAll(350);
+        return;
+      }
+      if (on && stored()) { off = true; stop(); return; }
+      if (!on) return;
+      clearTimeout(pauseTimer);
+      resume();
+      decks[cur].el.play().catch(() => {});
+      ramp(master.gain, VOL, 1.5);
+    });
+    // wyciszenie w innej karcie tej strony albo powrót przyciskiem „wstecz” po wyciszeniu na innej podstronie
+    addEventListener('storage', (e) => { if (e.key === KEY && e.newValue === 'off' && on) { off = true; stop(); } });
+    addEventListener('pageshow', (e) => { if (e.persisted && on && stored()) { off = true; stop(); } });
+    addEventListener('pagehide', () => {
+      try {
+        if (ctx && on) sessionStorage.setItem(POS, decks[cur].el.currentTime.toFixed(1));
+        else sessionStorage.removeItem(POS);
+      } catch { /* brak sessionStorage */ }
+    });
+    // przycisk podjeżdża nad pasek rezerwacji (telefon) i nad informację o cookies, gdy ta zachodzi na róg
+    const lift = () => {
+      let up = 0;
+      if (bar && bar.classList.contains('show') && matchMedia('(max-width:860px)').matches) up += 68;
+      if (notice && !notice.hidden && notice.getBoundingClientRect().left < 76) up += notice.offsetHeight + 12;
+      soundBtn.style.setProperty('--lift', `${up}px`);
+    };
+    [bar, notice].forEach((el) => el && new MutationObserver(lift).observe(el, { attributes: true, attributeFilter: ['class', 'hidden'] }));
+    addEventListener('resize', lift);
+    lift();
   }
 
   /* Przeglądarki bez View Transitions (klasa .no-vt z boot.js): treść płynnie znika, zanim przeglądarka przejdzie
