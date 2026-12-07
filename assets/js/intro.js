@@ -33,6 +33,9 @@
   if (!logo || !svg || !window.gsap || !window.FLAP || matchMedia('(prefers-reduced-motion: reduce)').matches) {
     doc.classList.remove('intro');
     svg?.remove();
+    // bez lotu logo nie podpowiada „Odtwórz lot”
+    mark?.removeAttribute('title');
+    mark?.classList.remove('replay');
     announceEnd();
     return;
   }
@@ -163,7 +166,15 @@
   /* --- przechył logo za kursorem (delikatna głębia po zakończeniu intro) ------------------------------------------ */
 
   const tilt = { x: 0, y: 0, tx: 0, ty: 0 };
+  // przechył tylko za myszą i tylko gdy hero jest widoczne: dotyk i przewijanie nie budzą pętli animacji
+  let heroOn = true;
+  if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => {
+    heroOn = e.isIntersecting;
+    if (!heroOn) { tilt.tx = tilt.ty = 0; wake(); }
+  }).observe(mark);
+  doc.addEventListener('pointerleave', () => { tilt.tx = tilt.ty = 0; wake(); });
   addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse' || !heroOn) return;
     tilt.ty = (e.clientX / innerWidth - 0.5) * 14;
     tilt.tx = -(e.clientY / innerHeight - 0.5) * 10;
     wake();
@@ -274,7 +285,7 @@
 
   /* --- pętla klatek: działa tylko wtedy, gdy coś się rusza -------------------------------------------------------- */
 
-  let running = false, lastFrame = 0;
+  let running = false, lastFrame = 0, sparksDrawn = false;
 
   function wake() {
     if (running) return;
@@ -313,8 +324,9 @@
       tilt.tx = tilt.ty = 0;
     }
 
-    if (particles.length) drawSparks(dt);
-    else ctx.clearRect(0, 0, canvas.width, canvas.height);
+    // płótno z iskrami czyścimy raz po zgaśnięciu ostatniej, a nie w każdej klatce
+    if (particles.length) { drawSparks(dt); sparksDrawn = true; }
+    else if (sparksDrawn) { ctx.clearRect(0, 0, canvas.width, canvas.height); sparksDrawn = false; }
 
     const ease = 1 - Math.pow(0.94, dt * 60);            // wygładzanie niezależne od liczby klatek na sekundę
     tilt.x += (tilt.tx - tilt.x) * ease;

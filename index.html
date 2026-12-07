@@ -15,6 +15,9 @@
 <meta name="color-scheme" content="dark">
 <meta name="format-detection" content="telephone=no">
 <link rel="canonical" href="https://azylpieknajw.pl/">
+<link rel="alternate" hreflang="pl" href="https://azylpieknajw.pl/">
+<link rel="alternate" hreflang="en" href="https://azylpieknajw.pl/en/">
+<link rel="alternate" hreflang="x-default" href="https://azylpieknajw.pl/">
 <link rel="author" href="humans.txt">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pl_PL">
@@ -31,7 +34,35 @@
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/CormorantGaramond-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/TenorSans-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/TenorSans-normal-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/SourceSans3-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/SourceSans3-normal-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/CormorantGaramond-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/fonts.css">
+<script>
+/* Język strony. Ręczny wybór z suwaka PL/EN (pamięć przeglądarki, klucz ap-lang) ma zawsze pierwszeństwo.
+   Bez wyboru, przy wejściu na polską stronę z zewnątrz, decyduje język przeglądarki: polski zostaje,
+   inny wykryty przechodzi na wersję angielską, a gdy języka nie da się odczytać, zostaje polski.
+   Robotów (wyszukiwarki, podglądy linków) nie przekierowujemy, żeby obie wersje były widoczne w Google. */
+(() => {
+  const here = document.documentElement.lang === 'en' ? 'en' : 'pl';
+  let want = null;
+  try { want = localStorage.getItem('ap-lang'); } catch { /* pamięć zablokowana */ }
+  if (want !== 'pl' && want !== 'en') want = null;
+  const bot = /bot|crawl|spider|slurp|preview|lighthouse|headless/i.test(navigator.userAgent);
+  let internal = false;
+  try { internal = new URL(document.referrer).origin === location.origin; } catch { /* brak referrera */ }
+  if (!want && here === 'pl' && !bot && !internal) {
+    const sys = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+    if (sys) want = /^pl\b/i.test(sys) ? 'pl' : 'en';
+  }
+  if (want && want !== here) {
+    document.documentElement.style.visibility = 'hidden';   // bez mignięcia drugiej wersji
+    location.replace((here === 'pl' ? 'en/' : '../') + location.hash);
+  }
+})();
+</script>
 <script src="assets/js/boot.js"></script>
 <script>
 /* Kiedy leci koliber. Lot przy zwykłym wejściu i przy każdym odświeżeniu, także gdy w adresie została #sekcja
@@ -44,7 +75,7 @@
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const type = performance.getEntriesByType('navigation')[0]?.type || 'navigate';
   let fromPolicy = false;
-  try { fromPolicy = /\/polityka-prywatnosci(\.html)?$/.test(new URL(document.referrer).pathname); } catch { /* brak referrera */ }
+  try { fromPolicy = /\/(polityka-prywatnosci|privacy-policy)(\.html)?$/.test(new URL(document.referrer).pathname); } catch { /* brak referrera */ }
   const intro = type === 'reload' || (type !== 'back_forward' && !fromPolicy && location.hash.length < 2);
   doc.classList.toggle('intro', intro);
   if (!intro) return;
@@ -164,7 +195,7 @@ section{padding:clamp(72px,9vw,124px) 0}
 /* w czasie lotu kolibra pasek czeka, potem spływa z góry, gdy treść hero zaczyna się pojawiać */
 html.intro .top{opacity:0;visibility:hidden;translate:0 -14px;transition:none}
 html.intro .mbar{visibility:hidden}
-.top.solid{background:rgb(30 19 11 / 92%);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom-color:var(--line-soft)}
+.top.solid{background:rgb(30 19 11 / 95%);border-bottom-color:var(--line-soft)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;height:var(--top-h)}
 .top-brand,.top .btn{opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s}
 .top.scrolled .top-brand,.top.scrolled .btn{opacity:1;visibility:visible;transition-delay:0s}
@@ -178,19 +209,31 @@ html.intro .mbar{visibility:hidden}
 .top-right{display:flex;align-items:center;gap:clamp(18px,2.4vw,30px)}
 /* nawigacja: po najechaniu linka rozwija się od środka cienka linia; bieżącą sekcję wskazuje złota kreska,
    która płynnie przesuwa się między linkami (ustawia ją skrypt na dole strony) */
-.nav{position:relative;display:flex;gap:clamp(16px,2vw,26px);transition:translate .8s var(--ease-out)}
-/* od 900 px nawigacja ma własną, środkową kolumnę, więc stoi na osi strony, kiedy po bokach mieści się logo i przycisk.
+.nav{position:relative;display:flex;gap:clamp(14px,1.2vw,18px);transition:translate .8s var(--ease-out)}
+/* od 1200 px nawigacja ma własną, środkową kolumnę, więc stoi na osi strony; po bokach logo oraz język i przycisk.
    Nad hero logo i przycisk są ukryte, a nawigacja stoi dokładnie na osi hero (przesunięcie --nav-shift liczy skrypt);
-   po przewinięciu płynnie wraca na swoje miejsce, gdy pojawiają się logo i przycisk */
-@media (min-width:900px){
+   po przewinięciu płynnie wraca na swoje miejsce, gdy pojawiają się logo i przycisk. Węziej jest rozwijane „Menu”. */
+@media (min-width:1200px){
   .top .wrap{display:grid;grid-template-columns:1fr auto 1fr}
   .top-right{display:contents}
   .top-brand{justify-self:start}
-  .top .btn{justify-self:end}
+  .top-actions{justify-self:end}
 }
+.top-actions{display:flex;align-items:center;gap:14px}
+/* przełącznik języka: mały suwak PL / EN. Szampański suwak stoi na bieżącym języku (.is-en na stronie angielskiej),
+   a po kliknięciu (.go) przejeżdża na drugi język i dopiero wtedy otwiera się druga wersja strony */
+.lang{position:relative;display:inline-grid;grid-template-columns:1fr 1fr;padding:2px;border:1px solid var(--line);border-radius:999px;font-family:var(--f-label);font-size:10px;letter-spacing:.08em;line-height:1;text-decoration:none;transition:border-color .3s}
+.lang::before{content:"";position:absolute;top:2px;bottom:2px;left:2px;width:calc(50% - 2px);border-radius:999px;background:linear-gradient(115deg,#E9D3A3 0%,#F3E3BF 100%);box-shadow:0 4px 10px -6px rgb(178 138 77 / 70%);transition:translate .45s var(--ease-out)}
+.lang span{position:relative;display:grid;place-items:center;min-width:26px;height:22px;padding:0 4px 0 calc(4px + .08em);color:var(--mute);transition:color .45s var(--ease-out)}
+.lang span:first-child,.lang.is-en span:last-child,.lang.is-en.go span:first-child{color:var(--night)}
+.lang.is-en span:first-child,.lang.go span:first-child,.lang.is-en.go span:last-child{color:var(--mute)}
+.lang.go:not(.is-en) span:last-child{color:var(--night)}
+.lang.is-en::before,.lang.go::before{translate:100% 0}
+.lang.is-en.go::before{translate:0 0}
+@media (hover:hover){.lang:hover{border-color:var(--gold-mid)}.lang:not(.go):not(.is-en):hover span:last-child,.lang.is-en:not(.go):hover span:first-child{color:var(--gold-light)}}
 .top:not(.scrolled) .nav{translate:var(--nav-shift,0px) 0}
-.nav a{position:relative;padding:8px 0;font-family:var(--f-label);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--on-dark);text-decoration:none;white-space:nowrap;transition:color .4s var(--ease-out)}
-.nav a::after{content:"";position:absolute;left:0;right:.2em;bottom:0;height:1px;background:rgb(210 174 106 / 45%);transform:scaleX(0);transition:transform .5s var(--ease-out)}
+.nav a{position:relative;padding:8px 0;font-family:var(--f-label);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--on-dark);text-decoration:none;white-space:nowrap;transition:color .4s var(--ease-out)}
+.nav a::after{content:"";position:absolute;left:0;right:.18em;bottom:0;height:1px;background:rgb(210 174 106 / 45%);transform:scaleX(0);transition:transform .5s var(--ease-out)}
 .nav a[aria-current]{color:var(--gold-light)}
 .nav a[aria-current]::after{opacity:0}
 @media (hover:hover){
@@ -198,17 +241,19 @@ html.intro .mbar{visibility:hidden}
   .nav a:hover::after{transform:scaleX(1)}
 }
 .nav-ink{position:absolute;left:0;bottom:0;width:0;height:1px;border-radius:1px;background:linear-gradient(90deg,var(--gold),var(--gold-pale) 50%,var(--gold));opacity:0;pointer-events:none;transition:transform .7s var(--ease-out),width .7s var(--ease-out),opacity .5s}
-.top .btn{padding:12px 20px;font-size:11.5px;white-space:nowrap}
+.top .btn{padding:12px 16px;font-size:11.5px;white-space:nowrap}
 .menu{display:none;position:relative}
 .menu summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:10px 4px;font-family:var(--f-label);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-light)}
 .menu summary::-webkit-details-marker{display:none}
-.menu summary i{position:relative;width:20px;height:1px;background:currentcolor}
+.menu summary i{position:relative;width:20px;height:1px;background:currentcolor;transition:background-color .3s var(--ease-out)}
 .menu summary i::before,.menu summary i::after{content:"";position:absolute;left:0;width:20px;height:1px;background:currentcolor;transition:transform .3s var(--ease-out)}
 .menu summary i::before{top:-6px}
 .menu summary i::after{top:6px}
 .menu[open] summary i{background:transparent}
 .menu[open] summary i::before{transform:translateY(6px) rotate(45deg)}
 .menu[open] summary i::after{transform:translateY(-6px) rotate(-45deg)}
+.menu.closing summary i{background:currentcolor}
+.menu.closing summary i::before,.menu.closing summary i::after{transform:none}
 .menu ul{position:absolute;right:0;top:calc(100% + 10px);min-width:240px;margin:0;padding:10px 0;list-style:none;background:var(--night-2);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 24px 50px -20px rgb(0 0 0 / 60%);transform-origin:top right}
 /* menu rozwija się miękko, pozycje wchodzą kolejno; zamykanie też jest animowane (klasa .closing w skrypcie) */
 .menu[open] ul{animation:menu-in .5s var(--ease-out) both}
@@ -263,6 +308,9 @@ html.intro .mbar{visibility:hidden}
 .brand::after{background:linear-gradient(90deg,var(--gold),rgb(178 138 77 / 0%))}
 .tagline{margin:12px 0 0;padding-left:.3em;color:var(--mute);font-family:var(--f-label);font-size:.69rem;font-weight:400;line-height:1.9;letter-spacing:.3em;text-transform:uppercase}
 .tagline i{margin:0 .35em;color:var(--gold);font-style:normal}
+/* główny nagłówek strony to imię z nazwą salonu (jak w logo); bez trzeciej linii, żeby pod logo nie było „drobnego druku” */
+.hero-name{margin:0;font-size:inherit;line-height:inherit}
+.hero-name .name{display:block}
 .divider,.rule{width:min(240px,50vw);height:1px;margin:clamp(20px,3.4vh,32px) auto;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
 .hero-title{margin:0;font-family:var(--f-display);color:var(--ivory);font-size:clamp(2.4rem,5.4vw,4.2rem);line-height:1.05;text-wrap:balance}
 .hero-title em{font-style:italic}
@@ -382,10 +430,11 @@ html.intro .mbar{visibility:hidden}
 .tour-cover .btn{white-space:nowrap}
 .tour-cover .btn-line{margin-top:4px}
 .tour-frame:not(.ready) .when-ready,.tour-frame.ready .when-soon,.tour-frame:not(.has-sample) .when-sample{display:none}
-/* pod uruchomionym przykładem krótka informacja, że to nie jest ten gabinet */
+/* pod uruchomionym przykładem krótka informacja, że to nie jest ten salon */
 .tour-note{display:none;margin:14px 0 0;font-size:14px;color:var(--ink-soft)}
 .tour-frame.is-sample+.tour-note{display:block}
-.tour-frame iframe{position:absolute;inset:0;z-index:1;width:100%;height:100%;border:0}
+.tour-frame iframe{position:absolute;inset:0;z-index:1;width:100%;height:100%;border:0;opacity:0;transition:opacity .6s var(--ease-out)}
+.tour-frame iframe.shown{opacity:1}
 /* uruchomiony spacer (chodzenie po pomieszczeniach makiety 3D) dostaje całą szerokość strony */
 .tour-frame.playing{max-width:100%;border-radius:var(--r)}
 .tour-frame.playing::after,.tour-frame.playing .tour-cover{opacity:0;visibility:hidden}
@@ -468,10 +517,9 @@ details.q p{margin:12px 0 0;color:var(--ink-soft);max-width:62ch}
 /* licencja OpenStreetMap wymaga podpisu danych: zostaje tylko on, mały, nad warstwą kliknięcia */
 .map-osm{position:absolute;right:16px;bottom:16px;z-index:3;padding:3px 10px;border-radius:999px;background:rgb(30 19 11 / 78%);font-size:10.5px;letter-spacing:.03em;color:rgb(210 174 106 / 75%);text-decoration:none;transition:color .3s}
 @media (hover:hover){.map-osm:hover{color:var(--gold-light)}}
-/* przybliżanie i oddalanie: pionowa pastylka plus/minus w rogu; nowy widok mapy wczytuje się pod spodem
-   (.map-next) i płynnie przykrywa poprzedni dopiero, gdy jest gotowy */
-.map iframe.map-next{opacity:0;transition:opacity .5s var(--ease-out)}
-.map iframe.map-next.shown{opacity:1}
+/* przybliżanie i oddalanie: pionowa pastylka plus/minus w rogu; sąsiednie stopnie przybliżenia czekają w tle
+   jako niewidoczne warstwy (.map-layer), a skrypt płynnie skaluje stary i nowy widok (animacja przybliżenia) */
+.map iframe.map-layer{opacity:0}
 .map-zoom{position:absolute;top:16px;right:16px;z-index:3;display:flex;flex-direction:column;border:1px solid var(--line-soft);border-radius:999px;background:rgb(30 19 11 / 82%);box-shadow:0 10px 24px -14px rgb(0 0 0 / 70%);overflow:hidden}
 .map-zoom button{display:grid;place-items:center;width:38px;height:38px;padding:0;border:0;background:none;color:var(--gold-light);cursor:pointer;transition:background-color .3s,color .3s}
 .map-zoom button+button{border-top:1px solid var(--line-soft)}
@@ -483,6 +531,7 @@ details.q p{margin:12px 0 0;color:var(--ink-soft);max-width:62ch}
 html:not(.js) .map-zoom{display:none}
 .map-pin{position:absolute;left:50%;top:50%;z-index:2;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:radial-gradient(circle at 35% 35%,var(--gold-pale),var(--gold) 70%);box-shadow:0 0 0 4px rgb(210 174 106 / 22%),0 0 18px 4px rgb(210 174 106 / 35%);pointer-events:none}
 .map-pin::after{content:"";position:absolute;inset:-14px;border:1px solid rgb(210 174 106 / 60%);border-radius:50%;animation:pin 2.8s var(--ease-out) infinite}
+.map.off .map-pin::after{animation-play-state:paused}
 @keyframes pin{from{transform:scale(.4);opacity:1}to{transform:scale(1.6);opacity:0}}
 .map-pin span{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);white-space:nowrap;padding:7px 14px;border-radius:999px;background:rgb(30 19 11 / 88%);border:1px solid var(--line-soft);font-family:var(--f-label);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-light)}
 .map::after{content:"";position:absolute;inset:8px;border:1px solid rgb(210 174 106 / 30%);border-radius:8px;pointer-events:none}
@@ -496,10 +545,11 @@ html:not(.js) .map-zoom{display:none}
 @media (hover:hover){.site-footer a:hover{color:var(--gold-light);text-decoration-color:var(--gold-mid)}}
 .site-footer .credit{margin-top:6px;color:rgb(181 164 143 / 78%);font-family:var(--f-label);font-size:.72rem;letter-spacing:.22em;text-transform:uppercase}
 .site-footer .credit a{padding-bottom:3px;background:linear-gradient(currentcolor,currentcolor) 0 100%/0 1px no-repeat;color:var(--gold-mid);text-decoration:none;transition:background-size .45s ease,color .3s}
-.site-footer .credit a:hover,.site-footer .credit a:focus-visible{background-size:100% 1px;color:var(--gold-light)}
+.site-footer .credit a:focus-visible{background-size:100% 1px;color:var(--gold-light)}
+@media (hover:hover){.site-footer .credit a:hover{background-size:100% 1px;color:var(--gold-light)}}
 
 /* informacja o cookies: jak na obecnej stronie (pojawia się po locie kolibra), w kształcie pigułki jak przyciski */
-.cookie-notice{position:fixed;z-index:35;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:12px 18px;width:min(560px,calc(100% - 24px));padding:10px 10px 10px 24px;border:1px solid var(--line-soft);border-radius:999px;background:rgb(42 26 15 / 92%);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 18px 40px -20px rgb(0 0 0 / 70%);color:var(--on-dark);font-size:14px;line-height:1.5;translate:-50% 0;transition:bottom .4s var(--ease-out)}
+.cookie-notice{position:fixed;z-index:35;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:12px 18px;width:min(560px,calc(100% - 24px));padding:10px 10px 10px 24px;border:1px solid var(--line-soft);border-radius:999px;background:rgb(42 26 15 / 95%);box-shadow:0 18px 40px -20px rgb(0 0 0 / 70%);color:var(--on-dark);font-size:14px;line-height:1.5;translate:-50% 0;transition:transform .4s var(--ease-out)}
 .cookie-notice[hidden]{display:none}
 .cookie-notice.show{animation:cookie-in .7s var(--ease-out) both}
 .cookie-notice.hide{animation:cookie-out .35s ease-in both}
@@ -525,19 +575,14 @@ html:not(.js) .top{background:rgb(30 19 11 / 92%);border-bottom-color:var(--line
 html:not(.js) .top-brand,html:not(.js) .top .btn{opacity:1;visibility:visible}
 html:not(.js) .voucher-hint{display:none}
 
-/* 900-1100 px: pełna nawigacja się mieści, gdy przy logo zostaje sam sygnet, a odstępy są ciaśniejsze */
-@media (max-width:1100px){
-  .top-brand span{display:none}
-  .top .wrap{column-gap:18px}
-  .top-right{gap:18px}
-  .nav{gap:18px}
-  .nav a{letter-spacing:.14em}
-  .nav a::after{right:.14em}
-}
-@media (max-width:899px){
-  .top-brand span{display:inline}
+@media (max-width:1199.98px){
   .nav{display:none}
   .menu{display:block}
+}
+/* telefony: obok suwaka języka zostaje sama ikona menu (napis „Menu” nadal czyta czytnik ekranu) */
+@media (max-width:480px){
+  .menu summary{gap:0;font-size:0;padding-inline:6px}
+  .top-actions{gap:10px}
 }
 @media (max-width:1080px){
   .offer{grid-template-columns:1fr}
@@ -554,13 +599,13 @@ html:not(.js) .voucher-hint{display:none}
   .pillars .photo{max-width:320px}
   .brows .offer{grid-template-columns:1fr}
   .rows li{grid-template-columns:1fr;gap:2px}
-  .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:rgb(30 19 11 / 92%);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid var(--line-soft);opacity:0;visibility:hidden;translate:0 100%;transition:opacity .4s var(--ease-out),translate .4s var(--ease-out),visibility .4s}
+  .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:rgb(30 19 11 / 95%);border-top:1px solid var(--line-soft);opacity:0;visibility:hidden;translate:0 100%;transition:opacity .4s var(--ease-out),translate .4s var(--ease-out),visibility .4s}
   .mbar.show{opacity:1;visibility:visible;translate:none}
   .mbar .btn{flex:1;min-height:48px;padding:12px 14px;letter-spacing:.16em;white-space:nowrap;box-shadow:none}
   .mbar .btn-line{flex:0 0 auto;padding-inline:22px;background:none;border-color:var(--line)}
   html:not(.js) .mbar{opacity:1;visibility:visible;translate:none}
   /* informacja o cookies podjeżdża nad pasek rezerwacji, gdy ten jest widoczny */
-  .mbar.show ~ .cookie-notice{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+  .mbar.show ~ .cookie-notice{transform:translateY(-68px)}
   .site-footer{padding-bottom:calc(90px + env(safe-area-inset-bottom,0px))}
 }
 @media (max-width:360px){
@@ -626,12 +671,14 @@ html:not(.js) .voucher-hint{display:none}
         <a href="#o-mnie">O mnie</a>
         <a href="#head-spa">Head spa</a>
         <a href="#twarz">Twarz</a>
-        <a href="#dlonie-i-stopy">Dłonie i stopy</a>
-        <a href="#prezent">Prezent</a>
+        <a href="#dlonie-i-stopy">Manicure i pedicure</a>
+        <a href="#voucher">Voucher</a>
         <a href="#faq">FAQ</a>
         <a href="#kontakt">Kontakt</a>
         <span class="nav-ink" aria-hidden="true"></span>
       </nav>
+      <div class="top-actions">
+      <a class="lang" href="en/" hreflang="en" lang="en" aria-label="English version"><span aria-hidden="true">PL</span><span aria-hidden="true">EN</span></a>
       <details class="menu">
         <summary><i aria-hidden="true"></i>Menu</summary>
         <ul>
@@ -639,13 +686,14 @@ html:not(.js) .voucher-hint{display:none}
           <li><a href="#head-spa">Head spa</a></li>
           <li><a href="#twarz">Twarz</a></li>
           <li><a href="#brwi">Brwi i rzęsy</a></li>
-          <li><a href="#dlonie-i-stopy">Dłonie i stopy</a></li>
-          <li><a href="#prezent">Prezent</a></li>
+          <li><a href="#dlonie-i-stopy">Manicure i pedicure</a></li>
+          <li><a href="#voucher">Voucher</a></li>
           <li><a href="#faq">FAQ</a></li>
           <li><a href="#kontakt">Kontakt</a></li>
         </ul>
       </details>
       <a class="btn" href="https://azylpieknajw.booksy.com/" target="_blank" rel="noopener">Umów wizytę<span class="visually-hidden"> w Booksy (otwiera się w nowej karcie)</span></a>
+      </div>
     </div>
   </div>
 </header>
@@ -678,9 +726,7 @@ html:not(.js) .voucher-hint{display:none}
 </g>
 </svg>
     </div>
-    <p class="name reveal">Julia Wróbel</p>
-    <p class="brand reveal"><span>Azyl Piękna</span></p>
-    <h1 class="tagline reveal">Head spa <i aria-hidden="true">·</i> kosmetologia <i aria-hidden="true">·</i> paznokcie <i aria-hidden="true">·</i> Lubin</h1>
+    <h1 class="hero-name"><span class="name reveal">Julia Wróbel</span><span class="visually-hidden">, </span><span class="brand reveal"><span>Azyl Piękna</span></span></h1>
     <div class="divider reveal" aria-hidden="true"></div>
     <p class="hero-title reveal">Chwila tylko <em>dla Ciebie</em></p>
     <p class="lead reveal">Moją specjalnością jest head spa z trichoskopią. Zajmę się też Twoją twarzą, dłońmi, stopami i brwiami.</p>
@@ -705,13 +751,13 @@ html:not(.js) .voucher-hint{display:none}
     <div>
       <h2 class="rise">Cześć, jestem <em>Julia</em></h2>
       <p class="quote rise">„Dbam o to, by każda wizyta była czasem poświęconym Tobie.”</p>
-      <p class="lead rise">O własnym gabinecie myślałam już na studiach. Dziś jestem magistrem kosmetologii i trychologiem, a Azyl Piękna prowadzę osobiście.</p>
+      <p class="lead rise">O własnym salonie myślałam już na studiach. Dziś jestem magistrem kosmetologii i trychologiem, a Azyl Piękna prowadzę osobiście.</p>
       <p class="more rise">Najbardziej lubię head spa, bo łączy troskę o zdrowie skóry głowy i włosów z chwilą prawdziwego relaksu.</p>
       <p class="more rise">Każdą wizytę, także manicure czy zabieg na twarz, zaczynam od rozmowy o Twoich potrzebach. Zależy mi, żeby u mnie było spokojnie, wygodnie i bez pośpiechu.</p>
     </div>
   </div>
-  <!-- WIRTUALNY SPACER po gabinecie. Teraz rama pokazuje zapowiedź.
-       Spacer to makieta 3D gabinetu, po której chodzi się z pomieszczenia do pomieszczenia (obsługuje to sam serwis spaceru).
+  <!-- WIRTUALNY SPACER po salonie. Teraz rama pokazuje zapowiedź.
+       Spacer to makieta 3D salonu, po której chodzi się z pomieszczenia do pomieszczenia (obsługuje to sam serwis spaceru).
        Żeby włączyć spacer, wklej CAŁY kod <iframe ...></iframe> z serwisu spaceru (np. Matterport, Sketchfab, Kuula)
        między <template class="tour-embed"> a </template> poniżej, w miejsce komentarza. Nic więcej nie trzeba zmieniać:
        zapowiedź sama zmieni się w przycisk „Rozpocznij spacer”, a spacer wczyta się dopiero po kliknięciu
@@ -721,16 +767,16 @@ html:not(.js) .voucher-hint{display:none}
        dopisz akapit o serwisie spaceru i jego plikach cookies po kliknięciu, i sprawdź komunikat o cookies na dole strony. -->
   <div class="wrap tour" id="spacer">
     <p class="label rise"><span>Wirtualny spacer</span></p>
-    <h3 class="tour-title rise">Zajrzyj <em>do gabinetu</em></h3>
-    <div class="tour-frame rise" data-tour-title="Wirtualny spacer po gabinecie Azyl Piękna">
+    <h3 class="tour-title rise">Zajrzyj <em>do salonu</em></h3>
+    <div class="tour-frame rise" data-tour-title="Wirtualny spacer po salonie Azyl Piękna">
       <template class="tour-embed"><!-- tu wklej kod <iframe> spaceru --></template>
-      <!-- przykład pokazywany przyciskiem „Zobacz przykład”, dopóki nie ma spaceru gabinetu: publiczny spacer Matterport
-           „The Marmara Spa” (Stambuł). Po wklejeniu spaceru gabinetu przykład sam znika; można wtedy usunąć ten szablon. -->
+      <!-- przykład pokazywany przyciskiem „Zobacz przykład”, dopóki nie ma spaceru salonu: publiczny spacer Matterport
+           „The Marmara Spa” (Stambuł). Po wklejeniu spaceru salonu przykład sam znika; można wtedy usunąć ten szablon. -->
       <template class="tour-sample"><iframe width="853" height="480" src="https://my.matterport.com/show/?m=gb1VL8Hfqck" frameborder="0" allowfullscreen allow="autoplay; fullscreen; web-share; xr-spatial-tracking;"></iframe></template>
       <div class="tour-cover">
         <span class="tour-360" aria-hidden="true">360°</span>
         <p class="tour-soon when-soon"><span>Wkrótce</span></p>
-        <p class="tour-text when-soon">Gabinet jest właśnie wykańczany. Kiedy będzie gotowy, oprowadzę Cię po nim tutaj.</p>
+        <p class="tour-text when-soon">Salon jest właśnie wykańczany. Kiedy będzie gotowy, oprowadzę Cię po nim tutaj.</p>
         <button type="button" class="btn btn-line tour-sample-start when-sample">Zobacz przykład</button>
         <button type="button" class="btn tour-start when-ready">Rozpocznij spacer</button>
       </div>
@@ -843,12 +889,12 @@ html:not(.js) .voucher-hint{display:none}
 </section>
 
 <!-- PREZENT: prawdziwy voucher z materiałów marki -->
-<section id="prezent" class="dark gift">
+<section id="voucher" class="dark gift">
   <div class="wrap">
     <div class="rise">
       <p class="label">Na prezent</p>
       <h2>Podaruj <em>chwilę spokoju</em></h2>
-      <p>Voucher podarunkowy na rytuał head spa albo dowolny zabieg, do odebrania w gabinecie.</p>
+      <p>Voucher podarunkowy na rytuał head spa albo dowolny zabieg, do odebrania w salonie.</p>
       <a class="btn" href="tel:+48660249109">Zapytaj o voucher</a>
       <p class="small">Voucher wystawiam na kwotę od 50 zł.</p>
     </div>
@@ -877,7 +923,7 @@ html:not(.js) .voucher-hint{display:none}
       <details class="q"><summary>Czy head spa pomoże, jeśli wypadają mi włosy?</summary><p>Head spa to przede wszystkim pielęgnacja skóry głowy i relaks. Przy wypadaniu włosów zacznij od konsultacji trychologicznej: obejrzę skórę głowy w trichoskopie i dobiorę dalsze kroki.</p></details>
       <details class="q"><summary>Jak przygotować się do konsultacji trychologicznej?</summary><p>Nie myj głowy przez 24-48 godzin przed wizytą, nie używaj kosmetyków do stylizacji i nie farbuj włosów przez co najmniej 7 dni. Zabierz listę leków, suplementów i kosmetyków oraz aktualne wyniki badań krwi, jeśli je masz.</p></details>
       <details class="q"><summary>Mam stylizację paznokci z innego salonu. Co zrobić?</summary><p>Napisz do mnie przed rezerwacją, ustalimy zakres i czas wizyty.</p></details>
-      <details class="q"><summary>Jak dbać o skórę po peelingu chemicznym?</summary><p>Przez 2-5 dni codziennie stosuj krem z filtrem SPF 50, unikaj sauny, basenu, siłowni i opalania i nie zdzieraj łuszczącego się naskórka. Pełną listę zaleceń dostaniesz w gabinecie.</p></details>
+      <details class="q"><summary>Jak dbać o skórę po peelingu chemicznym?</summary><p>Przez 2-5 dni codziennie stosuj krem z filtrem SPF 50, unikaj sauny, basenu, siłowni i opalania i nie zdzieraj łuszczącego się naskórka. Pełną listę zaleceń dostaniesz w salonie.</p></details>
       <details class="q"><summary>Jak odwołać albo przełożyć wizytę?</summary><p>W Booksy, w szczegółach swojej rezerwacji, albo telefonicznie. Daj znać jak najwcześniej, żeby ktoś inny mógł skorzystać z tego terminu.</p></details>
     </div>
   </div>
@@ -984,7 +1030,7 @@ html:not(.js) .voucher-hint{display:none}
       const ramp = (now) => {
         if (!doc.classList.contains('intro')) return;
         const p = Math.min(1, (now - t0) / 400);
-        gsap.globalTimeline.timeScale(1 + 2.5 * p * p);   // płynnie do 3,5x zamiast skoku
+        gsap.globalTimeline.timeScale(1 + 1.5 * p * p);   // płynnie do 2,5x zamiast skoku (szybciej skrzydła migają)
         if (p < 1) requestAnimationFrame(ramp);
       };
       requestAnimationFrame(ramp);
@@ -1042,7 +1088,7 @@ html:not(.js) .voucher-hint{display:none}
   const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
   let glide = 0;
   const stopGlide = () => { if (glide) { cancelAnimationFrame(glide); glide = 0; } };
-  ['wheel', 'touchstart'].forEach((t) => addEventListener(t, stopGlide, { passive: true }));
+  ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach((t) => addEventListener(t, stopGlide, { passive: true }));
   const glideTo = (target) => {
     const pad = parseFloat(getComputedStyle(doc).scrollPaddingTop) || 0;
     const to = Math.max(0, Math.min(target.getBoundingClientRect().top + scrollY - pad, doc.scrollHeight - innerHeight));
@@ -1080,7 +1126,7 @@ html:not(.js) .voucher-hint{display:none}
   // w kolejności na stronie; rytuały należą do „Head spa”
   const spy = [
     ['#o-mnie', '#o-mnie'], ['#head-spa', '#head-spa'], ['#rytualy', '#head-spa'], ['#twarz', '#twarz'],
-    ['#brwi', '#brwi'], ['#dlonie-i-stopy', '#dlonie-i-stopy'], ['#prezent', '#prezent'],
+    ['#brwi', '#brwi'], ['#dlonie-i-stopy', '#dlonie-i-stopy'], ['#voucher', '#voucher'],
     ['#faq', '#faq'], ['#kontakt', '#kontakt']
   ].map(([sel, href]) => ({ el: document.querySelector(sel), href })).filter((s) => s.el);
   let current = null;
@@ -1140,51 +1186,101 @@ html:not(.js) .voucher-hint{display:none}
   onScroll();
   if (document.fonts) document.fonts.ready.then(() => { centerNav(); placeInk(); });   // szerokość linków zmienia się po wczytaniu fontu
 
-  /* Mapa: plus i minus zmieniają powiększenie o jeden stopień. Osadzonej mapy OSM nie da się sterować z zewnątrz,
-     więc wczytuje się z dwa razy węższym albo szerszym wycinkiem wokół salonu. Nowy widok ładuje się pod spodem
-     i płynnie przykrywa poprzedni dopiero wtedy, gdy jest gotowy; starsze widoki są potem usuwane. */
+  /* Zmiana języka: suwak najpierw przejeżdża na drugi język, potem otwiera się druga wersja, w tej samej sekcji
+     (sekcje mają te same adresy w obu wersjach). Klik z Ctrl/Cmd/środkowym przyciskiem działa jak zwykły link. */
+  document.querySelectorAll('a.lang').forEach((a) => a.addEventListener('click', (e) => {
+    const sec = spy.filter((s) => s.el.getBoundingClientRect().top <= innerHeight * 0.35).pop();
+    if (sec && scrollY > innerHeight * 0.6) a.href = a.getAttribute('href').split('#')[0] + sec.href;
+    // ręczny wybór zapamiętujemy, żeby kolejne wizyty otwierały się w tym języku
+    try { localStorage.setItem('ap-lang', a.hreflang === 'en' ? 'en' : 'pl'); } catch { /* pamięć zablokowana */ }
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0 || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    e.preventDefault();
+    a.classList.add('go');
+    setTimeout(() => { location.href = a.href; }, 380);
+  }));
+  // powrót przyciskiem „wstecz” z pamięci przeglądarki: suwak wraca na bieżący język
+  addEventListener('pageshow', () => document.querySelectorAll('a.lang.go').forEach((a) => a.classList.remove('go')));
+
+  /* Mapa: plus i minus płynnie przybliżają i oddalają o jeden stopień. Osadzonej mapy OSM nie da się sterować
+     z zewnątrz, więc każdy stopień to osobny widok z dwa razy węższym albo szerszym wycinkiem wokół salonu.
+     Sąsiednie stopnie wczytują się po cichu w tle. Przy kliknięciu obecny widok płynnie rośnie (albo maleje) dwa razy,
+     a w to samo miejsce wjeżdża ostry widok następnego stopnia: oba obrazy pokrywają się przez cały ruch. */
   const mapBox = document.querySelector('.map');
   const zoom = mapBox && mapBox.querySelector('.map-zoom');
+  if (mapBox && 'IntersectionObserver' in window) new IntersectionObserver(([e]) => mapBox.classList.toggle('off', !e.isIntersecting)).observe(mapBox);
   if (zoom) {
     const center = { lon: 16.1873, lat: 51.4043 }, span = { lon: 0.02, lat: 0.0046 };   // jak w pierwszym adresie mapy
-    const MIN = -3, MAX = 2;
+    // łagodne wyhamowanie, żeby samo przybliżanie było widać (ostrzejsza krzywa strony zrobiłaby z tego skok)
+    const MIN = -3, MAX = 2, ZOOM_MS = 600, EASE = 'cubic-bezier(.33,1,.68,1)';
     const zoomIn = zoom.querySelector('.zoom-in'), zoomOut = zoom.querySelector('.zoom-out');
     const pin = mapBox.querySelector('.map-pin');
-    let level = 0, token = 0;
+    const base = mapBox.querySelector('iframe');
+    const frames = new Map([[0, base]]), ready = new Set();
+    let level = 0, busy = false;
     const mapSrc = (l) => {
       const k = 2 ** -l, w = span.lon * k / 2, h = span.lat * k / 2;
       const bbox = [center.lon - w, center.lat - h, center.lon + w, center.lat + h].map((v) => v.toFixed(5)).join('%2C');
       return `https://www.openstreetmap.org/export/embed.html?bbox=${bbox}&layer=mapnik`;
     };
-    const setZoom = (step) => {
-      const next = Math.max(MIN, Math.min(MAX, level + step));
-      if (next === level) return;
+    // widok uznajemy za gotowy chwilę po wczytaniu, kiedy dociągną się kafelki
+    const whenLoaded = (l, f) => f.addEventListener('load', () => setTimeout(() => ready.add(l), 500), { once: true });
+    const make = (l) => {
+      const f = base.cloneNode(false);
+      f.removeAttribute('loading');
+      f.classList.add('map-layer');
+      f.src = mapSrc(l);
+      whenLoaded(l, f);
+      pin.before(f);
+      frames.set(l, f);
+      return f;
+    };
+    const preload = () => {
+      [level - 1, level + 1].forEach((l) => { if (l >= MIN && l <= MAX && !frames.has(l)) make(l); });
+      frames.forEach((f, l) => { if (Math.abs(l - level) > 1) { f.remove(); frames.delete(l); ready.delete(l); } });
+    };
+    base.addEventListener('load', () => setTimeout(() => { ready.add(0); preload(); }, 500), { once: true });
+    const until = (l) => new Promise((done) => {
+      const t0 = performance.now();
+      const check = () => (ready.has(l) || performance.now() - t0 > 5000 ? done() : setTimeout(check, 100));
+      check();
+    });
+    const setZoom = async (step) => {
+      const next = level + step;
+      if (busy || next < MIN || next > MAX) return;
+      busy = true;
+      const from = frames.get(level), to = frames.get(next) || make(next);
       level = next;
       zoomIn.disabled = level >= MAX;
       zoomOut.disabled = level <= MIN;
-      const t = ++token;
-      // wczytywania, które nie zdążyły się pokazać, są już nieaktualne
-      mapBox.querySelectorAll('iframe.map-next:not(.shown)').forEach((f) => f.remove());
-      const frame = mapBox.querySelector('iframe').cloneNode(false);
-      frame.className = 'map-next';
-      frame.loading = 'eager';
-      frame.src = mapSrc(level);
-      pin.before(frame);
-      frame.addEventListener('load', () => setTimeout(() => {   // chwila na dociągnięcie kafelków mapy
-        if (t !== token || !frame.isConnected) return;
-        frame.classList.add('shown');
-        setTimeout(() => {
-          if (!frame.isConnected) return;
-          while (frame.previousElementSibling && frame.previousElementSibling.tagName === 'IFRAME') frame.previousElementSibling.remove();
-          frame.className = '';
-        }, 550);
-      }, 800), { once: true });
+      const k = 2 ** step, dur = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : ZOOM_MS;
+      // następny widok jeszcze się wczytuje: obecny od razu zaczyna ruch, żeby kliknięcie było widać
+      let lead = null, start = 1;
+      if (!ready.has(next)) {
+        start = Math.sqrt(k);
+        lead = from.animate([{ transform: 'scale(1)' }, { transform: `scale(${start})` }], { duration: dur * 0.6, easing: EASE, fill: 'forwards' });
+        await until(next);
+      }
+      // stary widok rośnie (maleje) pod spodem, nowy, ostry, wjeżdża na wierzch w tej samej skali
+      to.style.zIndex = 1;
+      // nowy widok wyostrza się w pierwszej połowie ruchu, więc przy oddalaniu nie prześwitują brzegi malejącej mapy
+      const anims = [
+        from.animate([{ transform: `scale(${start})` }, { transform: `scale(${k})` }], { duration: dur, easing: EASE, fill: 'forwards' }),
+        to.animate([{ transform: `scale(${start / k})` }, { transform: 'scale(1)' }], { duration: dur, easing: EASE, fill: 'forwards' }),
+        to.animate([{ opacity: 0 }, { opacity: 1 }], { duration: dur * 0.5, easing: 'ease-out', fill: 'forwards' }),
+      ];
+      await Promise.all(anims.map((a) => a.finished.catch(() => {})));
+      to.classList.remove('map-layer');
+      from.classList.add('map-layer');
+      to.style.zIndex = '';
+      [lead, ...anims].forEach((a) => a && a.cancel());
+      busy = false;
+      preload();
     };
     zoomIn.addEventListener('click', () => setZoom(1));
     zoomOut.addEventListener('click', () => setZoom(-1));
   }
 
-  /* Wirtualny spacer. Kod <iframe> w <template class="tour-embed"> to spacer gabinetu: rama pokazuje wtedy przycisk
+  /* Wirtualny spacer. Kod <iframe> w <template class="tour-embed"> to spacer salonu: rama pokazuje wtedy przycisk
      „Rozpocznij spacer”. Dopóki go nie ma, zostaje zapowiedź, a jeśli jest <template class="tour-sample">, także przycisk
      „Zobacz przykład” z przykładowym spacerem. Zawartość <template> nic nie wczytuje; spacer, czyli ramka z serwisu,
      który go wyświetla, ładuje się dopiero po kliknięciu. */
@@ -1210,11 +1306,17 @@ html:not(.js) .voucher-hint{display:none}
     frame.title = sample ? 'Przykładowy wirtualny spacer po innym spa' : (tour.dataset.tourTitle || 'Wirtualny spacer');
     frame.allow = t.allow;
     frame.allowFullscreen = true;
-    frame.src = t.src;
-    tour.append(frame);
     tour.classList.add('playing');
     tour.classList.toggle('is-sample', sample);
-    frame.focus();
+    // rama najpierw się rozszerza, potem wczytuje się spacer i płynnie pojawia
+    setTimeout(() => {
+      frame.src = t.src;
+      const show = () => frame.classList.add('shown');
+      frame.addEventListener('load', show, { once: true });
+      setTimeout(show, 4000);
+      tour.append(frame);
+      frame.focus();
+    }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 450);
   };
   const ownTour = tourFrom('template.tour-embed');
   const sampleTour = ownTour ? null : tourFrom('template.tour-sample');
@@ -1233,7 +1335,7 @@ html:not(.js) .voucher-hint{display:none}
     const hint = voucher.querySelector('.voucher-hint-text');
     const labels = {
       front: 'Voucher podarunkowy, przód: złote logo JW na brązowym tle. Obróć, aby zobaczyć tył.',
-      back: 'Voucher podarunkowy, tył: pola Dla, Na kwotę lub zabieg, Ważny do i Nr vouchera oraz dane kontaktowe gabinetu. Obróć, aby zobaczyć przód.'
+      back: 'Voucher podarunkowy, tył: pola Dla, Na kwotę lub zabieg, Ważny do i Nr vouchera oraz dane kontaktowe salonu. Obróć, aby zobaczyć przód.'
     };
     voucher.addEventListener('click', () => {
       const back = voucher.classList.toggle('flipped');

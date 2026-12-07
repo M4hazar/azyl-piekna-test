@@ -15,6 +15,9 @@
 <meta name="color-scheme" content="dark">
 <meta name="format-detection" content="telephone=no">
 <link rel="canonical" href="https://azylpieknajw.pl/polityka-prywatnosci.html">
+<link rel="alternate" hreflang="pl" href="https://azylpieknajw.pl/polityka-prywatnosci.html">
+<link rel="alternate" hreflang="en" href="https://azylpieknajw.pl/en/privacy-policy.html">
+<link rel="alternate" hreflang="x-default" href="https://azylpieknajw.pl/polityka-prywatnosci.html">
 <link rel="author" href="humans.txt">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
@@ -35,7 +38,7 @@
 }
 *,*::before,*::after{box-sizing:border-box}
 html{scrollbar-gutter:stable;scrollbar-color:rgb(210 174 106 / 45%) var(--night);background:var(--night)}
-body{display:flex;flex-direction:column;min-height:100svh;margin:0;background:radial-gradient(120% 80% at 50% 0%,var(--night-3) 0%,var(--night-2) 38%,var(--night) 75%) fixed var(--night);color:var(--on-dark);font-family:var(--f-body);font-size:17px;line-height:1.75;-webkit-font-smoothing:antialiased;font-variant-numeric:lining-nums proportional-nums}
+body{display:flex;flex-direction:column;min-height:100svh;margin:0;color:var(--on-dark);font-family:var(--f-body);font-size:17px;line-height:1.75;-webkit-font-smoothing:antialiased;font-variant-numeric:lining-nums proportional-nums}
 /* ziarno jak na stronie głównej */
 body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.07;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 ::selection{background:rgb(210 174 106 / 32%)}
@@ -82,7 +85,10 @@ li::marker{color:var(--gold)}
 .site-footer a{color:var(--on-dark)}
 .site-footer .credit{margin-top:6px;color:rgb(181 164 143 / 78%);font-family:var(--f-label);font-size:.72rem;letter-spacing:.22em;text-transform:uppercase}
 .site-footer .credit a{padding-bottom:3px;background:linear-gradient(currentcolor,currentcolor) 0 100%/0 1px no-repeat;color:var(--gold-mid);text-decoration:none;transition:background-size .45s ease,color .3s}
-.site-footer .credit a:hover,.site-footer .credit a:focus-visible{background-size:100% 1px;color:var(--gold-light)}
+.site-footer .credit a:focus-visible{background-size:100% 1px;color:var(--gold-light)}
+@media (hover:hover){.site-footer .credit a:hover{background-size:100% 1px;color:var(--gold-light)}}
+/* tło na stałej warstwie zamiast background-attachment:fixed (nie przerysowuje się przy przewijaniu) */
+@media screen{body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(120% 80% at 50% 0%,var(--night-3) 0%,var(--night-2) 38%,var(--night) 75%)}}
 @media (max-width:560px){
   .site-footer i{display:block;height:0;overflow:hidden}
   .site-footer{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
@@ -119,7 +125,7 @@ li::marker{color:var(--gold)}
 
   <h2>Pliki cookies</h2>
   <p>Ta strona nie zapisuje plików cookies i nie korzysta z narzędzi analitycznych, reklamowych ani śledzących. Czcionki, zdjęcia i skrypty są ładowane z tego samego serwera, bez udziału zewnętrznych dostawców. Wyjątkami są mapa dojazdu i przykładowy wirtualny spacer, opisane niżej. Mapa nie zapisuje plików cookies, a spacer wczytuje się dopiero po Twoim kliknięciu.</p>
-  <p>W pamięci Twojej przeglądarki (localStorage) zapisujemy tylko jedną informację: że zamknięto komunikat o cookies, aby nie pokazywał się przy każdej wizycie. Nie zawiera ona danych osobowych, nie jest nigdzie wysyłana i możesz ją usunąć w ustawieniach przeglądarki.</p>
+  <p>W pamięci Twojej przeglądarki (localStorage) zapisujemy najwyżej dwie informacje: że zamknięto komunikat o cookies, aby nie pokazywał się przy każdej wizycie, oraz język strony, jeśli wybierzesz go ręcznie przełącznikiem PL/EN. Bez takiego wyboru strona przy wejściu sprawdza tylko język ustawiony w przeglądarce i nic przy tym nie zapisuje. Te informacje nie zawierają danych osobowych, nie są nigdzie wysyłane i możesz je usunąć w ustawieniach przeglądarki.</p>
 
   <h2>Dane przetwarzane podczas wizyty na stronie</h2>
   <p>Strona nie ma formularzy i nie zbiera danych osobowych. Serwer, na którym działa strona, może automatycznie zapisywać standardowe dane techniczne (adres IP, datę i godzinę wizyty, adres otwartej podstrony, typ przeglądarki) w dziennikach serwera. Służą one wyłącznie zapewnieniu bezpieczeństwa i prawidłowego działania strony (art. 6 ust. 1 lit. f RODO) i są przechowywane przez okres określony przez dostawcę hostingu.</p>

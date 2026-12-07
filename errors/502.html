@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<!--
+  Azyl Piękna · strona błędu 502 (generowana: tools/bledy.py)
+  Projekt i realizacja: Paweł Hejna · https://github.com/m4hazar
+-->
+<html lang="pl" data-title-pl="Chwilowy problem · Azyl Piękna" data-title-en="A temporary problem · Azyl Piękna">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- serwer pokazuje tę stronę pod dowolnym adresem, także w podfolderach: ścieżki liczone od katalogu strony -->
+<base href="/azyl-piekna-test/">
+<title>Chwilowy problem · Azyl Piękna</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1E130B">
+<meta name="color-scheme" content="dark">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<style>
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:root{--night:#1E130B;--night-2:#2A1A0F;--night-3:#3a2516;--gold:#B28A4D;--gold-mid:#D2AE6A;--gold-light:#EAD5A8;--gold-pale:#F5E5B8;--ivory:#F6EEE2;--on-dark:#E9DFD1;--mute:#B5A48F;--line:rgb(210 174 106 / 45%);--line-soft:rgb(210 174 106 / 22%);--f-display:"Cormorant Garamond",Georgia,"Times New Roman",serif;--f-body:"Source Sans 3","Segoe UI",Roboto,Arial,sans-serif;--f-label:"Tenor Sans","Source Sans 3","Segoe UI",sans-serif;--ease-out:cubic-bezier(.16,1,.3,1)}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--night);color-scheme:dark}
+body{position:relative;display:flex;flex-direction:column;min-height:100svh;margin:0;color:var(--on-dark);font-family:var(--f-body);font-size:17px;line-height:1.7;-webkit-font-smoothing:antialiased}
+/* tło na stałej warstwie (bez background-attachment:fixed, które przerysowuje się przy przewijaniu) */
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(120% 80% at 50% 28%,var(--night-3) 0%,var(--night-2) 38%,var(--night) 75%)}
+::selection{background:rgb(210 174 106 / 32%)}
+:focus-visible{outline:2px solid var(--gold-mid);outline-offset:4px}
+[hidden]{display:none!important}
+main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:72px 20px 40px;text-align:center}
+/* sygnet wyśrodkowany według kółka: koliber wystaje w prawo, więc całość idzie 8,27% szerokości w prawo */
+.logo{--w:clamp(104px,20vh,160px);position:relative;left:calc(var(--w) * .0827);width:var(--w);height:auto;margin-bottom:26px;filter:drop-shadow(0 10px 30px rgb(0 0 0 / 35%));animation:rise 1.2s var(--ease-out) both}
+.copy{display:flex;flex-direction:column;align-items:center}
+.label{display:flex;align-items:center;gap:14px;margin:0 0 16px;font-family:var(--f-label);font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-mid);animation:rise 1.2s var(--ease-out) .04s both}
+.label span{margin-right:-.22em}
+.label::before,.label::after{content:"";width:32px;height:1px;background:linear-gradient(90deg,rgb(210 174 106 / 0%),var(--gold-mid))}
+.label::after{background:linear-gradient(90deg,var(--gold-mid),rgb(210 174 106 / 0%))}
+h1{margin:0 0 12px;font-family:var(--f-display);font-weight:400;font-size:clamp(2.2rem,5vw,3.4rem);line-height:1.1;color:var(--ivory);text-wrap:balance;animation:rise 1.2s var(--ease-out) .08s both}
+h1 em{font-style:italic;color:var(--gold-mid)}
+.copy p{max-width:32rem;margin:0 0 30px;color:var(--mute);text-wrap:pretty;animation:rise 1.2s var(--ease-out) .16s both}
+.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;animation:rise 1.2s var(--ease-out) .24s both}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:15px 30px;border:1px solid rgb(245 229 184 / 70%);border-radius:999px;background:linear-gradient(115deg,#E9D3A3 0%,#F3E3BF 50%,#E9D3A3 100%) 0 0/200% 100%;color:var(--night);font:12px/1.2 var(--f-label);letter-spacing:.2em;text-transform:uppercase;text-decoration:none;box-shadow:0 8px 22px -14px rgb(178 138 77 / 70%);cursor:pointer;transition:background-position .9s var(--ease-out),border-color .45s var(--ease-out)}
+.btn-line{background:transparent;border-color:var(--line);color:var(--gold-light);box-shadow:none}
+@media (hover:hover){.btn:hover{background-position:100% 0;border-color:var(--gold-pale)}.btn-line:hover{background:linear-gradient(115deg,rgb(234 213 168 / 4%),rgb(234 213 168 / 14%));border-color:var(--gold-light)}}
+@media (hover:none){.btn:active{background-position:100% 0}.btn-line:active{background:rgb(234 213 168 / 10%)}}
+.foot{padding:0 20px calc(24px + env(safe-area-inset-bottom,0px));text-align:center;font-size:13px;color:var(--mute)}
+.foot i{margin:0 .5em;color:var(--gold);font-style:normal}
+.foot a{color:inherit;text-decoration:none;border-bottom:1px solid rgb(210 174 106 / 30%)}
+@media (hover:hover){.foot a:hover{color:var(--gold-light)}}
+/* przełącznik języka jak na stronie: szampański suwak na bieżącym języku */
+.lang{position:absolute;top:18px;right:20px;display:inline-grid;grid-template-columns:1fr 1fr;padding:2px;border:1px solid var(--line);border-radius:999px;background:none;font:10px/1 var(--f-label);letter-spacing:.08em;cursor:pointer;transition:border-color .3s}
+.lang::before{content:"";position:absolute;top:2px;bottom:2px;left:2px;width:calc(50% - 2px);border-radius:999px;background:linear-gradient(115deg,#E9D3A3 0%,#F3E3BF 100%);transition:translate .45s var(--ease-out)}
+.lang span{position:relative;display:grid;place-items:center;min-width:26px;height:22px;padding:0 4px 0 calc(4px + .08em);color:var(--mute);transition:color .45s var(--ease-out)}
+.lang span:first-child,html[lang="en"] .lang span:last-child{color:var(--night)}
+html[lang="en"] .lang span:first-child{color:var(--mute)}
+html[lang="en"] .lang::before{translate:100% 0}
+@media (hover:hover){.lang:hover{border-color:var(--gold-mid)}}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (max-width:560px){.actions{flex-direction:column;align-self:stretch;max-width:340px;margin-inline:auto;width:100%}}
+</style>
+</head>
+<body>
+<button type="button" class="lang" aria-label="English version" lang="en"><span aria-hidden="true">PL</span><span aria-hidden="true">EN</span></button>
+<main>
+  <svg class="logo" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="262 14 884 878"><defs><linearGradient id="q2gold" gradientUnits="userSpaceOnUse" x1="76.36170196533203" y1="23.0" x2="935.3572624206544" y2="1212.697998046875">
+ <stop offset="0" stop-color="#BA904D"/><stop offset=".24" stop-color="#F1DEAA"/>
+ <stop offset=".43" stop-color="#C3A064"/><stop offset=".56" stop-color="#F5E5B8"/>
+ <stop offset=".73" stop-color="#D2AE6A"/><stop offset="1" stop-color="#B28A4D"/>
+ </linearGradient><clipPath id="c" clipPathUnits="userSpaceOnUse"><path transform="matrix(1,0,0,-1,830.47,237.14002)" d="M0 0C-15.15-12.07-18.27-1.44-30.72 5.73-65.82 25.93-97.74 41.59-146.72 48.6-371.29 80.73-561.02-102.71-546.57-319.11-534.33-502.39-358.03-661.7-143.22-630.32 14.86-607.22 170.95-456.16 150.03-261.11 141.85-184.84 117.89-195.8 63.78-168.71 42.58-158.1 19.487-135.484 9.16-108.96-.54-80.82-2.11-44.67-28.51-33.44L-56.47-21.54-25.11-18.86C-17.02-29.69-4.54-38.84 8.28-44.84 11.075-46.152 12.709-44.226 16.703-43.47 17.927-43.238 19.756-43.085 20.998-43.175 44.87-44.92 53.795-62.839 69.5-79.32 87.48-98.17 105.6-64.25 114.59-54.44 147.49-18.51 181.3-32.72 224.78-14.26 257.77-.26 284.21 23.27 304.53 51.14 301.8 4.56 273.89-20.36 233.28-27.76 202.67-33.34 167.33-31.68 150.43-51.11 129.15-75.58 106.44-128.12 61.28-88 56.33-83.61 49.03-69.99 38.77-79.2 21.48-94.74 36.765-123.124 44.743-133.186 45.679-134.367 52.73-142.35 52.59-141.47 52.27-139.59 46.892-129.963 44.977-126.069 38.886-113.684 34.04-96.57 45.78-85.77 51.409-80.415 56.867-89.929 62.956-94.707 71.554-102.028 82.84-106.67 90.71-115.61 141.62-173.49 177.96-243.36 158.03-355.33 129.39-516.29-27.2-659.08-227.83-644.86-399.41-632.7-549.38-489.15-558.22-314.11-567.6-128.34-435.92 12.8-295.59 50.08-179.8 80.83-71.61 55.12 0 0"/><path transform="matrix(1,0,0,-1,1013.5,23)" d="M0 0C12.75-12.68 21.32-41.9 15.53-65.75-1.38-135.48-82.22-162.85-88.16-237.75-89.53-255.03-84.1-285.16-95.86-292.03-92.13-276.96-97.71-259.88-98.49-244.25-100.07-212.45-90.51-190.32-78.35-171.25-52.2-130.25-17.63-90.29-3.56-37.25-2.29-32.45 0-20.04 0-14.87Z"/><path transform="matrix(1,0,0,-1,1046.12,71.5)" d="M0 0C38.08-71.91-34.1-117.89-76.87-145.22-94.33-157-108.39-175.35-116.26-198.06-116.27-175.32-104.75-152.64-94.28-138.25-61.11-94.21-11.62-65.26 0 0"/><path transform="matrix(1,0,0,-1,1066.03,128.32996)" d="M0 0C13.8-32.52 .58-65.76-20.2-81.25-55.77-107.76-99.12-104.89-125.43-144.62-129.78-151.2-132.87-160.19-136.42-167.25-136.2-146.53-126.21-127.32-115.96-114.69-96.97-91.7-64.93-78.77-42.78-59.82-24.58-43.83-8.21-25.79 0 0"/><path transform="matrix(1,0,0,-1,968.5,409.5)" d="M0 0C14.53-8.87 22.94-25.99 33.85-37.25L54.75-58.3C77.6-80.76 105.936-96.629 108.426-138.709 108.569-142.296 106.883-151.486 105.223-154.358 105.144-154.496 104.936-153.688 104.42-152.25 94.17-121.57 67.12-106.36 47.54-85 26.88-61.82 9.6-34.41 0 0"/><path transform="matrix(1,0,0,-1,1132.02,234)" d="M0 0C-7.89-28.45-26.13-52.94-50.77-63.39-87.67-79.05-119.98-46.16-153.51-66.18-151.79-61.21-143.47-54.2-138.77-51.61-112.39-37.1-80.43-42.64-50.77-33.45-30.41-27.13-13.94-13.72 0 0"/><path transform="matrix(1,0,0,-1,1074.2,188.56006)" d="M0 0C1.92 0 .19-16.92-.2-18.82-14.38-88.12-78.25-53.53-119.95-86.88-128.36-93.61-134.17-102.79-141.2-110.94-132.16-84.91-114.06-67.29-90.45-57.07-77.59-51.49-63.4-47.41-50.45-41.77-30.23-32.97-11.44-18.64 0 0"/><path transform="matrix(1,0,0,-1,1110.5,290)" d="M0 0C-5.85-22.77-30.65-48.05-61.26-44.61-89.83-41.39-112.05-13.69-145-28.12-136.41-13.86-114.82-6-91.75-11.06L-68.75-16.41C-40.97-22.89-15.49-12.47 0 0"/><path transform="matrix(1,0,0,-1,996.57,430.47999)" d="M0 0C56.09-34.37 127.05-56.12 139.93-134.02 124.52-108.41 102.53-87.5 79.18-71.2 49.51-51.13 19.68-27.93 0 0"/><path transform="matrix(1,0,0,-1,920.25,344.84999)" d="M0 0C24.62-5.29 33.32-26.41 48.24-41.16 63.74-56.48 88.66-66.62 107-78.02 134.2-94.93 160.83-112.96 176.25-141.65 162.07-129.17 146.23-116.46 130-107.27 98.04-89.16 62.84-76.4 38.12-50.9 24.24-36.58 16.54-12.99 0 0"/><path transform="matrix(1,0,0,-1,1007.25,325.07)" d="M0 0C15.67-6.16 30.11-17.34 53.5-16.53 60.38-16.29 67.58-13.78 73.29-12.31 67.67-27.41 41.5-45.92 18-36.42-5.39-26.96-17.61-2.42-53.23-6.23-41.09 7.14-19.13 7.52 0 0"/><path transform="matrix(1,0,0,-1,1063,500.5)" d="M0 0C20.92-12.98 40.69-29.76 49.88-53.29 59.93-78.98 52.53-103.76 39.54-120.25L39.5-104.63C39.47-92.14 27.1-70.87 23.54-59.68 21.88-54.48 21.93-47.62 20.45-42.25 16.03-26.13 9.69-11.78 0 0"/><path transform="matrix(1,0,0,-1,898.91,273.25)" d="M0 0C5.3-14.53 8.14-30.88 14.59-44.25 13.758-44.178 12.889-43.87 11.962-43.184 7.202-39.422 3.138-34.847 .007-29.65-12.506-8.878-28.333 21.466-58.66 17.87-67.04 16.87-73.38 12.45-81.01 11.75-82.45 11.62-90.02 17.25-89.41 19.18-88.88 20.86-78.21 27.6-76.09 28.71-41.26 46.99-10.4 28.53 0 0"/><path transform="matrix(1,0,0,-1,986.75,343.63)" d="M0 0C17.9-11 33.23-30.34 64-27.86L64.46-27.87C49.86-45.41 22.72-49.19 5.5-31.99-8.75-17.76-17.91 1.21-44.36 3.24-32.21 12.63-10.7 6.57 0 0"/><path transform="matrix(1,0,0,-1,931.5,344)" d="M0 0C32.43 1.94 42.45-20.52 56.86-35.25 64.07-42.63 72.56-47.78 83.68-50.98 48.79-65.18 34.08-29.09 18.42-12.51 13.66-7.46 5.9-4.33 0 0"/><path transform="matrix(1,0,0,-1,541,321.49983)" d="M0 0V-5.4C-.18-5.41-.36-5.41-.54-5.42-24.37-6.36-38.4-16.9-38.5-41.55V-324.25C-38.86-381.42-79.65-418.47-125.11-431.03-128.91-432.08-157.25-438.01-158.25-435.1-160.61-428.22-145.12-426.94-140.75-424.93-120.62-415.7-101.98-402.46-93.07-381.42-90.28-374.82-84.37-351-84.31-341.75L-83.97-51.25C-83.96-24.97-88.62-14.26-109.56-7.47-114.28-5.87-118.372-5.463-121.86-5.452-121.86-5.452-122.41-5.45-122.68-5.44V-.04H-121.66C-121.53-.01-121.39 0-121.25 0Z"/><path transform="matrix(1,0,0,-1,845.51,472.07978)" d="M0 0C-.27 .02-.54 .04-.82 .05-1.04 .06-1.24 .1-1.44 .16-1.32 .15-1.21 .14-1.09 .13-.72 .09-.36 .05 0 0"/><path transform="matrix(1,0,0,-1,933.88,466.13978)" d="M0 0V-5.68C-.21-5.69-.62-5.69-.62-5.69-.76-5.69-.9-5.69-1.04-5.7-1.54-5.71-6.75-5.84-9.39-6.31-27.01-9.88-36.67-23.15-42.35-37.69-46.13-47.35-49.89-57.06-53.63-66.79-81.94-140.27-109.62-215.32-139.55-286.52-140.51-288.8-143.77-288.72-144.63-286.41L-213.3-102.07C-214.15-99.79-217.35-99.67-218.34-101.9-244.3-159.69-267.08-223.4-292.99-281.63-294-283.88-297.24-283.74-298.06-281.41L-373.71-66.79-386.46-30.61C-390.3-19.82-399.23-12.76-409.63-8.39-410.13-8.18-410.82-8-411.61-7.82-411.63-7.81-411.66-7.8-411.68-7.8-415-6.53-417.99-5.98-420.65-5.79-421.52-5.72-422.35-5.69-423.15-5.69-423.15-5.69-423.66-5.69-423.92-5.68V0H-422.96C-422.84 .03-422.71 .04-422.58 .04H-308.88V-5.64C-309.05-5.65-309.21-5.65-309.38-5.66-310.2-5.7-311-5.75-311.79-5.81-314.46-6.02-316.98-6.39-319.35-6.92-326.35-8.49-332.06-11.49-336.3-16.13-339.32-21.04-339.59-27.99-336.27-37.49L-278.65-201.88C-277.83-204.21-274.58-204.35-273.58-202.1-247.43-143.23-224.99-80.24-199.11-21.37-198.13-19.13-194.92-19.22-194.05-21.5-170.92-82.44-149.82-146.38-125.59-205.95-124.65-208.25-121.38-208.2-120.5-205.88L-68.29-68.11C-66.53-63.43-64.66-58.64-62.98-53.9-54.71-30.51-51.08-8.2-88.37-5.94-88.73-5.89-89.09-5.85-89.46-5.81-89.58-5.8-89.69-5.79-89.81-5.78-90.32-5.73-90.84-5.69-91.38-5.66-91.51-5.65-91.64-5.65-91.78-5.64V.04C-91.78 .04-.86 .03-.77 0Z"/><path transform="matrix(1,0,0,-1,933.91,469.1198)" d="M0 0-.03-.53V.54C0 .36 .01 .18 0 0"/><path transform="matrix(1,0,0,-1,849.5106,269.99623)" d="M0 0C0-4.418-3.582-8-8-8-12.418-8-16-4.418-16 0-16 4.418-12.418 8-8 8-3.582 8 0 4.418 0 0"/></clipPath></defs><g clip-path="url(#c)"><rect x="262" y="14" width="884" height="878" fill="url(#q2gold)"/></g></svg>
+    <div class="copy" data-l="pl" lang="pl">
+      <p class="label"><span>Błąd 502</span></p>
+      <h1>Chwilowy <em>problem</em></h1>
+      <p>Serwer chwilowo nie odpowiada poprawnie. Spróbuj za chwilę, a wizytę możesz w tym czasie umówić w Booksy.</p>
+      <div class="actions">
+        <button type="button" class="btn" data-reload>Odśwież stronę</button>
+        <a class="btn btn-line" href="https://azylpieknajw.booksy.com/" target="_blank" rel="noopener">Umów wizytę w Booksy<span class="visually-hidden"> (otwiera się w nowej karcie)</span></a>
+      </div>
+    </div>
+    <div class="copy" data-l="en" lang="en" hidden>
+      <p class="label"><span>Error 502</span></p>
+      <h1>A temporary <em>problem</em></h1>
+      <p>The server is not responding properly right now. Please try again in a moment. In the meantime, you can book on Booksy.</p>
+      <div class="actions">
+        <button type="button" class="btn" data-reload>Reload the page</button>
+        <a class="btn btn-line" href="https://azylpieknajw.booksy.com/" target="_blank" rel="noopener">Book on Booksy<span class="visually-hidden"> (opens in a new tab)</span></a>
+      </div>
+    </div>
+</main>
+<footer class="foot">Azyl Piękna<i aria-hidden="true">·</i>ul. Grabowa 55B, 59-300 Lubin<i aria-hidden="true">·</i><a href="tel:+48660249109">+48&nbsp;660&nbsp;249&nbsp;109</a></footer>
+<script>
+(() => {
+  /* Język strony błędu jak na stronie: zapamiętany wybór (ap-lang), potem adres z /en/, potem język przeglądarki;
+     gdy nie da się go odczytać, polski. Suwak zmienia język w miejscu i zapamiętuje wybór. */
+  const doc = document.documentElement;
+  let lang = null;
+  try { lang = localStorage.getItem('ap-lang'); } catch { /* pamięć zablokowana */ }
+  if (lang !== 'pl' && lang !== 'en') lang = /\/en(\/|$)/.test(location.pathname) ? 'en' : null;
+  if (!lang) {
+    const sys = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+    lang = sys && !/^pl\b/i.test(sys) ? 'en' : 'pl';
+  }
+  const set = (l) => {
+    doc.lang = l;
+    document.title = doc.dataset[l === 'en' ? 'titleEn' : 'titlePl'];
+    document.querySelectorAll('[data-l]').forEach((el) => { el.hidden = el.dataset.l !== l; });
+    const sw = document.querySelector('.lang');
+    sw.setAttribute('aria-label', l === 'en' ? 'Wersja polska' : 'English version');
+    sw.lang = l === 'en' ? 'pl' : 'en';
+  };
+  set(lang);
+  document.querySelector('.lang').addEventListener('click', () => {
+    const next = doc.lang === 'en' ? 'pl' : 'en';
+    try { localStorage.setItem('ap-lang', next); } catch { /* pamięć zablokowana */ }
+    set(next);
+  });
+  document.querySelectorAll('[data-reload]').forEach((b) => b.addEventListener('click', () => location.reload()));
+})();
+</script>
+</body>
+</html>
