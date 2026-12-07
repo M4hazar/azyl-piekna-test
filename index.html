@@ -209,12 +209,15 @@ html.intro .mbar{visibility:hidden}
 .top-right{display:flex;align-items:center;gap:clamp(18px,2.4vw,30px)}
 /* nawigacja: po najechaniu linka rozwija się od środka cienka linia; bieżącą sekcję wskazuje złota kreska,
    która płynnie przesuwa się między linkami (ustawia ją skrypt na dole strony) */
-.nav{position:relative;display:flex;gap:clamp(14px,1.2vw,18px);transition:translate .8s var(--ease-out)}
-/* od 1200 px nawigacja ma własną, środkową kolumnę, więc stoi na osi strony; po bokach logo oraz język i przycisk.
+/* słowa w nazwach stoją bliżej siebie (word-spacing w .nav a), a pozycje dalej od siebie, żeby wielowyrazowe nazwy
+   nie zlewały się w jeden ciąg */
+.nav{position:relative;display:flex;gap:clamp(16px,1.45vw,22px);transition:translate .8s var(--ease-out)}
+/* od 1340 px nawigacja ma własną, środkową kolumnę, więc stoi na osi strony; po bokach logo oraz język i przycisk.
+   Pełne menu potrzebuje ok. 1275 px, więc pasek jest wtedy szerszy od treści (do 1300 px).
    Nad hero logo i przycisk są ukryte, a nawigacja stoi dokładnie na osi hero (przesunięcie --nav-shift liczy skrypt);
    po przewinięciu płynnie wraca na swoje miejsce, gdy pojawiają się logo i przycisk. Węziej jest rozwijane „Menu”. */
-@media (min-width:1200px){
-  .top .wrap{display:grid;grid-template-columns:1fr auto 1fr}
+@media (min-width:1340px){
+  .top .wrap{display:grid;grid-template-columns:1fr auto 1fr;width:min(1300px,100% - 48px)}
   .top-right{display:contents}
   .top-brand{justify-self:start}
   .top-actions{justify-self:end}
@@ -232,7 +235,7 @@ html.intro .mbar{visibility:hidden}
 .lang.is-en.go::before{translate:0 0}
 @media (hover:hover){.lang:hover{border-color:var(--gold-mid)}.lang:not(.go):not(.is-en):hover span:last-child,.lang.is-en:not(.go):hover span:first-child{color:var(--gold-light)}}
 .top:not(.scrolled) .nav{translate:var(--nav-shift,0px) 0}
-.nav a{position:relative;padding:8px 0;font-family:var(--f-label);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--on-dark);text-decoration:none;white-space:nowrap;transition:color .4s var(--ease-out)}
+.nav a{position:relative;padding:8px 0;font-family:var(--f-label);font-size:12px;letter-spacing:.18em;word-spacing:-.16em;text-transform:uppercase;color:var(--on-dark);text-decoration:none;white-space:nowrap;transition:color .4s var(--ease-out)}
 .nav a::after{content:"";position:absolute;left:0;right:.18em;bottom:0;height:1px;background:rgb(210 174 106 / 45%);transform:scaleX(0);transition:transform .5s var(--ease-out)}
 .nav a[aria-current]{color:var(--gold-light)}
 .nav a[aria-current]::after{opacity:0}
@@ -581,7 +584,7 @@ html:not(.js) .top{background:rgb(30 19 11 / 92%);border-bottom-color:var(--line
 html:not(.js) .top-brand,html:not(.js) .top .btn{opacity:1;visibility:visible}
 html:not(.js) .voucher-hint{display:none}
 
-@media (max-width:1199.98px){
+@media (max-width:1339.98px){
   .nav{display:none}
   .menu{display:block}
 }
@@ -676,7 +679,7 @@ html:not(.js) .voucher-hint{display:none}
       <nav class="nav" aria-label="Główne">
         <a href="#o-mnie">O mnie</a>
         <a href="#head-spa">Head spa</a>
-        <a href="#twarz">Twarz</a>
+        <a href="#twarz">Zabiegi na twarz</a>
         <a href="#dlonie-i-stopy">Manicure i pedicure</a>
         <a href="#voucher">Voucher</a>
         <a href="#faq">FAQ</a>
@@ -690,7 +693,7 @@ html:not(.js) .voucher-hint{display:none}
         <ul>
           <li><a href="#o-mnie">O mnie</a></li>
           <li><a href="#head-spa">Head spa</a></li>
-          <li><a href="#twarz">Twarz</a></li>
+          <li><a href="#twarz">Zabiegi na twarz</a></li>
           <li><a href="#brwi">Brwi i rzęsy</a></li>
           <li><a href="#dlonie-i-stopy">Manicure i pedicure</a></li>
           <li><a href="#voucher">Voucher</a></li>
@@ -850,7 +853,6 @@ html:not(.js) .voucher-hint{display:none}
   <div class="wrap split rev" id="twarz">
     <div class="frame photo rise"><img src="assets/img/foto/twarz-4x5.jpg" alt="Nakładanie maski pędzelkiem podczas zabiegu na twarz" width="1000" height="1250" loading="lazy" decoding="async"></div>
     <div>
-      <p class="label rise">Kosmetologia</p>
       <h2 class="rise">Zabiegi <em>na twarz</em></h2>
       <p class="lead rise">Pielęgnację dobieram do potrzeb Twojej skóry, także wrażliwej. Jeśli nie wiesz, od czego zacząć, na początku wizyty ocenię skórę i dobiorę zabieg.</p>
       <ul class="offer rise">
