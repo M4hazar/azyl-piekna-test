@@ -11,7 +11,7 @@
  * „Odtwórz lot ponownie” powtarza go.
  *
  * Tryby:
- *   - html.intro (z boot.js): lot startuje od razu, treść jest ukryta do lądowania,
+ *   - html.intro (z boot.js): lot startuje od razu, treść jest ukryta do lądowania; z html.wejscie czeka na ekran wejścia,
  *   - bez .intro (powrót z innej podstrony albo zabezpieczenie z boot.js): treść widać od razu, lot tylko na żądanie,
  *   - bez animacji (ograniczony ruch, brak GSAP lub flap.js): strona statyczna, bez przycisku powtórki.
  *
@@ -31,7 +31,7 @@
   const announceEnd = () => document.dispatchEvent(new CustomEvent('intro:end'));
 
   if (!logo || !svg || !window.gsap || !window.FLAP || matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    doc.classList.remove('intro');
+    doc.classList.remove('intro', 'wejscie');
     svg?.remove();
     // bez lotu logo nie podpowiada „Odtwórz lot”
     mark?.removeAttribute('title');
@@ -182,9 +182,13 @@
 
   /* --- stan lotu ------------------------------------------------------------------------------------------------- */
 
+  // rest: ile ptak jest mniejszy i wyżej na ekranie wejścia, żeby zmieścił się nad przyciskiem (0..1),
   // appear: pojawienie się, go: przelot z centrum do logo (0..1), flap: siła machania, pen: rysowanie okręgu
-  const state = { appear: 0, go: 0, flap: 1, pen: 0 };
-  let timeline = null, active = false, revealed = false, rotSmooth = 0, trail = 0;
+  const state = { appear: 0, go: 0, flap: 1, pen: 0, rest: 0 };
+  let timeline = null, active = false, revealed = false, rotSmooth = 0, trail = 0, beat = -1;
+  // ekran wejścia: ptak wisi w powietrzu (hovering) i macha, a sway to zegar kołysania wspólny dla zawisu i lotu
+  let hovering = false, sway = 0, locked = [];
+  const START = 0.6;                // lot po zawisie zaczyna się tuż przed wznoszeniem (ptak już jest na środku)
 
   /* Zegar skrzydeł: faza uderzenia liczona z czasu osi GSAP (zgodna z nią także przy przycięciach). Każde uderzenie
      jest trochę inne (siła i tempo), przy wznoszeniu ptak bije szybciej, a ostatnie uderzenia są tak rozplanowane,
@@ -244,15 +248,15 @@
     bgPaint.setAttribute('gradientTransform', toAttr(mul(invert(M), [1.2 * W, 0, 0, 0.8 * H, 0.5 * W, 0.28 * H])));
   }
 
-  function birdPose(t, dT) {
+  function birdPose(t, ts, dT) {
     const W = innerWidth, H = innerHeight, C = screenMatrix();
     const home = apply(C, ANCHOR[0], ANCHOR[1]), k = C[0];   // miejsce ptaka w logo na ekranie i skala logo
     // duży na środku: wysokość ok. 56% ekranu (na telefonie ograniczona szerokością, z zapasem na skrzydło w dole)
-    const big = Math.min(H * 0.56 / (608 * k), W * (W < 700 ? 0.66 : 0.5) / (372 * k), 6);
+    const big = Math.min(H * 0.56 / (608 * k), W * (W < 700 ? 0.66 : 0.5) / (372 * k), 6) * (1 - 0.17 * state.rest);
     const hover = 1 - state.go;
     // zawis na środku ekranu (punkt ANCHOR jest prawie w środku obrysu ptaka)
-    const cx = W * 0.49 + hover * W * 0.02 * Math.sin(t * 1.2);
-    const cy = H * 0.47 + hover * H * 0.028 * Math.sin(t * 2.4) + (1 - state.appear) * H * 0.03;
+    const cx = W * 0.49 + hover * W * 0.02 * Math.sin(ts * 1.2);
+    const cy = H * (0.47 - 0.065 * state.rest) + hover * H * 0.028 * Math.sin(ts * 2.4) + (1 - state.appear) * H * 0.03;
     // Tor do logo: strome wznoszenie, małe przesunięcie w bok rozłożone na całe wznoszenie (ptak patrzy w lewo,
     // więc nie może wyraźnie lecieć w prawo, czyli do tyłu), a na końcu prawie pionowo w górę i odrobinę do przodu.
     const u = state.go;
@@ -269,7 +273,7 @@
       th = ((th + 540) % 360) - 180;
       rot = clamp(th, -24, 24) * Math.sin(Math.PI * u);
     }
-    rot += hover * (3 * Math.sin(t * 1.2 + 1) - 2 * Math.cos(t * 1.2));
+    rot += hover * (3 * Math.sin(ts * 1.2 + 1) - 2 * Math.cos(ts * 1.2));
     rotSmooth += (rot - rotSmooth) * (1 - Math.pow(0.8, dT * 60));
 
     const P = apply(invert(C), X, Y);
@@ -298,11 +302,17 @@
     const dt = Math.min(0.1, Math.max(0, (now - lastFrame) / 1000));
     lastFrame = now;
 
-    if (active) {
-      const T = timeline.time(), dT = Math.max(0, T - lastT);
+    if (active || hovering) {
+      const T = hovering ? 0 : timeline.time(), dT = hovering ? dt : Math.max(0, T - lastT);
       lastT = T;
+      sway += dT;
       wingClock(T, dT);
-      const pose = birdPose(T, dT);
+      // początek każdego uderzenia skrzydeł w dół: dźwięk robi z tego skrypt muzyki na stronie
+      if (Math.floor(phase + 0.02) !== beat) {
+        beat = Math.floor(phase + 0.02);
+        if (!hovering && state.flap > 0.4) document.dispatchEvent(new CustomEvent('ap:skrzydla', { detail: Math.max(0.45, state.appear) * (1 - 0.65 * state.go) * state.flap }));
+      }
+      const pose = birdPose(T, sway, dT);
       const M = mul(pose.C, pose.B);
       bird.setAttribute('transform', toAttr(pose.B));
       if (state.flap > 0) paintOutlines(M);
@@ -311,7 +321,7 @@
       pen.setAttribute('stroke-dasharray', `${state.pen.toFixed(4)} 2`);
 
       // ślad: pył z końców piór, słabnie przy lądowaniu
-      trail += dt * 80 * state.flap * state.appear * (1 - state.go);
+      trail += dt * (hovering ? 26 : 80) * state.flap * state.appear * (1 - state.go);
       const n = trail | 0;
       trail -= n;
       for (let j = 0; j < n; j++) {
@@ -335,13 +345,23 @@
     logoWrap.style.transform = tilted ? `rotateX(${tilt.x.toFixed(2)}deg) rotateY(${tilt.y.toFixed(2)}deg)` : '';
 
     const settled = Math.abs(tilt.tx - tilt.x) + Math.abs(tilt.ty - tilt.y) < 0.01;
-    if (active || particles.length || !settled) requestAnimationFrame(frame);
+    if (active || hovering || particles.length || !settled) requestAnimationFrame(frame);
     else running = false;
   }
 
   /* --- przebieg intro -------------------------------------------------------------------------------------------- */
 
+  /* Do końca lotu reszta strony jest poza klawiaturą i czytnikiem ekranu: klawisz Tab przewinąłby stronę w trakcie lotu. */
+  function lockPage(except) {
+    locked = [...document.body.children].filter((el) => el !== except && !el.inert && !/^(SCRIPT|TEMPLATE|AUDIO)$/.test(el.tagName) && !el.className.includes('kursor'));
+    locked.forEach((el) => { el.inert = true; });
+  }
+  function unlockPage(which) {
+    locked = locked.filter((el) => { if (which && !el.matches(which)) return true; el.inert = false; return false; });
+  }
+
   function reveal(first) {
+    unlockPage();
     gsap.fromTo('.reveal', { y: 24, opacity: 0 }, {
       y: 0, opacity: 1, duration: 1.2, ease: 'expo.out', stagger: 0.07, overwrite: true,
       onStart: () => doc.classList.remove('intro')
@@ -376,7 +396,8 @@
   }
 
   /* oś czasu: pojawienie się i lot na środku -> przelot do logo -> okrąg i litery -> oryginalne logo -> treść */
-  function play(first) {
+  function play(first, fromHover) {
+    const shown = +gsap.getProperty(bird, 'opacity');
     active = true;
     revealed = false;
     doc.classList.add('intro', 'lock');
@@ -390,17 +411,27 @@
       scrollTo(0, 0);
       gsap.to('.reveal', { opacity: 0, duration: 0.4, overwrite: true });
     }
-    Object.assign(state, { appear: 0, go: 0, flap: 1, pen: 0 });
-    rotSmooth = 0;
-    phase = 0;
-    lastT = 0;
-    lock = null;
-    seed = Math.random() * 10;
-
     const tl = gsap.timeline({ onComplete: finish });
-    tl.to(bird, { opacity: 1, duration: 0.7, ease: 'power2.out' }, 0)
-      .to(state, { appear: 1, duration: 1.2, ease: 'power3.out' }, 0)
-      .to(state, { go: 1, duration: 1.9, ease: 'power2.inOut' }, T_CLIMB)
+    lock = null;
+    if (fromHover) {
+      // ten sam ptak leci dalej z miejsca, w którym wisi: faza skrzydeł i kołysanie idą bez przerwy
+      gsap.set(bird, { opacity: shown });
+      hovering = false;
+      beat = Math.floor(phase + 0.02);
+      tl.to(bird, { opacity: 1, duration: 0.3 }, START)
+        .to(state, { appear: 1, duration: 0.5, ease: 'power2.out' }, START)
+        .to(state, { rest: 0, duration: 1.1, ease: 'sine.inOut' }, START);
+    } else {
+      Object.assign(state, { appear: 0, go: 0, flap: 1, pen: 0, rest: 0 });
+      rotSmooth = 0;
+      phase = 0;
+      beat = -1;
+      sway = 0;
+      seed = Math.random() * 10;
+      tl.to(bird, { opacity: 1, duration: 0.7, ease: 'power2.out' }, 0)
+        .to(state, { appear: 1, duration: 1.2, ease: 'power3.out' }, 0);
+    }
+    tl.to(state, { go: 1, duration: 1.9, ease: 'power2.inOut' }, T_CLIMB)
       .to(state, { pen: 1, duration: 1.3, ease: 'power2.inOut' }, T_CLIMB + 0.9)
       .to(letters, { opacity: 1, duration: 0.9, ease: 'power2.out' }, T_CLIMB + 1.2)
       .to(state, { flap: 0, duration: 0.45, ease: 'sine.inOut' }, T_TOP)   // skrzydła już w górze, pióra się układają
@@ -409,12 +440,50 @@
       .to(logo, { opacity: 1, duration: 0.45, ease: 'power1.inOut' }, T_CLIMB + 2.2)
       .add(shine, T_CLIMB + 2.4)
       .set({}, {}, T_CLIMB + 2.7);
+    if (fromHover) tl.time(START);
+    lastT = tl.time();
     timeline = tl;
     wake();
     return tl;
   }
 
-  if (doc.classList.contains('intro')) {
+  /* Ekran wejścia (html.wejscie): ptak wisi na środku i macha, a lot do logo czeka na kliknięcie, bo dopiero kliknięcie
+     pozwala przeglądarce zagrać dźwięk.
+     Reszta strony jest w tym czasie wyłączona z klawiatury i czytnika ekranu. */
+  function waitAtGate(gate) {
+    doc.classList.add('lock');
+    gsap.set(logo, { opacity: 0 });
+    gsap.set(svg, { opacity: 1 });
+    gsap.set([letters, bird], { opacity: 0 });
+    pen.setAttribute('stroke-dasharray', '0 2');
+    Object.assign(state, { appear: 0, go: 0, flap: 1, pen: 0, rest: 1 });
+    seed = Math.random() * 10;
+    hovering = true;
+    gsap.to(bird, { opacity: 1, duration: 0.9, ease: 'power2.out' });
+    gsap.to(state, { appear: 1, duration: 1.4, ease: 'power3.out' });
+    wake();
+    lockPage(gate);
+    gate.focus({ preventScroll: true });
+    gate.addEventListener('click', (e) => {
+      const button = e.target.closest('button');
+      if (!button || gate.classList.contains('znika')) return;
+      gate.classList.add('znika');
+      gate.inert = true;
+      unlockPage('.sound');           // muzykę można wyłączyć także w czasie lotu
+      document.dispatchEvent(new CustomEvent('ap:wejscie', { detail: button.dataset.dzwiek === 'tak' }));
+      doc.classList.remove('wejscie');
+      play(true, true);
+      setTimeout(() => gate.remove(), 600);
+    });
+    gate.classList.add('gotowe');     // dopiero teraz widać przyciski: kliknięcie ma już kto odebrać
+  }
+
+  const gate = document.querySelector('.wejscie-ekran');
+  if (doc.classList.contains('intro') && doc.classList.contains('wejscie') && gate) {
+    waitAtGate(gate);
+  } else if (doc.classList.contains('intro')) {
+    lockPage();
+    unlockPage('.sound');
     play(true);
   } else {
     setTimeout(shine, 450);

@@ -39,7 +39,8 @@
 <link rel="preload" href="../assets/fonts/SourceSans3-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/SourceSans3-normal-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/CormorantGaramond-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/fonts.css?v=528f5ecc">
+<link rel="stylesheet" href="../assets/css/kursor.css?v=1040bbc0" media="(hover:hover)">
 <script>
 /* Język strony. Ręczny wybór z suwaka PL/EN (pamięć przeglądarki, klucz ap-lang) ma zawsze pierwszeństwo.
    Bez wyboru, przy wejściu na polską stronę z zewnątrz, decyduje język przeglądarki: polski zostaje,
@@ -59,11 +60,16 @@
   }
   if (want && want !== here) {
     document.documentElement.style.visibility = 'hidden';   // bez mignięcia drugiej wersji
+    // bez referrera: druga wersja ma wiedzieć, że to świeże wejście, a nie przełączenie suwakiem (ekran wejścia)
+    const quiet = document.createElement('meta');
+    quiet.name = 'referrer';
+    quiet.content = 'no-referrer';
+    document.head.append(quiet);
     location.replace((here === 'pl' ? 'en/' : '../') + location.hash);
   }
 })();
 </script>
-<script src="../assets/js/boot.js"></script>
+<script src="../assets/js/boot.js?v=98447bcc"></script>
 <script>
 /* Kiedy leci koliber. Lot przy zwykłym wejściu i przy każdym odświeżeniu, także gdy w adresie została #sekcja
    albo strona była wcześniej otwarta z innej podstrony (przeglądarka zostawia wtedy stary referrer).
@@ -79,6 +85,11 @@
   const intro = type === 'reload' || (type !== 'back_forward' && !fromPolicy && location.hash.length < 2);
   doc.classList.toggle('intro', intro);
   if (!intro) return;
+  /* Ekran wejścia „Wejdź do Azylu” przed każdym lotem: kliknięcie pozwala przeglądarce zagrać dźwięk od pierwszej sekundy.
+     Nie ma go przy przełączeniu języka suwakiem, bo tam klient już wszedł. Pokazuje go i prowadzi intro.js. */
+  let inside = false;
+  try { inside = new URL(document.referrer).origin === location.origin; } catch { /* brak referrera */ }
+  if (type === 'reload' || !inside) doc.classList.add('wejscie');
   doc.classList.remove('page-in');
   if (location.hash) history.replaceState(null, '', location.pathname + location.search);
   if ('scrollRestoration' in history) {
@@ -91,12 +102,15 @@
   addEventListener('DOMContentLoaded', toTop, { once: true });
   addEventListener('load', toTop, { once: true });
   // jak w boot.js: gdyby intro.js się nie wczytał, treść pokaże się po 4 s
-  setTimeout(() => { if (!doc.classList.contains('animated')) doc.classList.remove('intro'); }, 4000);
+  setTimeout(() => { if (!doc.classList.contains('animated')) doc.classList.remove('intro', 'wejscie'); }, 4000);
 })();
 </script>
-<script src="../assets/js/gsap.min.js" defer></script>
-<script src="../assets/js/flap.js" defer></script>
-<script src="../assets/js/intro.js" defer></script>
+<script src="../assets/js/gsap.min.js?v=92bb9a96" defer></script>
+<script src="../assets/js/flap.js?v=2e5ffd1b" defer></script>
+<script src="../assets/js/intro.js?v=8c713aa3" defer></script>
+<script src="../assets/js/pyl.js?v=ab507e8b" defer></script>
+<script src="../assets/js/kursor.js?v=27a7bb63" defer></script>
+<script src="../assets/js/galeria.js?v=7a52f21b" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -288,6 +302,12 @@ html.intro .mbar{visibility:hidden}
 /* tło i iskry przypięte do okna przez position:fixed (iOS ignoruje background-attachment:fixed), przycięte do hero przez clip-path;
    kolejność jak na obecnej stronie: tło (::before), iskry (1), treść (2). intro.js liczy obrysy piór z tego samego gradientu */
 .hero::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(120% 80% at 50% 28%,var(--night-3) 0%,var(--night-2) 38%,var(--night) 75%);pointer-events:none}
+/* złoty pył (pyl.js): warstwa pod treścią każdej sekcji, przycięta do niej; samo płótno jest przypięte do okna jak tło hero.
+   Wysokość 100lvh: chowający się pasek adresu w telefonie nie zmienia rozmiaru. Na ekranie wejścia pył już jest, a w czasie lotu kolibra go nie ma */
+.about,.dark,.pillars,.faq,.site-footer{position:relative;isolation:isolate}
+.pyl{position:absolute;inset:0;z-index:-1;clip-path:inset(0);pointer-events:none;transition:opacity 1.8s ease}
+.pyl canvas{position:fixed;left:0;top:0;display:block;width:100%;height:100vh;height:100lvh}
+html.intro:not(.wejscie) .pyl{opacity:0;transition-duration:.5s}
 .hero-inner{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center}
 .sparks{position:fixed;inset:0;z-index:1;width:100%;height:100%;pointer-events:none}
 /* sygnet stoi na osi strony środkiem kółka, nie całego rysunku: koliber wystaje w prawo,
@@ -306,7 +326,7 @@ html.intro .mbar{visibility:hidden}
 .name{margin:0;padding-left:.16em;color:var(--gold-mid);font-family:var(--f-display);font-size:clamp(1.7rem,4vw,2.5rem);font-weight:500;line-height:1.05;letter-spacing:.16em;text-transform:uppercase}
 @supports ((-webkit-background-clip:text) or (background-clip:text)){.name{margin-block:-.25em;padding-block:.25em;background:linear-gradient(100deg,var(--gold) 0%,var(--gold-mid) 38%,var(--gold-pale) 55%,var(--gold-mid) 72%,var(--gold) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}}
 .brand{display:flex;align-items:center;justify-content:center;gap:18px;margin:14px 0 0;color:var(--gold-mid);font-family:var(--f-label);font-size:.84rem;line-height:1.2;letter-spacing:.46em;text-transform:uppercase}
-.brand span{padding-left:.46em}
+.brand span{padding-left:.46em;white-space:nowrap}
 .brand::before,.brand::after{content:"";width:56px;height:1px;background:linear-gradient(90deg,rgb(178 138 77 / 0%),var(--gold))}
 .brand::after{background:linear-gradient(90deg,var(--gold),rgb(178 138 77 / 0%))}
 .tagline{margin:12px 0 0;padding-left:.3em;color:var(--mute);font-family:var(--f-label);font-size:.69rem;font-weight:400;line-height:1.9;letter-spacing:.3em;text-transform:uppercase}
@@ -567,6 +587,71 @@ html:not(.js) .map-zoom{display:none}
 .cookie-notice p{flex:1;margin:0}
 .cookie-notice a{color:var(--gold-light);text-decoration-color:rgb(210 174 106 / 50%);text-underline-offset:3px}
 .cookie-notice .btn{flex:none;padding:11px 22px;font-size:11px;box-shadow:none;cursor:pointer}
+/* ekran wejścia: pod kolibrem wiszącym w powietrzu jest tylko przycisk; po kliknięciu znika, a ptak leci do logo.
+   Istnieje tylko razem z html.intro, więc nigdy nie zostanie na odsłoniętej stronie */
+.wejscie-ekran{display:none}
+html.intro.wejscie .wejscie-ekran,.wejscie-ekran.znika{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;padding:20px 20px calc(clamp(14px,6.5svh,64px) + env(safe-area-inset-bottom,0px));outline:0}
+.wejscie-ekran button{animation:wejscie-in 1.3s var(--ease-out) .55s both}
+.wejscie-ekran .wejscie-cicho{animation-delay:.75s}
+/* przyciski pokazują się dopiero, gdy intro.js już na nie czeka (klasa gotowe), żeby żadne kliknięcie nie przepadło */
+.wejscie-ekran:not(.gotowe) button{visibility:hidden;animation:none}
+.wejscie-tak{cursor:pointer}
+.wejscie-cicho{padding:14px 12px;border:0;background:none;color:var(--mute);font-family:var(--f-label);font-size:11px;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;transition:color .3s}
+.wejscie-ekran :focus-visible{outline:2px solid var(--gold-mid);outline-offset:4px}
+@media (hover:hover){.wejscie-cicho:hover{color:var(--gold-light)}}
+@keyframes wejscie-in{from{opacity:0;translate:0 18px}}
+.wejscie-ekran.znika{pointer-events:none}
+.wejscie-ekran.znika button{opacity:0;translate:0 14px;animation:none;transition:opacity .4s ease,translate .4s ease-in}
+/* niski ekran (telefon poziomo): przyciski obok siebie, żeby zostało miejsce dla ptaka */
+@media (max-height:480px){html.intro.wejscie .wejscie-ekran,.wejscie-ekran.znika{flex-direction:row;align-items:flex-end;justify-content:center;gap:18px;padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))}}
+
+/* zdjęcie, które otwiera galerię: cały łuk jest przyciskiem, podpis w pigułce na dole zdjęcia */
+.foto-btn{position:absolute;inset:0;z-index:1;display:flex;align-items:flex-end;justify-content:center;width:100%;margin:0;padding:0 24px 30px;border:0;background:linear-gradient(0deg,rgb(30 19 11 / 46%),transparent 34%);cursor:pointer}
+.foto-btn span{padding:12px 22px 12px calc(22px + .16em);border:1px solid rgb(245 229 184 / 62%);border-radius:999px;background:rgb(30 19 11 / 74%);color:var(--gold-pale);font-family:var(--f-label);font-size:11.5px;letter-spacing:.16em;line-height:1.3;text-transform:uppercase;transition:background-color .45s var(--ease-out),border-color .45s var(--ease-out),color .45s}
+.foto-btn:focus-visible{outline:0}
+.foto-btn:focus-visible span{outline:2px solid var(--gold-light);outline-offset:3px;box-shadow:0 0 0 6px var(--night)}
+html:not(.js) .foto-btn{display:none}
+@media (hover:hover){
+  .foto-btn:hover span{border-color:var(--gold-pale);background:linear-gradient(115deg,#E9D3A3,#F3E3BF);color:var(--night)}
+  .js .frame.rise.in:hover img{scale:1.035}
+}
+@media (hover:none){.foto-btn:active span{background:rgb(58 37 22 / 92%);border-color:var(--gold-pale)}}
+
+/* okno galerii: ciemne jak hero; zdjęcia obok siebie, przesuwane palcem albo przyciskami */
+.galeria{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:radial-gradient(120% 80% at 50% 28%,var(--night-3) 0%,var(--night-2) 38%,var(--night) 75%) var(--night);color:var(--on-dark);overflow:hidden;opacity:0;transition:opacity .28s ease,overlay .28s allow-discrete,display .28s allow-discrete}
+.galeria[open]{opacity:1}
+@starting-style{.galeria[open]{opacity:0}}
+/* tło jest na samym oknie: w starszych przeglądarkach (iPhone do iOS 17.3) ::backdrop nie widzi zmiennych z kolorami */
+.galeria::backdrop{background:none}
+/* przeglądarki bez <dialog> nie chowają go same, a niewidoczne okno zasłaniałoby całą stronę */
+.galeria:not([open]){display:none}
+.galeria-okno{display:flex;flex-direction:column;box-sizing:border-box;height:100%;padding:calc(18px + env(safe-area-inset-top,0px)) 0 calc(18px + env(safe-area-inset-bottom,0px));animation:okno-in .7s var(--ease-out) both}
+@keyframes okno-in{from{translate:0 26px}}
+.galeria-gora{display:flex;align-items:center;justify-content:space-between;gap:20px;width:min(var(--wrap),100% - 40px);margin-inline:auto}
+.galeria-tytul{margin:0;color:var(--gold-pale);font-size:clamp(28px,4.4vw,44px)}
+.galeria-tytul em{font-style:italic;color:var(--gold-mid)}
+.galeria-zamknij{position:relative;flex:none;width:46px;height:46px;padding:0;border:1px solid var(--line);border-radius:50%;background:rgb(30 19 11 / 60%);cursor:pointer;transition:border-color .3s}
+.galeria-zamknij span::before,.galeria-zamknij span::after{content:"";position:absolute;left:14px;right:14px;top:50%;height:1.4px;margin-top:-.7px;background:var(--gold-light);rotate:45deg}
+.galeria-zamknij span::after{rotate:-45deg}
+.galeria-tor{flex:1;display:flex;min-height:0;margin:clamp(12px,2.6svh,26px) 0;overflow:auto hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain}
+.galeria-tor::-webkit-scrollbar{display:none}
+.galeria-tor figure{flex:0 0 100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;box-sizing:border-box;min-width:0;margin:0;padding:0 20px;scroll-snap-align:center;scroll-snap-stop:always}
+.galeria-tor img{display:block;width:auto;height:auto;max-width:min(100%,980px);min-height:0;max-height:100%;flex:0 1 auto;object-fit:contain;border-radius:var(--r);box-shadow:0 0 0 1px var(--line-soft),0 30px 60px -34px #000}
+.galeria-tor figcaption{flex:none;max-width:44ch;color:var(--mute);font-size:16px;line-height:1.5;text-align:center;text-wrap:balance}
+/* zapowiedź: pusta ramka z sygnetem, jak karta, na której coś się jeszcze pojawi */
+.pusta{position:relative;flex:0 1 auto;width:min(340px,74vw);min-height:0;aspect-ratio:4/5;border:1px solid var(--line);border-radius:170px 170px var(--r) var(--r);background:url("../assets/img/sygnet-zloty.svg") 54% 52%/34% no-repeat,radial-gradient(80% 60% at 50% 100%,rgb(245 229 184 / 9%),transparent 70%),rgb(30 19 11 / 45%)}
+.pusta::after{content:"";position:absolute;inset:9px;border:1px solid rgb(210 174 106 / 20%);border-radius:162px 162px 6px 6px}
+.pusta.szeroka{width:min(560px,84vw);aspect-ratio:7/5;border-radius:var(--r);background-size:19%,auto,auto}
+.pusta.szeroka::after{border-radius:6px}
+.galeria-dol{display:flex;align-items:center;justify-content:center;gap:clamp(10px,3vw,26px)}
+.jedno .galeria-dol{visibility:hidden}
+.galeria-dol button{min-width:132px;padding:14px 18px;border:1px solid var(--line);border-radius:999px;background:none;color:var(--gold-light);font-family:var(--f-label);font-size:11px;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;transition:border-color .3s,color .3s,opacity .3s}
+.galeria-dol button:disabled{opacity:.35;cursor:default}
+.galeria-licznik{min-width:52px;color:var(--mute);font-size:15px;text-align:center}
+.galeria :focus-visible{outline:2px solid var(--gold-mid);outline-offset:3px}
+@media (hover:hover){.galeria-dol button:not(:disabled):hover,.galeria-zamknij:hover{border-color:var(--gold-light);color:var(--gold-pale)}}
+@media (max-width:420px){.galeria-dol button{min-width:0;padding-inline:15px;letter-spacing:.1em}}
+
 /* muzyka: okrągły przycisk w lewym dolnym rogu. Cztery złote kreski falują, gdy gra, a stoją nisko, gdy jest cisza.
    --lift ustawia skrypt, żeby przycisk podjechał nad pasek rezerwacji i nad informację o cookies */
 .sound{position:fixed;z-index:34;left:calc(16px + env(safe-area-inset-left,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid var(--line);border-radius:50%;background:rgb(30 19 11 / 82%);box-shadow:0 10px 24px -14px rgb(0 0 0 / 70%);color:var(--gold-light);cursor:pointer;translate:0 calc(var(--lift,0px) * -1);transition:translate .4s var(--ease-out),border-color .3s,opacity .8s var(--ease-out),visibility .8s}
@@ -584,11 +669,14 @@ html.intro .sound:not(.on){opacity:0;visibility:hidden;transition:none}
 .sound.on i:nth-child(2){animation-duration:.8s;animation-delay:-.3s}
 .sound.on i:nth-child(3){animation-duration:1.2s;animation-delay:-.7s}
 .sound.on i:nth-child(4){animation-duration:.9s;animation-delay:-.5s}
+/* dwie nazwy, żeby przycisk łagodnie pojawił się po każdej zmianie miejsca */
+@keyframes sound-pasek{from{opacity:0}}
+@keyframes sound-hero{from{opacity:0}}
 @keyframes eq{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
 @media (hover:hover){.sound:hover{border-color:var(--gold-mid)}}
 @media (prefers-reduced-motion:reduce){.sound.on i{animation:none;transform:scaleY(.7)}.sound.on i:nth-child(2n){transform:scaleY(.45)}}
 /* tryb wysokiego kontrastu w Windows: kreski w kolorze tekstu przycisku, żeby było widać stan */
-@media (forced-colors:active){.sound i{background:ButtonText}}
+@media (forced-colors:active){.sound i,.galeria-zamknij span::before,.galeria-zamknij span::after{background:ButtonText}}
 
 .mbar{display:none}
 
@@ -630,14 +718,23 @@ html:not(.js) .voucher-hint{display:none}
   .pillars .photo{max-width:320px}
   .brows .offer{grid-template-columns:1fr}
   .rows li{grid-template-columns:1fr;gap:2px}
-  .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:rgb(30 19 11 / 95%);border-top:1px solid var(--line-soft);opacity:0;visibility:hidden;translate:0 100%;transition:opacity .4s var(--ease-out),translate .4s var(--ease-out),visibility .4s}
+  /* przycisk muzyki stoi w pasku po prawej, obok „Zadzwoń”, a w hero, gdzie paska nie ma, w pustym lewym rogu nagłówka
+     (klasa html.w-hero ze skryptu): w obu miejscach nie zasłania tekstu ani przycisków */
+  .sound{left:auto;right:calc(12px + env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+  .sound{animation:sound-pasek .5s var(--ease-out)}
+  html.w-hero .sound{top:calc(7px + env(safe-area-inset-top,0px));bottom:auto;left:calc(20px + env(safe-area-inset-left,0px));right:auto;translate:none;box-shadow:none;animation-name:sound-hero}
+  html:not(.js) .mbar{padding-right:12px}
+  .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;gap:8px;padding:10px calc(66px + env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) calc(12px + env(safe-area-inset-left,0px));background:rgb(30 19 11 / 95%);border-top:1px solid var(--line-soft);opacity:0;visibility:hidden;translate:0 100%;transition:opacity .4s var(--ease-out),translate .4s var(--ease-out),visibility .4s}
   .mbar.show{opacity:1;visibility:visible;translate:none}
   .mbar .btn{flex:1;min-height:48px;padding:12px 14px;letter-spacing:.16em;white-space:nowrap;box-shadow:none}
-  .mbar .btn-line{flex:0 0 auto;padding-inline:22px;background:none;border-color:var(--line)}
+  .mbar .btn-line{flex:0 0 auto;padding-inline:clamp(12px,4.6vw,22px);background:none;border-color:var(--line)}
   html:not(.js) .mbar{opacity:1;visibility:visible;translate:none}
   /* informacja o cookies podjeżdża nad pasek rezerwacji, gdy ten jest widoczny */
   .mbar.show ~ .cookie-notice{transform:translateY(-68px)}
   .site-footer{padding-bottom:calc(90px + env(safe-area-inset-bottom,0px))}
+}
+@media (max-width:380px){
+  .mbar .btn{padding-inline:8px;font-size:11px;letter-spacing:.1em}
 }
 @media (max-width:360px){
   .rating{gap:8px;font-size:14px}
@@ -678,7 +775,7 @@ html:not(.js) .voucher-hint{display:none}
 @media print{
   html,body,.hero,.dark,.about,.pillars,.faq,.site-footer{background:#fff!important;color:#2A1A0F!important}
   .js .rise,.intro .reveal{opacity:1!important;translate:none!important;transform:none!important}
-  .top,.mbar,.sparks,.social,.skip,.cookie-notice,.sound,.map,.tour,.logo-anim,.voucher-hint,.hero::before,body::after{display:none!important}
+  .top,.mbar,.sparks,.pyl,.wejscie-ekran,.foto-btn,.galeria,.social,.skip,.cookie-notice,.sound,.map,.tour,.logo-anim,.voucher-hint,.hero::before,body::after{display:none!important}
   .hero{min-height:0;padding:0 0 24px}
   .hero-title,.hero .lead,.brand,.tagline,.dark h2,.dark h3,.dark p,.dark li,.dark .label,.dark .lead,.r-row .time,.rows span,.rows a,.site-footer a{color:#2A1A0F!important}
   .name,h2 em,.hero-title em{background:none!important;color:#7A5A28!important;-webkit-text-fill-color:#7A5A28}
@@ -694,6 +791,13 @@ html:not(.js) .voucher-hint{display:none}
      Przycisk stoi na początku strony, żeby z klawiatury i czytnika ekranu dało się ją wyłączyć od razu. -->
 <button type="button" class="sound" aria-label="Background music" aria-pressed="false" hidden><span aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
 <audio class="music" src="../assets/audio/muzyka.mp3" preload="none"></audio>
+
+<!-- ekran wejścia: duży koliber z animacji (intro.js) wisi w powietrzu i macha skrzydłami, a tu są same przyciski.
+     Pokazuje się tylko z klasą html.wejscie (skrypt w head), więc bez JavaScriptu go nie ma -->
+<div class="wejscie-ekran" role="dialog" aria-modal="true" aria-label="Azyl Piękna" tabindex="-1">
+  <button type="button" class="btn wejscie-tak" data-dzwiek="tak">Step inside</button>
+  <button type="button" class="wejscie-cicho" data-dzwiek="nie">Enter without sound</button>
+</div>
 
 <header class="top">
   <div class="wrap">
@@ -782,6 +886,7 @@ html:not(.js) .voucher-hint{display:none}
   <div class="wrap split">
     <div class="frame photo portrait rise">
       <img src="../assets/img/foto/julia-4x5.jpg" alt="Julia Wróbel in a white blazer" width="1000" height="1250" loading="lazy" decoding="async">
+      <button type="button" class="foto-btn" data-galeria="dyplomy" aria-haspopup="dialog" aria-label="Certificates and diplomas, opens a window"><span>Certificates</span></button>
     </div>
     <div>
       <h2 class="rise">Hi, I'm <em>Julia</em></h2>
@@ -823,7 +928,7 @@ html:not(.js) .voucher-hint{display:none}
 <!-- HEAD SPA: specjalność (co to jest i jak przebiega, w jednej sekcji) -->
 <section id="head-spa" class="dark">
   <div class="wrap split">
-    <div class="frame photo rise"><img src="../assets/img/foto/head-spa-4x5.jpg" alt="Head spa ritual: scalp wash at a gold basin" width="1000" height="1250" loading="lazy" decoding="async"></div>
+    <div class="frame photo rise"><img src="../assets/img/foto/head-spa-4x5.jpg" alt="Head spa ritual: scalp wash at a gold basin" width="1000" height="1250" loading="lazy" decoding="async"><button type="button" class="foto-btn" data-galeria="head-spa" aria-haspopup="dialog" aria-label="See head spa photos, opens a window"><span>See photos</span></button></div>
     <div>
       <p class="label rise">My speciality</p>
       <h2 class="rise">Scalp care <em>that soothes</em></h2>
@@ -877,7 +982,7 @@ html:not(.js) .voucher-hint{display:none}
 <!-- OFERTA: twarz, brwi, dłonie i stopy (teksty na podstawie opisów w Booksy) -->
 <section class="pillars">
   <div class="wrap split rev" id="twarz">
-    <div class="frame photo rise"><img src="../assets/img/foto/twarz-4x5.jpg" alt="Applying a mask with a brush during a facial" width="1000" height="1250" loading="lazy" decoding="async"></div>
+    <div class="frame photo rise"><img src="../assets/img/foto/twarz-4x5.jpg" alt="Applying a mask with a brush during a facial" width="1000" height="1250" loading="lazy" decoding="async"><button type="button" class="foto-btn" data-galeria="twarz" aria-haspopup="dialog" aria-label="See facial treatment photos, opens a window"><span>See photos</span></button></div>
     <div>
       <h2 class="rise">Treatments <em>for your face</em></h2>
       <p class="lead rise">I tailor the care to your skin's needs, sensitive skin included. If you don't know where to begin, I will assess your skin at the start of the visit and choose the treatment.</p>
@@ -901,7 +1006,7 @@ html:not(.js) .voucher-hint{display:none}
   </div>
 
   <div class="wrap split" id="dlonie-i-stopy">
-    <div class="frame photo rise"><img src="../assets/img/foto/dlonie-4x5.jpg" alt="Chocolate brown gel polish manicure" width="1000" height="1250" loading="lazy" decoding="async"></div>
+    <div class="frame photo rise"><img src="../assets/img/foto/dlonie-4x5.jpg" alt="Chocolate brown gel polish manicure" width="1000" height="1250" loading="lazy" decoding="async"><button type="button" class="foto-btn" data-galeria="dlonie" aria-haspopup="dialog" aria-label="See manicure and pedicure photos, opens a window"><span>See photos</span></button></div>
     <div>
       <p class="label rise">Manicure & pedicure</p>
       <h2 class="rise">Hands <em>and feet</em></h2>
@@ -1009,6 +1114,37 @@ html:not(.js) .voucher-hint{display:none}
   <p class="credit">© 2026 Azyl Piękna <i aria-hidden="true">·</i> Design and development: <a href="https://github.com/m4hazar" target="_blank" rel="noopener">Paweł Hejna</a></p>
 </footer>
 
+<!-- GALERIE: okno jest jedno, a zawartość pochodzi z szablonów poniżej. Nowe zdjęcie: plik do assets/img/foto/ i kolejna <figure>.
+     Ostatnia <figure> z ramką .pusta to zapowiedź, do usunięcia, gdy zdjęć będzie dosyć.
+     Na skanach dyplomów trzeba zasłonić dane osobowe (data i miejsce urodzenia, PESEL, numery), a twarze klientów wymagają ich zgody. -->
+<dialog class="galeria" aria-labelledby="galeria-tytul">
+  <div class="galeria-okno">
+    <div class="galeria-gora"><h2 class="galeria-tytul" id="galeria-tytul"></h2><button type="button" class="galeria-zamknij" aria-label="Close window"><span aria-hidden="true"></span></button></div>
+    <div class="galeria-tor"></div>
+    <div class="galeria-dol"><button type="button" class="galeria-prev">Previous</button><span class="galeria-licznik" aria-live="polite"></span><button type="button" class="galeria-next">Next</button></div>
+  </div>
+</dialog>
+<template id="galeria-dyplomy">
+  <h2>Certificates <em>and diplomas</em></h2>
+  <figure><div class="pusta szeroka" aria-hidden="true"></div><figcaption>Certificates and diplomas will appear here soon.</figcaption></figure>
+</template>
+<template id="galeria-head-spa">
+  <h2>Head spa <em>in photos</em></h2>
+  <figure><img src="../assets/img/foto/head-spa-4x5.jpg" alt="Head spa ritual: scalp wash at a gold basin" width="1000" height="1250" decoding="async"><figcaption>Scalp wash at the golden basin</figcaption></figure>
+  <figure><img src="../assets/img/foto/trichoskopia-3x4.jpg" alt="Trichoscopy: Julia examines a client's scalp with a camera, the image is shown on a screen" width="480" height="640" decoding="async"><figcaption>Trichoscopy: the scalp up close</figcaption></figure>
+  <figure><div class="pusta" aria-hidden="true"></div><figcaption>More photos will appear here soon.</figcaption></figure>
+</template>
+<template id="galeria-twarz">
+  <h2>Treatments <em>for your face</em></h2>
+  <figure><img src="../assets/img/foto/twarz-4x5.jpg" alt="Applying a mask with a brush during a facial" width="1000" height="1250" decoding="async"><figcaption>A mask applied with a brush</figcaption></figure>
+  <figure><div class="pusta" aria-hidden="true"></div><figcaption>More photos will appear here soon.</figcaption></figure>
+</template>
+<template id="galeria-dlonie">
+  <h2>Hands <em>and feet</em></h2>
+  <figure><img src="../assets/img/foto/dlonie-4x5.jpg" alt="Chocolate brown gel polish manicure" width="1000" height="1250" decoding="async"><figcaption>Gel polish manicure</figcaption></figure>
+  <figure><div class="pusta" aria-hidden="true"></div><figcaption>More photos will appear here soon.</figcaption></figure>
+</template>
+
 <nav class="mbar" aria-label="Quick booking">
   <a class="btn" href="https://azylpieknajw.booksy.com/" target="_blank" rel="noopener">Book now<span class="visually-hidden"> on Booksy (opens in a new tab)</span></a>
   <a class="btn btn-line" href="tel:+48660249109" aria-label="Call: +48 660 249 109">Call</a>
@@ -1047,43 +1183,21 @@ html:not(.js) .voucher-hint{display:none}
     if (t !== n.nodeValue) n.nodeValue = t;
   }
 
-  /* Lot kolibra: pierwszy gest (przewinięcie, dotyk, kliknięcie, klawisz) łagodnie go przyspiesza, żeby nikt nie czekał
-     na rezerwację. Gdy treść zaczyna się pojawiać, tempo wraca do zwykłego, a przewijanie od razu działa.
-     Bezpiecznik: gdy intro.js nie ruszy w 4 s albo lot trwa ponad 10 s oglądania (karta w tle się nie liczy),
-     lot jest od razu kończony, więc logo i treść zawsze się pokażą. */
+  /* Lot kolibra trwa zawsze tyle samo, nie da się go pominąć ani przyspieszyć. Zostaje tylko bezpiecznik: gdy intro.js
+     nie ruszy w 4 s albo lot trwa ponad 10 s oglądania (ekran wejścia i karta w tle się nie liczą), lot jest kończony,
+     więc logo i treść zawsze się pokażą. */
   if (doc.classList.contains('intro')) {
-    const gestures = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
-    let hurried = false;
-    const hurry = (e) => {
-      if (hurried || !doc.classList.contains('intro')) return;
-      if (e && e.type === 'keydown' && ['Shift', 'Control', 'Alt', 'Meta'].includes(e.key)) return;
-      if (!window.gsap || !doc.classList.contains('animated')) {   // gest, zanim intro.js wystartował
-        document.addEventListener('DOMContentLoaded', () => hurry(), { once: true });
-        return;
-      }
-      hurried = true;
-      const t0 = performance.now();
-      const ramp = (now) => {
-        if (!doc.classList.contains('intro')) return;
-        const p = Math.min(1, (now - t0) / 400);
-        gsap.globalTimeline.timeScale(1 + 1.5 * p * p);   // płynnie do 2,5x zamiast skoku (szybciej skrzydła migają)
-        if (p < 1) requestAnimationFrame(ramp);
-      };
-      requestAnimationFrame(ramp);
-    };
-    gestures.forEach((t) => addEventListener(t, hurry, { passive: true }));
-
     let seen = 0;
+    const gate = document.querySelector('.wejscie-ekran');
     const guard = setInterval(() => {
-      if (document.visibilityState !== 'visible') return;
+      if (document.visibilityState !== 'visible' || (doc.classList.contains('wejscie') && gate.classList.contains('gotowe'))) return;
       seen += 500;
       if (seen < (doc.classList.contains('animated') ? 10000 : 4000)) return;
       if (window.gsap) {
         gsap.globalTimeline.getChildren(false, false, true).forEach((tl) => tl.progress(1));   // koniec lotu jak w intro.js
-        gsap.set('.reveal', { opacity: 1, y: 0, overwrite: true });
-        gsap.set('.divider', { scaleX: 1 });
+        gsap.globalTimeline.getChildren(false, true, false).forEach((t) => t.progress(1));   // treść od razu w stanie końcowym
       }
-      doc.classList.remove('intro', 'lock');
+      doc.classList.remove('intro', 'lock', 'wejscie');
       document.dispatchEvent(new CustomEvent('intro:end'));
     }, 500);
 
@@ -1092,9 +1206,7 @@ html:not(.js) .voucher-hint{display:none}
       if (doc.classList.contains('intro')) return;
       ended.disconnect();
       clearInterval(guard);
-      gestures.forEach((t) => removeEventListener(t, hurry));
-      if (window.gsap) gsap.globalTimeline.timeScale(1);
-      doc.classList.remove('lock');
+      doc.classList.remove('lock', 'wejscie');
     });
     ended.observe(doc, { attributes: true, attributeFilter: ['class'] });
   }
@@ -1200,6 +1312,7 @@ html:not(.js) .voucher-hint{display:none}
   const top = document.querySelector('.top');
   const bar = document.querySelector('.mbar');
   const heroCta = document.querySelector('.hero .cta');
+  const phone = matchMedia('(max-width:860px)');
   const contactCta = document.getElementById('contact-cta');
   // o ile przesunąć nawigację, żeby nad hero stała na osi strony (offsetLeft nie liczy samego przesunięcia)
   const navBar = document.querySelector('.nav');
@@ -1210,10 +1323,13 @@ html:not(.js) .voucher-hint{display:none}
   centerNav();
   const onScroll = () => {
     top.classList.toggle('solid', scrollY > 8);
-    top.classList.toggle('scrolled', scrollY > innerHeight * 0.6);
+    const pastCta = heroCta.getBoundingClientRect().bottom < 0;
+    // na telefonie znak w nagłówku zastępuje przycisk muzyki, gdy ten przechodzi do paska na dole
+    top.classList.toggle('scrolled', phone.matches ? pastCta : scrollY > innerHeight * 0.6);
+    doc.classList.toggle('w-hero', !pastCta);
     const c = contactCta.getBoundingClientRect();
     const contactVisible = c.top < innerHeight && c.bottom > 0;
-    bar.classList.toggle('show', heroCta.getBoundingClientRect().bottom < 0 && !contactVisible);
+    bar.classList.toggle('show', pastCta && !contactVisible);
     spyNow();
   };
   addEventListener('scroll', onScroll, { passive: true });   // przeglądarki wysyłają scroll najwyżej raz na klatkę
@@ -1455,9 +1571,9 @@ html:not(.js) .voucher-hint{display:none}
   }
 
   /* Muzyka w tle (właściciel chce ją domyślnie włączoną). Przeglądarki pozwalają zagrać dopiero po pierwszym kliknięciu,
-     więc rusza przy pierwszym kliknięciu albo krótkim dotknięciu strony, cicho i łagodnie narastając. Okrągły przycisk
-     w lewym dolnym rogu pokazuje ustawienie i je zmienia; wyciszenie pamięta localStorage (ap-sound), bez ciasteczek.
-     Plik wczytuje się dopiero przy pierwszym graniu. Dwa odtwarzacze grają na zmianę: przed końcem nagrania drugi zaczyna
+     więc rusza od kliknięcia „Wejdź do Azylu”, a przy wejściu prosto do sekcji od pierwszego kliknięcia albo krótkiego
+     dotknięcia strony, cicho i łagodnie narastając. Okrągły przycisk w rogu (na telefonie w dolnym pasku) pokazuje ustawienie i je zmienia; wyciszenie pamięta localStorage (ap-sound), bez ciasteczek.
+     Na ekranie wejścia plik wczytuje się zawczasu, a bez niego dopiero przy pierwszym graniu. Dwa odtwarzacze grają na zmianę: przed końcem nagrania drugi zaczyna
      od początku i płynnie przejmuje (przenikanie), więc pętla nie ma przerwy. Gdy karta jest w tle, muzyka cichnie i czeka.
      Miejsce w nagraniu pamięta sessionStorage (do zamknięcia karty), żeby na innej podstronie grała dalej. */
   const music = document.querySelector('.music');
@@ -1579,7 +1695,7 @@ html:not(.js) .voucher-hint{display:none}
         } catch { /* przeglądarka bez sterowania multimediami */ }
       }
     };
-    function play() {
+    function play(fade = FADE_IN) {
       if (!ctx) setup();
       resume();
       on = true;
@@ -1587,7 +1703,7 @@ html:not(.js) .voucher-hint{display:none}
       const p = decks[cur].el.play();
       // przeglądarka mimo wszystko zablokowała dźwięk: przycisk wraca do ciszy (przerwanie przez własną pauzę się nie liczy)
       if (p) p.catch((e) => { if (e && e.name === 'NotAllowedError') { on = false; show(); } });
-      ramp(master.gain, VOL, FADE_IN);
+      ramp(master.gain, VOL, fade);
     }
     function stop() {
       on = false;
@@ -1596,7 +1712,7 @@ html:not(.js) .voucher-hint{display:none}
       ramp(master.gain, 0, FADE_OUT);
       pauseAll(FADE_OUT * 1000 + 50);
     }
-    // pierwsze kliknięcie albo krótkie dotknięcie gdziekolwiek włącza muzykę (przycisk muzyki ma własną obsługę).
+    // pierwsze kliknięcie albo krótkie dotknięcie gdziekolwiek włącza muzykę (przycisk muzyki i ekran wejścia mają własną obsługę).
     // Na iPhonie dotknięcie zwykłego tekstu nie daje kliknięcia, dlatego liczy się też dotknięcie, ale nie przewijanie.
     const touchStart = (e) => { const p = e.changedTouches[0]; touchX = p.clientX; touchY = p.clientY; touchT = e.timeStamp; };
     const disarm = () => {
@@ -1606,7 +1722,7 @@ html:not(.js) .voucher-hint{display:none}
       document.removeEventListener('touchend', first, true);
     };
     function first(e) {
-      if (e.target.closest && e.target.closest('.sound')) return;
+      if (e.target.closest && e.target.closest('.sound,.wejscie-ekran')) return;
       if (e.type === 'touchend') {
         const p = e.changedTouches[0];
         if (Math.hypot(p.clientX - touchX, p.clientY - touchY) > 10 || e.timeStamp - touchT > 600) return;
@@ -1623,6 +1739,57 @@ html:not(.js) .voucher-hint{display:none}
     }
     soundBtn.hidden = false;
     show();
+    // ekran wejścia: kto wcześniej wyciszył stronę, wchodzi po cichu, a dźwięk ma w drugim przycisku
+    const enter = document.querySelector('.wejscie-tak'), quiet = document.querySelector('.wejscie-cicho');
+    if (off && enter && quiet) {
+      enter.dataset.dzwiek = 'nie';
+      quiet.dataset.dzwiek = 'tak';
+      quiet.textContent = 'Enter with sound';
+    }
+    // nagranie wczytuje się już na ekranie wejścia, żeby po kliknięciu zagrało od razu
+    if (doc.classList.contains('wejscie') && !off && !saveData) addEventListener('load', () => { if (!ctx) music.preload = 'auto'; }, { once: true });
+    document.addEventListener('ap:wejscie', (e) => {
+      if (armed) disarm();
+      off = !e.detail;
+      if (e.detail) play(1.8);
+      remember();
+      show();
+    });
+
+    /* Trzepot skrzydeł przy locie kolibra: intro.js zgłasza każde uderzenie (ap:skrzydla, siła 0-1), a dźwięk powstaje tutaj
+       z przefiltrowanego szumu, bez pliku. Uderzenie w dół to miękki, niski podmuch z szelestem piór, powrót jest cichszy. */
+    let noise = null, wings = null;
+    const whoosh = (at, dur, peak, from, to, q) => {
+      const src = ctx.createBufferSource(), band = ctx.createBiquadFilter(), g = ctx.createGain();
+      src.buffer = noise;
+      band.type = 'bandpass';
+      band.Q.value = q;
+      band.frequency.setValueAtTime(from, at);
+      band.frequency.exponentialRampToValueAtTime(to, at + dur);
+      g.gain.setValueAtTime(0.0001, at);
+      g.gain.exponentialRampToValueAtTime(peak, at + dur * 0.24);
+      g.gain.exponentialRampToValueAtTime(0.0001, at + dur);
+      src.connect(band);
+      band.connect(g);
+      g.connect(wings);
+      src.start(at, Math.random() * 0.6, dur + 0.05);
+    };
+    document.addEventListener('ap:skrzydla', (e) => {
+      const power = e.detail;
+      if (!ctx || !on || !(power > 0.03)) return;
+      if (!noise) {
+        noise = ctx.createBuffer(1, Math.round(ctx.sampleRate * 1.2), ctx.sampleRate);
+        const d = noise.getChannelData(0);
+        for (let j = 0; j < d.length; j++) d[j] = Math.random() * 2 - 1;
+        wings = ctx.createGain();
+        wings.gain.value = 0.22;   // zmierzone: szczyt uderzenia kilka dB ponad muzyką, żeby było je słychać, ale miękko
+        wings.connect(ctx.destination);
+      }
+      const t = ctx.currentTime + 0.01;
+      whoosh(t, 0.3, 1.5 * power, 560, 170, 0.8);
+      whoosh(t + 0.02, 0.17, 0.2 * power, 2700, 1500, 1);
+      whoosh(t + 0.23, 0.19, 0.3 * power, 620, 980, 0.9);
+    });
     soundBtn.addEventListener('click', () => {
       if (armed) {
         // wyłączenie, zanim muzyka w ogóle zagrała (np. z klawiatury albo czytnika ekranu)
@@ -1660,11 +1827,14 @@ html:not(.js) .voucher-hint{display:none}
         else sessionStorage.removeItem(POS);
       } catch { /* brak sessionStorage */ }
     });
-    // przycisk podjeżdża nad pasek rezerwacji (telefon) i nad informację o cookies, gdy ta zachodzi na róg
+    // przycisk podjeżdża nad informację o cookies, gdy ta zachodzi na jego róg; na telefonie w pasku rezerwacji ma swoje miejsce
     const lift = () => {
+      const inBar = bar && bar.classList.contains('show') && matchMedia('(max-width:860px)').matches;
       let up = 0;
-      if (bar && bar.classList.contains('show') && matchMedia('(max-width:860px)').matches) up += 68;
-      if (notice && !notice.hidden && notice.getBoundingClientRect().left < 76) up += notice.offsetHeight + 12;
+      if (!inBar && notice && !notice.hidden) {
+        const n = notice.getBoundingClientRect(), b = soundBtn.getBoundingClientRect();
+        if (n.left < b.right + 8 && n.right > b.left - 8) up = notice.offsetHeight + 12;
+      }
       soundBtn.style.setProperty('--lift', `${up}px`);
     };
     [bar, notice].forEach((el) => el && new MutationObserver(lift).observe(el, { attributes: true, attributeFilter: ['class', 'hidden'] }));
