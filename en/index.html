@@ -40,7 +40,7 @@
 <link rel="preload" href="../assets/fonts/SourceSans3-normal-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/CormorantGaramond-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/fonts.css?v=528f5ecc">
-<link rel="stylesheet" href="../assets/css/kursor.css?v=1040bbc0" media="(hover:hover)">
+<link rel="stylesheet" href="../assets/css/kursor.css?v=46f66b25" media="(hover:hover)">
 <script>
 /* Język strony. Ręczny wybór z suwaka PL/EN (pamięć przeglądarki, klucz ap-lang) ma zawsze pierwszeństwo.
    Bez wyboru, przy wejściu na polską stronę z zewnątrz, decyduje język przeglądarki: polski zostaje,
@@ -107,9 +107,9 @@
 </script>
 <script src="../assets/js/gsap.min.js?v=92bb9a96" defer></script>
 <script src="../assets/js/flap.js?v=2e5ffd1b" defer></script>
-<script src="../assets/js/intro.js?v=8c713aa3" defer></script>
+<script src="../assets/js/intro.js?v=2495245d" defer></script>
 <script src="../assets/js/pyl.js?v=ab507e8b" defer></script>
-<script src="../assets/js/kursor.js?v=27a7bb63" defer></script>
+<script src="../assets/js/kursor.js?v=3a46c9a9" defer></script>
 <script src="../assets/js/galeria.js?v=7a52f21b" defer></script>
 <script type="application/ld+json">
 {
@@ -588,9 +588,10 @@ html:not(.js) .map-zoom{display:none}
 .cookie-notice a{color:var(--gold-light);text-decoration-color:rgb(210 174 106 / 50%);text-underline-offset:3px}
 .cookie-notice .btn{flex:none;padding:11px 22px;font-size:11px;box-shadow:none;cursor:pointer}
 /* ekran wejścia: pod kolibrem wiszącym w powietrzu jest tylko przycisk; po kliknięciu znika, a ptak leci do logo.
+   Przycisk zaczyna się na 72% wysokości ekranu, tuż pod ptakiem (94px to wysokość obu przycisków).
    Istnieje tylko razem z html.intro, więc nigdy nie zostanie na odsłoniętej stronie */
 .wejscie-ekran{display:none}
-html.intro.wejscie .wejscie-ekran,.wejscie-ekran.znika{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;padding:20px 20px calc(clamp(14px,6.5svh,64px) + env(safe-area-inset-bottom,0px));outline:0}
+html.intro.wejscie .wejscie-ekran,.wejscie-ekran.znika{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;padding:20px 20px max(28svh - 94px,14px + env(safe-area-inset-bottom,0px));outline:0}
 .wejscie-ekran button{animation:wejscie-in 1.3s var(--ease-out) .55s both}
 .wejscie-ekran .wejscie-cicho{animation-delay:.75s}
 /* przyciski pokazują się dopiero, gdy intro.js już na nie czeka (klasa gotowe), żeby żadne kliknięcie nie przepadło */
@@ -603,7 +604,7 @@ html.intro.wejscie .wejscie-ekran,.wejscie-ekran.znika{position:fixed;inset:0;z-
 .wejscie-ekran.znika{pointer-events:none}
 .wejscie-ekran.znika button{opacity:0;translate:0 14px;animation:none;transition:opacity .4s ease,translate .4s ease-in}
 /* niski ekran (telefon poziomo): przyciski obok siebie, żeby zostało miejsce dla ptaka */
-@media (max-height:480px){html.intro.wejscie .wejscie-ekran,.wejscie-ekran.znika{flex-direction:row;align-items:flex-end;justify-content:center;gap:18px;padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))}}
+@media (max-height:480px){html.intro.wejscie .wejscie-ekran,.wejscie-ekran.znika{flex-direction:row;align-items:flex-end;justify-content:center;gap:18px;padding-bottom:max(28svh - 50px,14px + env(safe-area-inset-bottom,0px))}}
 
 /* zdjęcie, które otwiera galerię: cały łuk jest przyciskiem, podpis w pigułce na dole zdjęcia */
 .foto-btn{position:absolute;inset:0;z-index:1;display:flex;align-items:flex-end;justify-content:center;width:100%;margin:0;padding:0 24px 30px;border:0;background:linear-gradient(0deg,rgb(30 19 11 / 46%),transparent 34%);cursor:pointer}
@@ -1754,41 +1755,6 @@ html:not(.js) .voucher-hint{display:none}
       if (e.detail) play(1.8);
       remember();
       show();
-    });
-
-    /* Trzepot skrzydeł przy locie kolibra: intro.js zgłasza każde uderzenie (ap:skrzydla, siła 0-1), a dźwięk powstaje tutaj
-       z przefiltrowanego szumu, bez pliku. Uderzenie w dół to miękki, niski podmuch z szelestem piór, powrót jest cichszy. */
-    let noise = null, wings = null;
-    const whoosh = (at, dur, peak, from, to, q) => {
-      const src = ctx.createBufferSource(), band = ctx.createBiquadFilter(), g = ctx.createGain();
-      src.buffer = noise;
-      band.type = 'bandpass';
-      band.Q.value = q;
-      band.frequency.setValueAtTime(from, at);
-      band.frequency.exponentialRampToValueAtTime(to, at + dur);
-      g.gain.setValueAtTime(0.0001, at);
-      g.gain.exponentialRampToValueAtTime(peak, at + dur * 0.24);
-      g.gain.exponentialRampToValueAtTime(0.0001, at + dur);
-      src.connect(band);
-      band.connect(g);
-      g.connect(wings);
-      src.start(at, Math.random() * 0.6, dur + 0.05);
-    };
-    document.addEventListener('ap:skrzydla', (e) => {
-      const power = e.detail;
-      if (!ctx || !on || !(power > 0.03)) return;
-      if (!noise) {
-        noise = ctx.createBuffer(1, Math.round(ctx.sampleRate * 1.2), ctx.sampleRate);
-        const d = noise.getChannelData(0);
-        for (let j = 0; j < d.length; j++) d[j] = Math.random() * 2 - 1;
-        wings = ctx.createGain();
-        wings.gain.value = 0.22;   // zmierzone: szczyt uderzenia kilka dB ponad muzyką, żeby było je słychać, ale miękko
-        wings.connect(ctx.destination);
-      }
-      const t = ctx.currentTime + 0.01;
-      whoosh(t, 0.3, 1.5 * power, 560, 170, 0.8);
-      whoosh(t + 0.02, 0.17, 0.2 * power, 2700, 1500, 1);
-      whoosh(t + 0.23, 0.19, 0.3 * power, 620, 980, 0.9);
     });
     soundBtn.addEventListener('click', () => {
       if (armed) {

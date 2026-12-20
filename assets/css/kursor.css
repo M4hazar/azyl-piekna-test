@@ -1,37 +1,30 @@
 /*!
  * Azyl Piękna
- * kursor.css: kursor strony (obrazki rysuje tools/kursor.html, kolibra prowadzi kursor.js)
+ * kursor.css: kursor strony, czyli sam koliber, a na ekranie wejścia złota strzałka (obrazki rysuje tools/kursor.html, ptaka prowadzi kursor.js)
  * Autor: Paweł Hejna, https://github.com/m4hazar
  */
 
-/* Punkt wskazuje złota perła: zwykły kursor systemowy z własnym obrazkiem, więc się nie spóźnia. Klasę .kursor-js ustawia
-   kursor.js; bez niego zostaje zwykły kursor. Pierwszy wpis jest dla przeglądarek bez image-set. */
+/* Zwykły kursor jest schowany tylko wtedy, gdy kursor.js pokazuje kolibra (klasa kursor-widac).
+   W czasie lotu dużego kolibra (loader i powtórka) nie ma żadnego kursora, a na ekranie wejścia jest strzałka, żeby nie było dwóch ptaków naraz. Pierwszy wpis strzałki jest dla przeglądarek bez image-set. */
 @media (hover:hover) and (pointer:fine){
-  html.kursor-js,.kursor-js button:disabled,.kursor-js a[href],.kursor-js button:not(:disabled),.kursor-js summary,.kursor-js.animated .mark.replay{
-    cursor:url("../img/kursor-perla.png") 16 16,auto!important;
-    cursor:-webkit-image-set(url("../img/kursor-perla.png") 1x,url("../img/kursor-perla-2x.png") 2x) 16 16,auto!important;
-    cursor:image-set(url("../img/kursor-perla.png") 1x,url("../img/kursor-perla-2x.png") 2x) 16 16,auto!important;
+  html.kursor-widac:not(.intro),html.kursor-widac:not(.intro) *,html.intro:not(.wejscie),html.intro:not(.wejscie) *{cursor:none!important}
+  html.intro.wejscie,html.intro.wejscie *{
+    cursor:url("../img/kursor-strzalka.png") 4 3,auto!important;
+    cursor:-webkit-image-set(url("../img/kursor-strzalka.png") 1x,url("../img/kursor-strzalka-2x.png") 2x) 4 3,auto!important;
+    cursor:image-set(url("../img/kursor-strzalka.png") 1x,url("../img/kursor-strzalka-2x.png") 2x) 4 3,auto!important;
   }
 }
 
-.kursor-krag,.kursor-koliber{position:fixed;left:0;top:0;z-index:60;pointer-events:none;opacity:0;will-change:transform;transition:opacity .35s ease}
-.kursor-widac .kursor-koliber,.kursor-widac .kursor-krag{opacity:1}
-/* w czasie lotu dużego kolibra (loader i powtórka) kursora nie ma wcale; na ekranie wejścia jest perła i krąg, bez małego ptaka */
-html.intro .kursor-koliber,html.intro:not(.wejscie) .kursor-krag{opacity:0!important}
-html.intro:not(.wejscie),html.intro:not(.wejscie) *{cursor:none!important}
-/* krąg nad linkiem: cienka złota obręcz z ciemną obwódką, widoczna na każdym tle */
-.kursor-krag::before{content:"";position:absolute;left:-15px;top:-15px;width:30px;height:30px;scale:.4;opacity:0;border:1.5px solid #D2AE6A;border-radius:50%;background:radial-gradient(circle,rgb(245 229 184 / 0%) 45%,rgb(245 229 184 / 14%)) rgb(234 213 168 / 20%);box-shadow:0 0 0 1px rgb(42 26 15 / 60%),inset 0 0 0 1px rgb(42 26 15 / 45%),0 0 14px rgb(210 174 106 / 35%);transition:scale .45s cubic-bezier(.16,1,.3,1),opacity .3s ease}
-.kursor-krag.link::before{scale:1;opacity:1}
-.kursor-krag.klik::before{scale:.7}
-/* nad linkiem koliber przygasa, a po dłuższym bezruchu znika, żeby nie zasłaniać tekstu */
-.kursor-widac .kursor-koliber.link{opacity:.32}
-.kursor-widac .kursor-koliber.spi{opacity:0;transition-duration:.9s}
-.kursor-koliber{width:72px;height:92px;background-repeat:no-repeat;background-size:auto 92px;transform-origin:9px 34px;filter:drop-shadow(0 3px 5px rgb(20 10 4 / 30%))}
-@media print{.kursor-krag,.kursor-koliber{display:none}}
+/* transform-origin to czubek dzioba, czyli miejsce kliknięcia */
+.kursor-koliber{position:fixed;left:0;top:0;z-index:60;width:72px;height:92px;margin:0;padding:0;border:0;background-color:transparent;pointer-events:none;opacity:0;background-repeat:no-repeat;background-size:auto 92px;transform-origin:8px 35px;filter:drop-shadow(0 3px 5px rgb(20 10 4 / 30%));will-change:transform;transition:opacity .12s ease}
+html.kursor-widac:not(.intro) .kursor-koliber{opacity:1}
+/* po dłuższym bezruchu przygasa: widać, gdzie jest, a tekst pod nim da się czytać */
+html.kursor-widac:not(.intro) .kursor-koliber.spi{opacity:.5;transition-duration:.9s}
+@media print{.kursor-koliber{display:none}}
 
 /* wysoki kontrast włączony przy otwartej stronie: wraca kursor ustawiony w systemie (często powiększony) */
 @media (forced-colors:active),(prefers-contrast:more){
-  html.kursor-js,.kursor-js button:disabled{cursor:auto!important}
-  .kursor-js a[href],.kursor-js button:not(:disabled),.kursor-js summary,.kursor-js.animated .mark.replay{cursor:pointer!important}
-  .kursor-krag,.kursor-koliber,.pyl{display:none}
+  html.kursor-widac:not(.intro),html.kursor-widac:not(.intro) *,html.intro.wejscie,html.intro.wejscie *{cursor:auto!important}
+  :is(html.kursor-widac:not(.intro),html.intro.wejscie) :is(a[href],button:not(:disabled),summary,.mark.replay){cursor:pointer!important}
+  .kursor-koliber,.pyl{display:none}
 }

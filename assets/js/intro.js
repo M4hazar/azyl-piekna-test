@@ -185,7 +185,7 @@
   // rest: ile ptak jest mniejszy i wyżej na ekranie wejścia, żeby zmieścił się nad przyciskiem (0..1),
   // appear: pojawienie się, go: przelot z centrum do logo (0..1), flap: siła machania, pen: rysowanie okręgu
   const state = { appear: 0, go: 0, flap: 1, pen: 0, rest: 0 };
-  let timeline = null, active = false, revealed = false, rotSmooth = 0, trail = 0, beat = -1;
+  let timeline = null, active = false, revealed = false, rotSmooth = 0, trail = 0;
   // ekran wejścia: ptak wisi w powietrzu (hovering) i macha, a sway to zegar kołysania wspólny dla zawisu i lotu
   let hovering = false, sway = 0, locked = [];
   const START = 0.6;                // lot po zawisie zaczyna się tuż przed wznoszeniem (ptak już jest na środku)
@@ -307,11 +307,6 @@
       lastT = T;
       sway += dT;
       wingClock(T, dT);
-      // początek każdego uderzenia skrzydeł w dół: dźwięk robi z tego skrypt muzyki na stronie
-      if (Math.floor(phase + 0.02) !== beat) {
-        beat = Math.floor(phase + 0.02);
-        if (!hovering && state.flap > 0.4) document.dispatchEvent(new CustomEvent('ap:skrzydla', { detail: Math.max(0.45, state.appear) * (1 - 0.65 * state.go) * state.flap }));
-      }
       const pose = birdPose(T, sway, dT);
       const M = mul(pose.C, pose.B);
       bird.setAttribute('transform', toAttr(pose.B));
@@ -417,7 +412,6 @@
       // ten sam ptak leci dalej z miejsca, w którym wisi: faza skrzydeł i kołysanie idą bez przerwy
       gsap.set(bird, { opacity: shown });
       hovering = false;
-      beat = Math.floor(phase + 0.02);
       tl.to(bird, { opacity: 1, duration: 0.3 }, START)
         .to(state, { appear: 1, duration: 0.5, ease: 'power2.out' }, START)
         .to(state, { rest: 0, duration: 1.1, ease: 'sine.inOut' }, START);
@@ -425,7 +419,6 @@
       Object.assign(state, { appear: 0, go: 0, flap: 1, pen: 0, rest: 0 });
       rotSmooth = 0;
       phase = 0;
-      beat = -1;
       sway = 0;
       seed = Math.random() * 10;
       tl.to(bird, { opacity: 1, duration: 0.7, ease: 'power2.out' }, 0)
