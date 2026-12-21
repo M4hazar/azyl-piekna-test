@@ -64,19 +64,19 @@
   let W = 0, H = 0, dpr = 1, maxDpr = 1.5, share = 1;
   // plany głębi: 0 daleki (drobny, ciemniejszy, wolny), 1 środkowy, 2 bliski (nieco większy, szybszy, mocniej idzie za myszą)
   const PLAN = [
-    { r: [2, 3.6], a: 0.7, v: 0.6, par: 0 },
-    { r: [2.8, 5.2], a: 0.95, v: 1, par: 0.5 },
-    { r: [5.5, 8], a: 0.6, v: 1.4, par: 1 },
+    { r: [2.2, 3.8], a: 0.85, v: 0.6, par: 0 },
+    { r: [3, 5.6], a: 1, v: 1, par: 0.5 },
+    { r: [5.5, 8.5], a: 0.75, v: 1.4, par: 1 },
   ];
   const rnd = (a, b) => a + Math.random() * (b - a);
   const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
   const fill = (l) => {
-    // ok. 72 drobiny na wysokość okna komputera i ok. 32 w telefonie
-    const n = Math.round(clamp(W * H / 16000, 32, 72) * share * l.h / H), bits = l.bits;
+    // ok. 84 drobiny na wysokość okna komputera i ok. 36 w telefonie
+    const n = Math.round(clamp(W * H / 14000, 36, 84) * share * l.h / H), bits = l.bits;
     while (bits.length > n) bits.pop();
     while (bits.length < n) {
       const i = bits.length, plan = i % 10 === 0 ? 2 : i % 10 < 4 ? 1 : 0, P = PLAN[plan];
-      const ang = rnd(0, 6.283), sp = rnd(2, 5) * P.v;
+      const ang = rnd(0, 6.283), sp = rnd(3, 7) * P.v;
       bits.push({
         plan, x: Math.random(), y: Math.random(), p: rnd(0, 6.283), p2: rnd(0, 6.283), w: rnd(0.12, 0.3), w2: rnd(0.07, 0.19),
         // dryf w losową stronę z lekkim opadaniem (y rośnie w dół), w pikselach na sekundę; rozbłysk co 14-42 s (g)
@@ -135,8 +135,8 @@
         let X = ((x % W) + W) % W, Y = ((y % l.h) + l.h) % l.h;
         // zawirowania powietrza: przesunięcie zależne od miejsca, więc sąsiednie drobiny płyną razem jak w prądzie
         const f = PLAN[b.plan].v;
-        X += f * (34 * Math.sin(Y * 0.0042 + clock * 0.11) + 14 * Math.sin(Y * 0.011 + X * 0.002 - clock * 0.07));
-        Y += f * 20 * Math.cos(X * 0.0037 - clock * 0.09);
+        X += f * (34 * Math.sin(Y * 0.0042 + clock * 0.155) + 14 * Math.sin(Y * 0.011 + X * 0.002 - clock * 0.1));
+        Y += f * 20 * Math.cos(X * 0.0037 - clock * 0.125);
         // głębia: bliższe drobiny lekko przesuwają się za myszą
         X -= par.x * 22 * PLAN[b.plan].par;
         Y -= par.y * 14 * PLAN[b.plan].par;
@@ -165,10 +165,10 @@
           mid = [0.1, 0.18, 0.22][b.plan] + (1 - [0.1, 0.18, 0.22][b.plan]) * Math.max(0, free);
         }
         // przy samej krawędzi sekcji drobina gaśnie, żeby jasna sekcja obok jej nie ucinała
-        // światło: w spoczynku drobina świeci na ok. 35%, a co jakiś czas na kilka sekund rozbłyska do pełna
+        // światło: w spoczynku drobina świeci na ok. 50%, a co jakiś czas na kilka sekund rozbłyska do pełna
         const light = Math.pow(Math.max(0, Math.sin(clock * b.g + b.p)), 6);
         // w czasie wejścia lecący pył jest jaśniejszy i widać go także nad napisami, a gdy siada, wraca do zwykłego
-        c.globalAlpha = clamp(b.a * (0.35 + 0.65 * light + 0.9 * boost) * l.level * (mid + (1 - mid) * boost) * clamp(edge / (b.r + 8), 0, 1), 0, 1);
+        c.globalAlpha = clamp(b.a * (0.5 + 0.5 * light + 0.9 * boost) * l.level * (mid + (1 - mid) * boost) * clamp(edge / (b.r + 8), 0, 1), 0, 1);
         c.drawImage(KINDS[b.k], b.X - b.r, b.Y - y0 - b.r, b.r * 2, b.r * 2);
       }
       c.globalAlpha = 1;
