@@ -15,6 +15,55 @@
   'use strict';
 
   const fine = matchMedia('(hover: hover) and (pointer: fine)'), contrast = matchMedia('(forced-colors: active), (prefers-contrast: more)');
+
+  /* Kliknięcie: w tym miejscu rozchodzi się cienki złoty krąg (i drugi, słabszy), jak kropla na wodzie, a kilka drobinek złotego
+     pyłu lekko się rozsypuje i opada. Myszą przy wciśnięciu, palcem przy krótkim dotknięciu (przewijanie się nie liczy), więc
+     działa też w telefonie; dlatego wygląd jest tutaj, a nie w kursor.css, które telefon pomija. Bez blasku i świecenia.
+     Przy ograniczonym ruchu i wysokim kontraście efektu nie ma. */
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !contrast.matches) {
+    const st = document.createElement('style');
+    st.textContent = '.klik{position:fixed;inset:0;width:auto;height:auto;margin:0;padding:0;border:0;background:transparent;overflow:visible;pointer-events:none;z-index:61}'
+      + '.klik div{position:absolute;left:0;top:0}.klik i{position:absolute;left:0;top:0;border-radius:50%}'
+      + '.klik .fala{width:60px;height:60px;margin:-30px 0 0 -30px;border:1.5px solid rgb(190 150 84 / 95%);box-shadow:0 0 0 .5px rgb(30 19 11 / 15%);animation:klik-fala .75s cubic-bezier(.2,.7,.3,1) forwards}'
+      + '.klik .fala2{width:60px;height:60px;margin:-30px 0 0 -30px;border:1px solid rgb(190 150 84 / 75%);opacity:0;animation:klik-fala2 .95s .12s cubic-bezier(.2,.7,.3,1) forwards}'
+      + '.klik .drobina{width:5px;height:5px;margin:-2.5px 0 0 -2.5px;background:radial-gradient(circle,#FFE4A8 0 30%,rgb(218 176 102 / 55%) 55%,rgb(218 176 102 / 0%) 72%);animation:klik-drobina 1s cubic-bezier(.2,.6,.4,1) forwards}'
+      + '@keyframes klik-fala{from{transform:scale(.12);opacity:1}to{transform:scale(1);opacity:0}}'
+      + '@keyframes klik-fala2{from{transform:scale(.3);opacity:.6}to{transform:scale(1.35);opacity:0}}'
+      + '@keyframes klik-drobina{from{transform:translate(0,0);opacity:1}to{transform:translate(var(--x),var(--y)) scale(.5);opacity:0}}';
+    document.head.append(st);
+    const layer = document.createElement('div');
+    layer.className = 'klik';
+    layer.setAttribute('aria-hidden', 'true');
+    document.body.append(layer);
+    // najwyższa warstwa przeglądarki, jak koliber: krąg widać także nad oknem ze zdjęciami
+    const top = 'showPopover' in layer;
+    if (top) layer.popover = 'manual';
+    const klik = (x, y) => {
+      if (layer.childElementCount > 5) return;
+      if (top) { if (layer.matches(':popover-open')) layer.hidePopover(); layer.showPopover(); }
+      const g = document.createElement('div');
+      g.style.cssText = `left:${x}px;top:${y}px`;
+      let html = '<i class="fala"></i><i class="fala2"></i>';
+      for (let i = 0; i < 6; i++) {
+        const a = (i / 6) * 6.283 + Math.random() * 0.8, d = 14 + Math.random() * 16;
+        html += `<i class="drobina" style="--x:${(Math.cos(a) * d).toFixed(1)}px;--y:${(Math.sin(a) * d + 9).toFixed(1)}px;animation-delay:${(Math.random() * 0.08).toFixed(2)}s"></i>`;
+      }
+      g.innerHTML = html;
+      layer.append(g);
+      setTimeout(() => g.remove(), 1200);
+    };
+    let down = null;
+    addEventListener('pointerdown', (e) => {
+      if (e.pointerType === 'mouse') { if (e.button === 0) klik(e.clientX, e.clientY); return; }
+      down = { x: e.clientX, y: e.clientY, t: e.timeStamp };
+    }, { passive: true, capture: true });
+    addEventListener('pointerup', (e) => {
+      if (e.pointerType !== 'mouse' && down && Math.hypot(e.clientX - down.x, e.clientY - down.y) < 10 && e.timeStamp - down.t < 500) klik(e.clientX, e.clientY);
+      down = null;
+    }, { passive: true, capture: true });
+    addEventListener('pointercancel', () => { down = null; }, { passive: true, capture: true });
+  }
+
   if (!fine.matches || contrast.matches) return;
 
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
