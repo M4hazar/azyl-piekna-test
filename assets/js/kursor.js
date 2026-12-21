@@ -59,8 +59,9 @@
     face += (side - face) * (1 - Math.exp(-dt * 13));
     const lean = calm ? 0 : Math.max(-16, Math.min(16, -vy * 0.012)) - Math.min(9, Math.abs(vx) * 0.006);
     tilt += (lean - tilt) * ease;
-    // spokojne machanie: 1,6 uderzenia na sekundę, przy szybkim ruchu myszy najwyżej 3,4
-    const want = calm || idle > 2.6 ? 0 : 1.6 + Math.min(1.8, speed / 400);
+    // machanie: 2,6 uderzenia na sekundę, przy szybkim ruchu myszy najwyżej 4,4. Jedno uderzenie to 12 klatek, więc
+    // wolniej (poniżej ok. 30 klatek na sekundę) skrzydła wyglądają, jakby się zacinały, a szybciej jest nerwowo
+    const want = calm || idle > 2.6 ? 0 : 2.6 + Math.min(1.8, speed / 350);
     rate += (want - rate) * (1 - Math.exp(-dt * 4));
     let shot = 0;
     if (want > 0 || rate > 1.2) { phase = (phase + dt * rate) % 1; shot = 1 + Math.floor(phase * FRAMES); } else if (lastFrame > 1) {

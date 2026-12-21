@@ -119,7 +119,7 @@
 })();
 </script>
 <script src="assets/js/pyl.js?v=859528f0" defer></script>
-<script src="assets/js/kursor.js?v=a9bdd6b2" defer></script>
+<script src="assets/js/kursor.js?v=00aaf9b7" defer></script>
 <script src="assets/js/galeria.js?v=8704bdec" defer></script>
 <script type="application/ld+json">
 {
@@ -596,7 +596,7 @@ html:not(.js) .map-zoom{display:none}
 .site-footer{background:var(--night);color:var(--mute);border-top:1px solid rgb(178 138 77 / 18%);padding:22px max(20px,env(safe-area-inset-right,0px)) calc(22px + var(--notice,0px) + env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px));font-size:.8rem;text-align:center}
 .site-footer p{margin:0;line-height:1.8}
 .site-footer i{margin:0 .35em;color:var(--gold);font-style:normal}
-.site-footer a{color:var(--on-dark);text-decoration-color:rgb(210 174 106 / 50%);text-underline-offset:3px;transition:color .3s,text-decoration-color .3s}
+.site-footer a{color:var(--on-dark);white-space:nowrap;text-decoration-color:rgb(210 174 106 / 50%);text-underline-offset:3px;transition:color .3s,text-decoration-color .3s}
 @media (hover:hover){.site-footer a:hover{color:var(--gold-light);text-decoration-color:var(--gold-mid)}}
 .site-footer .credit{margin-top:6px;color:rgb(181 164 143 / 78%);font-family:var(--f-label);font-size:.72rem;letter-spacing:.22em;text-transform:uppercase}
 .site-footer .credit a{padding-bottom:3px;background:linear-gradient(currentcolor,currentcolor) 0 100%/0 1px no-repeat;color:var(--gold-mid);text-decoration:none;transition:background-size .45s ease,color .3s}
@@ -636,9 +636,11 @@ html.intro.wejscie .wejscie-ekran,.wejscie-ekran.znika{position:fixed;inset:0;z-
 @media (max-height:480px){html.intro.wejscie .wejscie-ekran,.wejscie-ekran.znika{flex-direction:row;align-items:flex-end;justify-content:center;gap:18px;padding-bottom:max(28svh - 50px,14px + env(safe-area-inset-bottom,0px))}}
 
 /* zdjęcie, które otwiera galerię: cały łuk jest przyciskiem, podpis w pigułce na dole zdjęcia */
-.foto-btn{position:absolute;inset:0;z-index:1;display:flex;align-items:flex-end;justify-content:center;width:100%;margin:0;padding:0 24px 30px;border:0;background:linear-gradient(0deg,rgb(30 19 11 / 46%),transparent 34%);cursor:pointer}
+.foto-btn{position:absolute;inset:0;z-index:1;display:flex;align-items:flex-end;justify-content:center;width:100%;margin:0;padding:0 14px 30px;container-type:inline-size;border:0;background:linear-gradient(0deg,rgb(30 19 11 / 46%),transparent 34%);cursor:pointer}
 .foto-btn span{padding:12px 22px 12px calc(22px + .16em);border:1px solid rgb(245 229 184 / 62%);border-radius:999px;background:rgb(30 19 11 / 74%);color:var(--gold-pale);font-family:var(--f-label);font-size:11.5px;letter-spacing:.16em;line-height:1.3;text-transform:uppercase;transition:background-color .45s var(--ease-out),border-color .45s var(--ease-out),color .45s}
 .foto-btn:focus-visible{outline:0}
+/* na wąskim zdjęciu (tablet w dwóch kolumnach, mały telefon) przycisk jest odrobinę mniejszy, żeby napis mieścił się w jednej linii */
+@container (max-width:290px){.foto-btn span{padding:11px 16px 11px calc(16px + .12em);font-size:11px;letter-spacing:.12em}}
 .foto-btn:focus-visible span{outline:2px solid var(--gold-light);outline-offset:3px;box-shadow:0 0 0 6px var(--night)}
 html:not(.galeria-ok) .foto-btn{display:none}
 @media (hover:hover){
@@ -787,9 +789,6 @@ html:not(.js) .voucher-hint{display:none}
   .about .split.rev,.dark .split.rev,.pillars .split.rev{grid-template-columns:minmax(0,1fr) minmax(0,38%)}
   .split.rev>.frame{order:2}
 }
-/* na zdjęciu zabiegu przycisk stoi w lewym dolnym rogu, żeby jak najmniej zasłaniał twarz klienta */
-#twarz .foto-btn{justify-content:flex-start;padding:0 0 20px 20px}
-#twarz .foto-btn span{padding:8px 14px 8px calc(14px + .1em);font-size:11px;letter-spacing:.1em}
 @media (max-width:480px){.write a{flex-basis:100%}}
 @media (max-width:359px){.hero .btn{padding-inline:16px}.brand{gap:12px}.brand::before,.brand::after{width:30px}}
 @media (max-width:380px){
@@ -1829,9 +1828,12 @@ html:not(.js) .voucher-hint{display:none}
       quiet.dataset.dzwiek = 'tak';
       quiet.textContent = 'Wejdź z dźwiękiem';
     }
-    // na ekranie wejścia przeglądarka przygotowuje nagranie (sam początek), a całość pobiera dopiero, gdy muzyka ma grać:
-    // kto wejdzie bez dźwięku, nie pobiera 3 MB
-    if (doc.classList.contains('wejscie') && !off && !saveData) addEventListener('load', () => { if (!ctx) music.preload = 'metadata'; }, { once: true });
+    // nagranie zaczyna się pobierać dopiero, gdy ktoś sięga po „Wejdź do Azylu” (najechanie myszą, dotknięcie, przejście klawiszem Tab).
+    // Muzyka po wejściu i tak narasta przez 1,8 s, więc chwila na pobranie początku jest niesłyszalna, a kto wejdzie bez dźwięku, nie pobiera nic
+    if (doc.classList.contains('wejscie') && !off && !saveData && enter) {
+      const warm = () => { if (!ctx && music.preload === 'none') music.preload = 'metadata'; };
+      for (const ev of ['pointerenter', 'pointerdown', 'focus']) enter.addEventListener(ev, warm, { once: true, passive: true });
+    }
     document.addEventListener('ap:wejscie', (e) => {
       if (armed) disarm();
       off = !e.detail;
