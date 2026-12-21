@@ -9,10 +9,12 @@
  * i przewijają się razem z nią, jak zdjęcie. Płótno leży pod treścią sekcji (warstwa .pyl). W wysokiej sekcji jest niższe od niej
  * i przesuwa się za oknem dopiero wtedy, gdy przestaje je zakrywać; drobiny zostają przy tym na swoich miejscach.
  *
- * Drobiny rozstępują się przed kursorem, kursor zostawia za sobą ślad pyłu, kliknięcie albo dotknięcie go wzbija,
- * a przy przyciskach pod kursorem pył unosi się wokół brzegu.
+ * Ma to być drobny złoty pył w spokojnym świetle, nie bąbelki: same małe punkty (bez dużych, rozmytych kół z obwódką),
+ * bez wspólnego kierunku (każda drobina dryfuje powoli w swoją stronę i lekko opada, nic nie płynie w górę jak w szampanie),
+ * a życie daje światło: co jakiś czas pojedyncza drobina na kilka sekund rozbłyska. Przed kursorem pył delikatnie się rozstępuje.
+ * Śladu za kursorem, wybuchów przy kliknięciu i iskier wokół przycisków nie ma: przy kolibrze-kursorze było za dużo ruchu.
  *
- * Oszczędnie: rysowane są tylko widoczne sekcje, w spoczynku ok. 30 klatek na sekundę, w ukrytej karcie i w czasie lotu kolibra
+ * Oszczędnie: rysowane są tylko widoczne sekcje, w spoczynku ok. 25 klatek na sekundę, w ukrytej karcie i w czasie lotu kolibra
  * nic, a na słabszym sprzęcie drobin ubywa. Przy ograniczonym ruchu pył stoi w miejscu.
  */
 (() => {
@@ -25,7 +27,7 @@
   // wysoki kontrast: czyste tło bez ozdób
   if (matchMedia('(forced-colors: active), (prefers-contrast: more)').matches) return;
 
-  /* --- drobiny jako gotowe obrazki: ostre i rozmyte --------------------------------------------------------------------- */
+  /* --- drobiny jako gotowe obrazki ------------------------------------------------------------------------------------ */
 
   const sprite = (rgb, stops) => {
     const s = document.createElement('canvas');
@@ -36,8 +38,10 @@
     x.fillRect(0, 0, 96, 96);
     return s;
   };
-  const SHARP = [[0, 1], [0.25, 0.55], [1, 0]], SOFT = [[0, 0.5], [0.72, 0.36], [0.86, 0.12], [1, 0]];
-  const KINDS = [sprite('245,229,184', SHARP), sprite('210,174,106', SHARP), sprite('210,174,106', SOFT), sprite('150,98,46', SOFT)];
+  // jeden kształt: jasny środek i krótka złota poświata, bez płaskiego środka z obwódką (to on robił z drobin bąbelki);
+  // kolory ciepło złote, bo kremowobiały środek wygląda jak gwiazdy
+  const GLINT = [[0, 1], [0.2, 0.75], [0.45, 0.22], [0.75, 0.04], [1, 0]];
+  const KINDS = [sprite('255,228,168', GLINT), sprite('218,176,102', GLINT)];
 
   const layers = hosts.map((host) => {
     const el = document.createElement('div'), canvas = document.createElement('canvas');
@@ -59,15 +63,19 @@
   const rnd = (a, b) => a + Math.random() * (b - a);
   const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
   const fill = (l) => {
-    const n = Math.round(Math.min(120, 34 + W * H / 15000) * share * l.h / H), bits = l.bits;
+    // ok. 54 drobiny na wysokość okna komputera i ok. 20 w telefonie: mało, bo każda ma być punktem światła, a nie tłumem
+    const n = Math.round(clamp(W * H / 24000, 20, 54) * share * l.h / H), bits = l.bits;
     while (bits.length > n) bits.pop();
     while (bits.length < n) {
-      const i = bits.length, far = i % 6 === 0 ? 2 : i % 3 === 0 ? 1 : 0;   // 2: duże, rozmyte; 1: średnie; 0: drobinki
+      const i = bits.length, far = i % 8 === 0 ? 1 : 0;   // 1: nieco większe, bliższe; 0: drobinki
+      const ang = rnd(0, 6.283), sp = rnd(1.2, 3.6) * (far ? 1.3 : 1);
       bits.push({
-        far, x: Math.random(), y: Math.random(), p: rnd(0, 6.283), w: rnd(0.2, 0.7), v: rnd(4, 15) + far * 3,
-        r: far === 2 ? rnd(22, 68) : far === 1 ? rnd(8.5, 20) : rnd(2.7, 7.1),
-        a: far === 2 ? 0.16 : far === 1 ? 0.34 : 0.95,
-        k: far === 2 ? (Math.random() > 0.5 ? 3 : 2) : Math.random() > 0.45 ? 0 : 1,
+        far, x: Math.random(), y: Math.random(), p: rnd(0, 6.283), p2: rnd(0, 6.283), w: rnd(0.12, 0.3), w2: rnd(0.07, 0.19),
+        // dryf w losową stronę z lekkim opadaniem (y rośnie w dół), w pikselach na sekundę; rozbłysk co 15-52 s (g)
+        dx: Math.cos(ang) * sp, dy: Math.sin(ang) * sp + 0.8, g: rnd(0.12, 0.4),
+        r: far ? rnd(5.5, 8) : rnd(2.6, 5.2),
+        a: far ? 0.55 : 0.95,
+        k: Math.random() > 0.5 ? 0 : 1,
         ox: 0, oy: 0, vx: 0, vy: 0,
       });
     }
@@ -98,12 +106,6 @@
     wake();
   };
 
-  /* --- pył wzbity przez kursor, kliknięcie i przyciski (we współrzędnych strony, żeby jechał razem z nią) ------------- */
-
-  const puffs = [];
-  const puff = (x, y, vx, vy, life, r) => { if (puffs.length < 110) puffs.push({ x, y, vx, vy, life, r, age: 0, k: Math.random() > 0.4 ? 0 : 1 }); };
-  const burst = (x, y) => { for (let i = 0; i < 14; i++) { const a = rnd(0, 6.283), s = rnd(24, 120); puff(x, y, Math.cos(a) * s, Math.sin(a) * s - 14, rnd(0.8, 1.7), rnd(2.2, 5)); } };
-
   /* --- rysowanie --------------------------------------------------------------------------------------------------------- */
 
   let clock = Math.random() * 60;
@@ -116,9 +118,11 @@
       c.clearRect(0, 0, W, l.tall);
       c.globalCompositeOperation = 'lighter';
       for (const b of l.bits) {
-        // miejsce w sekcji: drobina powoli się unosi, a po dojściu do górnej krawędzi zaczyna od dolnej
-        b.X = b.x * W + 0.018 * W * Math.sin(clock * b.w * 0.5 + b.p) + b.ox;
-        const y = b.y * l.h - clock * b.v;
+        // miejsce w sekcji: powolny dryf i nieregularne błądzenie z dwóch niezależnych fal (bez zygzaka jak u bąbelka);
+        // drobina, która wyjdzie za krawędź sekcji, wraca z przeciwnej strony
+        const x = b.x * W + clock * b.dx + 7 * Math.sin(clock * b.w + b.p) + 4 * Math.sin(clock * b.w2 + b.p2);
+        b.X = ((x % W) + W) % W + b.ox;
+        const y = b.y * l.h + clock * b.dy + 6 * Math.cos(clock * b.w * 0.8 + b.p2);
         b.Y = ((y % l.h) + l.h) % l.h + b.oy;
         if (b.Y + b.r < y0 || b.Y - b.r > y1) continue;
         // W hero środek jest przygaszony, żeby napisy zostały czytelne. W pozostałych sekcjach liczy się tekst: za kolumną treści
@@ -129,18 +133,13 @@
           // stopka jest niska: pył gaśnie w niej zaraz pod górną krawędzią, przed pierwszą linią tekstu
           const rim = l.foot ? 46 + 2.7 * b.Y : edge;
           const free = Math.max(clamp((side - 590) / 90, 0, 1), 0.85 - Math.min(0.85, Math.max(0, rim - 46) / 60));
-          mid = [0.1, 0.22, 0.6][b.far] + (1 - [0.1, 0.22, 0.6][b.far]) * Math.max(0, free);
+          mid = [0.1, 0.22][b.far] + (1 - [0.1, 0.22][b.far]) * Math.max(0, free);
         }
         // przy samej krawędzi sekcji drobina gaśnie, żeby jasna sekcja obok jej nie ucinała
-        c.globalAlpha = clamp(b.a * (0.55 + 0.45 * Math.sin(clock * b.w + b.p)) * l.level * mid * clamp(edge / (b.r + 8), 0, 1), 0, 1);
+        // światło: w spoczynku drobina świeci na ok. 35%, a co jakiś czas na kilka sekund rozbłyska do pełna
+        const light = Math.pow(Math.max(0, Math.sin(clock * b.g + b.p)), 6);
+        c.globalAlpha = clamp(b.a * (0.35 + 0.65 * light) * l.level * mid * clamp(edge / (b.r + 8), 0, 1), 0, 1);
         c.drawImage(KINDS[b.k], b.X - b.r, b.Y - y0 - b.r, b.r * 2, b.r * 2);
-      }
-      for (const p of puffs) {
-        const Y = p.y - l.top, q = p.age / p.life;
-        if (Y + p.r < y0 || Y - p.r > y1) continue;
-        c.globalAlpha = Math.min(1, p.age / 0.1) * Math.pow(1 - q, 1.4) * 0.9;
-        const r = p.r * (1 - 0.35 * q);
-        c.drawImage(KINDS[p.k], p.x - r, Y - y0 - r, r * 2, r * 2);
       }
       c.globalAlpha = 1;
     }
@@ -149,7 +148,7 @@
   /* --- ruch --------------------------------------------------------------------------------------------------------------- */
 
   const pointer = { x: 0, y: 0, vx: 0, vy: 0, at: -1e9 };
-  let hover = null, glow = 0, running = false, last = 0, lively = -1e9, slow = 0;
+  let running = false, last = 0, lively = -1e9, slow = 0;
 
   function step(dt, now) {
     clock += dt;
@@ -161,7 +160,7 @@
       for (const b of l.bits) {
         if (speed > 0.02) {
           const dx = b.X - pointer.x, dy = b.Y - py, d = Math.hypot(dx, dy);
-          if (d < 150) { const f = (1 - d / 150) ** 2 * speed * 900 * dt / (d + 1) / (1 + b.far); b.vx += dx * f; b.vy += dy * f; }
+          if (d < 150) { const f = (1 - d / 150) ** 2 * speed * 300 * dt / (d + 1) / (1 + b.far); b.vx += dx * f; b.vy += dy * f; }
         }
         if (b.ox || b.oy || b.vx || b.vy) {
           b.vx = (b.vx - b.ox * 1.5 * dt) * damp;
@@ -172,38 +171,19 @@
         }
       }
     }
-    if (hover) {
-      // pył unosi się z losowego miejsca na brzegu przycisku
-      for (glow += dt * 16; glow > 1; glow--) {
-        const b = hover.getBoundingClientRect(), side = Math.random() * (b.width + b.height), along = side < b.width, far = Math.random() > 0.5;
-        if (!b.width) break;
-        const x = along ? b.left + side : far ? b.right : b.left, y = scrollY + (along ? (far ? b.bottom : b.top) : b.top + side - b.width);
-        const out = rnd(10, 26) * (far ? 1 : -1);
-        puff(x, y, along ? rnd(-8, 8) : out, along ? out : rnd(-12, 4), rnd(0.9, 1.8), rnd(2, 4.4));
-      }
-    }
-    const drag = Math.exp(-2.3 * dt);
-    for (let i = puffs.length - 1; i >= 0; i--) {
-      const p = puffs[i];
-      p.age += dt;
-      if (p.age >= p.life) { puffs[i] = puffs[puffs.length - 1]; puffs.pop(); continue; }
-      p.vx *= drag;
-      p.vy = p.vy * drag - 7 * dt;
-      p.x += p.vx * dt;
-      p.y += p.vy * dt;
-    }
   }
 
   function frame(now) {
     if (!layers.some((l) => l.seen)) { running = false; return; }
     requestAnimationFrame(frame);
     // w czasie lotu i pod otwartym oknem ze zdjęciami pyłu i tak nie widać
-    if ((doc.classList.contains('intro') && !doc.classList.contains('wejscie')) || document.querySelector('.galeria[open]')) { puffs.length = 0; last = now; return; }
-    const busy = puffs.length > 0 || hover || now - lively < 400, gap = now - last;
-    if (gap < (busy ? 12 : 30)) return;
+    if ((doc.classList.contains('intro') && !doc.classList.contains('wejscie')) || document.querySelector('.galeria[open]')) { last = now; return; }
+    // płynnie, gdy pył rozstępuje się przed kursorem; w spoczynku ok. 25 klatek, bo nic nie jedzie szybciej niż kilka pikseli na sekundę
+    const busy = now - lively < 400, gap = now - last;
+    if (gap < (busy ? 12 : 40)) return;
     last = now;
     // kilkadziesiąt wolnych klatek z rzędu: sprzęt nie nadąża, więc mniej drobin i mniejsze płótno
-    slow = gap > (busy ? 34 : 60) && gap < 500 ? slow + 1 : Math.max(0, slow - 2);
+    slow = gap > (busy ? 34 : 75) && gap < 500 ? slow + 1 : Math.max(0, slow - 2);
     if (slow > 40 && share > 0.4) { slow = 0; share *= 0.65; maxDpr = 1; measure(); }
     step(Math.min(0.05, gap / 1000), now);
     paint();
@@ -231,31 +211,12 @@
   addEventListener('scroll', () => { if (layers.some((l) => l.seen && place(l))) paint(); }, { passive: true });
   if (calm) return;
 
-  let trail = 0, down = null;
+  // pył delikatnie rozstępuje się przed kursorem myszy, jak przed ruchem powietrza
   addEventListener('pointermove', (e) => {
     if (e.pointerType !== 'mouse') return;
     const now = performance.now(), dt = Math.max(8, now - pointer.at) / 1000, fresh = now - pointer.at > 200;
     const dx = fresh ? 0 : e.clientX - pointer.x, dy = fresh ? 0 : e.clientY - pointer.y;
     Object.assign(pointer, { x: e.clientX, y: e.clientY, vx: dx / dt, vy: dy / dt, at: now });
     lively = now;
-    trail += Math.hypot(dx, dy);
-    if (trail > 24) {
-      trail = 0;
-      puff(e.clientX + rnd(-5, 5) + 8, e.clientY + scrollY + rnd(-5, 5) + 12, pointer.vx * 0.05 + rnd(-14, 14), pointer.vy * 0.05 + rnd(-14, 14), rnd(0.7, 1.5), rnd(1.8, 4.2));
-    }
   }, { passive: true });
-
-  // krótkie kliknięcie albo dotknięcie wzbija pył; przewijanie palcem kończy się zdarzeniem pointercancel i się nie liczy
-  addEventListener('pointerdown', (e) => { down = { x: e.clientX, y: e.clientY }; }, { passive: true });
-  addEventListener('pointerup', (e) => {
-    if (down && Math.hypot(e.clientX - down.x, e.clientY - down.y) < 10) burst(e.clientX, e.clientY + scrollY);
-    down = null;
-  }, { passive: true });
-
-  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    document.querySelectorAll('main .btn,.wejscie-tak').forEach((btn) => {
-      btn.addEventListener('pointerenter', () => { hover = btn; glow = 0; });
-      btn.addEventListener('pointerleave', () => { hover = null; });
-    });
-  }
 })();
