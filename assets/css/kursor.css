@@ -15,8 +15,8 @@
   }
 }
 
-/* transform-origin to czubek dzioba, czyli miejsce kliknięcia */
-.kursor-koliber{position:fixed;left:0;top:0;z-index:60;width:72px;height:92px;margin:0;padding:0;border:0;background-color:transparent;pointer-events:none;opacity:0;background-repeat:no-repeat;background-size:auto 92px;transform-origin:8px 35px;filter:drop-shadow(0 3px 5px rgb(20 10 4 / 30%));will-change:transform;transition:opacity .12s ease}
+/* transform-origin to środek głowy ptaka, czyli miejsce kliknięcia */
+.kursor-koliber{position:fixed;left:0;top:0;z-index:60;width:72px;height:92px;margin:0;padding:0;border:0;background-color:transparent;pointer-events:none;opacity:0;background-repeat:no-repeat;background-size:auto 92px;transform-origin:18px 39px;filter:drop-shadow(0 3px 5px rgb(20 10 4 / 30%));will-change:transform;transition:opacity .12s ease}
 html.kursor-widac:not(.intro) .kursor-koliber{opacity:1}
 /* po dłuższym bezruchu przygasa: widać, gdzie jest, a tekst pod nim da się czytać */
 html.kursor-widac:not(.intro) .kursor-koliber.spi{opacity:.5;transition-duration:.9s}

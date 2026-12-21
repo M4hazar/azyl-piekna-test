@@ -1,5 +1,5 @@
 /*!
- * Azyl Piękna · strona w budowie
+ * Azyl Piękna
  * boot.js: klasy stanu ustawiane przed pierwszym malowaniem strony (ładowany synchronicznie w <head>)
  * Autor: Paweł Hejna, https://github.com/m4hazar
  */
@@ -9,8 +9,8 @@
   const doc = document.documentElement;
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-  // Przejścia między podstronami robi CSS (@view-transition w site.css). Przeglądarki bez tej funkcji dostają
-  // zamiennik: klasa .no-vt włącza w site.js płynne znikanie treści, a .page-in jej pojawianie się.
+  // Przejścia między podstronami robi CSS (@view-transition w stylach strony). Przeglądarki bez tej funkcji dostają
+  // zamiennik: klasa .no-vt włącza w skrypcie strony płynne znikanie treści, a .page-in jej pojawianie się.
   const viewTransitions = 'CSSViewTransitionRule' in window;
   if (!viewTransitions) doc.classList.add('no-vt');
 

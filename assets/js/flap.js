@@ -1,5 +1,5 @@
 /*!
- * Azyl Piękna · strona w budowie
+ * Azyl Piękna
  * flap.js: machanie skrzydłami ptaka z logo
  * Autor: Paweł Hejna, https://github.com/m4hazar
  */

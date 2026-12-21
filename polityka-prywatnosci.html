@@ -22,11 +22,11 @@
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-<link rel="preload" href="assets/fonts/CormorantGaramond-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/fonts.css?v=528f5ecc">
-<link rel="stylesheet" href="assets/css/kursor.css?v=46f66b25" media="(hover:hover)">
-<script src="assets/js/boot.js?v=98447bcc"></script>
-<script src="assets/js/kursor.js?v=3a46c9a9" defer></script>
+<link rel="preload" href="assets/fonts/CormorantGaramond-normal-latin-4.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/fonts.css?v=fef5a9e4">
+<link rel="stylesheet" href="assets/css/kursor.css?v=2b0eae82" media="(hover:hover)">
+<script src="assets/js/boot.js?v=ef24508a"></script>
+<script src="assets/js/kursor.js?v=a9bdd6b2" defer></script>
 <style>
 :root{
   --night:#1E130B;--night-2:#2A1A0F;--night-3:#3a2516;
@@ -68,17 +68,13 @@ li::marker{color:var(--gold)}
 @keyframes rule-in{from{transform:scaleX(0)}}
 
 /* pigułka „Strona główna” i przycisk „na górę”, jak na obecnej stronie */
-.back-link,.to-top{display:inline-flex;align-items:center;border:1px solid var(--line);color:var(--gold-light);text-decoration:none;transition:background-color .45s var(--ease-out),border-color .45s var(--ease-out),opacity .35s,visibility .35s,translate .35s}
-.back-link{gap:12px;min-height:44px;padding:12px 22px 12px 18px;border-radius:999px;font-family:var(--f-label);font-size:12px;letter-spacing:.2em;text-transform:uppercase}
-.back-link svg,.to-top svg{width:18px;height:18px;fill:none;stroke:currentcolor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s var(--ease-out)}
-.to-top{position:fixed;z-index:5;right:max(18px,env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));justify-content:center;width:46px;height:46px;border-radius:50%;background-color:rgb(30 19 11 / 55%);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:0;visibility:hidden;translate:0 10px}
-.to-top.show{opacity:1;visibility:visible;translate:none}
+.back-link{display:inline-flex;align-items:center;border:1px solid var(--line);color:var(--gold-light);text-decoration:none;transition:background-color .45s var(--ease-out),border-color .45s var(--ease-out),opacity .35s,visibility .35s,translate .35s}
+.back-link{gap:12px;min-height:44px;padding:12px 22px;border-radius:999px;font-family:var(--f-label);font-size:12px;letter-spacing:.2em;text-transform:uppercase}
+.doc-lang{float:right;padding:12px 4px;color:var(--gold-light);font-size:16px;text-underline-offset:4px;text-decoration-color:rgb(210 174 106 / 50%)}
 @media (hover:hover){
-  .back-link:hover,.to-top:hover{background-color:rgb(234 213 168 / 10%);border-color:var(--gold-light);color:var(--gold-light)}
-  .back-link:hover svg{transform:translateX(-4px)}
-  .to-top:hover svg{transform:translateY(-3px)}
+  .back-link:hover{background-color:rgb(234 213 168 / 10%);border-color:var(--gold-light);color:var(--gold-light)}
 }
-@media (hover:none){.back-link:active,.to-top:active{background-color:rgb(234 213 168 / 10%);border-color:var(--gold-light)}}
+@media (hover:none){.back-link:active{background-color:rgb(234 213 168 / 10%);border-color:var(--gold-light)}}
 
 /* stopka jak na stronie głównej */
 .site-footer{border-top:1px solid rgb(178 138 77 / 18%);padding:22px 20px calc(22px + env(safe-area-inset-bottom,0px));color:var(--mute);font-size:.8rem;text-align:center}
@@ -111,13 +107,14 @@ li::marker{color:var(--gold)}
   html,body{background:#fff!important;color:#2A1A0F!important}
   h1,h2,a,.muted,.site-footer{color:#2A1A0F!important}
   h1 em{background:none!important;color:#7A5A28!important;-webkit-text-fill-color:#7A5A28}
-  .back-link,.to-top,body::after{display:none!important}
+  .back-link,.doc-lang,body::after{display:none!important}
 }
 </style>
 </head>
 <body id="top">
 <main class="doc">
-  <a class="back-link" href="./"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Strona główna</a>
+  <a class="back-link" href="./">Strona główna</a>
+  <a class="doc-lang" href="en/privacy-policy.html" hreflang="en" lang="en">English version</a>
   <h1>Polityka prywatności <em>i cookies</em></h1>
   <div class="rule" aria-hidden="true"></div>
   <p class="muted">Obowiązuje od 6 grudnia 2026 r.</p>
@@ -133,13 +130,13 @@ li::marker{color:var(--gold)}
   <p>Strona nie ma formularzy i nie zbiera danych osobowych. Serwer, na którym działa strona, może automatycznie zapisywać standardowe dane techniczne (adres IP, datę i godzinę wizyty, adres otwartej podstrony, typ przeglądarki) w dziennikach serwera. Służą one wyłącznie zapewnieniu bezpieczeństwa i prawidłowego działania strony (art. 6 ust. 1 lit. f RODO) i są przechowywane przez okres określony przez dostawcę hostingu.</p>
 
   <h2>Mapa dojazdu</h2>
-  <p>Mapa w sekcji Kontakt pochodzi z serwisu OpenStreetMap, prowadzonego przez OpenStreetMap Foundation z siedzibą w Wielkiej Brytanii. Wczytuje się dopiero wtedy, gdy przewiniesz stronę w pobliże tej sekcji. Twoja przeglądarka pobiera wówczas fragmenty mapy bezpośrednio z serwerów OpenStreetMap, które otrzymują Twój adres IP i podstawowe dane techniczne, takie jak typ przeglądarki oraz data i godzina. Przeglądarka podaje im też adres naszej strony (samą domenę, bez podstron), bo wymagają tego zasady korzystania z map OpenStreetMap. Mapę pokazujemy, żeby łatwiej było do nas trafić, co jest naszym prawnie uzasadnionym interesem (art. 6 ust. 1 lit. f RODO). Dla Wielkiej Brytanii Komisja Europejska wydała decyzję stwierdzającą odpowiedni stopień ochrony danych osobowych (art. 45 RODO). Szczegóły znajdziesz w <a href="https://osmfoundation.org/wiki/Privacy_Policy" target="_blank" rel="noopener">polityce prywatności OpenStreetMap Foundation</a>.</p>
+  <p>Mapa w sekcji Kontakt pochodzi z serwisu OpenStreetMap, prowadzonego przez OpenStreetMap Foundation z siedzibą w Wielkiej Brytanii. Wczytuje się dopiero wtedy, gdy przewiniesz stronę w pobliże tej sekcji. Twoja przeglądarka pobiera wówczas fragmenty mapy bezpośrednio z serwerów OpenStreetMap, które otrzymują Twój adres IP i podstawowe dane techniczne, takie jak typ przeglądarki oraz data i godzina. Przeglądarka podaje im też adres naszej strony (samą domenę, bez podstron), bo wymagają tego zasady korzystania z map OpenStreetMap. Mapę pokazujemy, żeby łatwiej było do nas trafić, co jest naszym prawnie uzasadnionym interesem (art. 6 ust. 1 lit. f RODO). Dla Wielkiej Brytanii Komisja Europejska wydała decyzję stwierdzającą odpowiedni stopień ochrony danych osobowych (art. 45 RODO). Fragmenty mapy dostarcza w imieniu fundacji międzynarodowa sieć serwerów, więc dane mogą trafić także poza Wielką Brytanię i Europejski Obszar Gospodarczy. Szczegóły znajdziesz w <a href="https://osmfoundation.org/wiki/Privacy_Policy" target="_blank" rel="noopener">polityce prywatności OpenStreetMap Foundation</a>.</p>
 
   <h2>Wirtualny spacer</h2>
-  <p>W sekcji O mnie możesz uruchomić przykładowy wirtualny spacer 3D z serwisu Matterport (Matterport, Inc., USA). Wczytuje się on dopiero po kliknięciu przycisku „Zobacz przykład”, wcześniej strona nie łączy się z tym serwisem. Po kliknięciu Twoja przeglądarka pobiera spacer bezpośrednio z serwerów Matterport, które otrzymują Twój adres IP i podstawowe dane techniczne i mogą zapisywać własne pliki cookies. Matterport może przetwarzać te dane także poza Europejskim Obszarem Gospodarczym, na zasadach opisanych w <a href="https://matterport.com/privacy-policy" target="_blank" rel="noopener">polityce prywatności Matterport</a>.</p>
+  <p>W sekcji O mnie możesz uruchomić przykładowy wirtualny spacer 3D z serwisu Matterport (Matterport, LLC, USA). Wczytuje się on dopiero po kliknięciu przycisku „Zobacz przykład”, wcześniej strona nie łączy się z tym serwisem. Po kliknięciu Twoja przeglądarka pobiera spacer bezpośrednio z serwerów Matterport, które otrzymują Twój adres IP i podstawowe dane techniczne i mogą zapisywać własne pliki cookies. Matterport może przetwarzać te dane także poza Europejskim Obszarem Gospodarczym, na zasadach opisanych w <a href="https://matterport.com/privacy-policy" target="_blank" rel="noopener">polityce prywatności Matterport</a>.</p>
 
   <h2>Rezerwacje i kontakt</h2>
-  <p>Wizyty rezerwujesz w serwisie Booksy. Dane podane przy rezerwacji są przetwarzane w celu umówienia i przeprowadzenia wizyty (art. 6 ust. 1 lit. b RODO), a w zakresie działania samego serwisu zgodnie z polityką prywatności Booksy.</p>
+  <p>Wizyty rezerwujesz w serwisie Booksy. Dane podane przy rezerwacji są przetwarzane w celu umówienia i przeprowadzenia wizyty (art. 6 ust. 1 lit. b RODO), a w zakresie działania samego serwisu zgodnie z <a href="https://booksy.com/pl-pl/p/privacy" target="_blank" rel="noopener">polityką prywatności Booksy</a>.</p>
   <p>Możesz też zadzwonić, napisać e-mail albo wiadomość na WhatsAppie, Instagramie lub w Messengerze. Dane przekazane w ten sposób, na przykład imię, numer telefonu, nazwę profilu i treść wiadomości, wykorzystujemy tylko do odpowiedzi i umówienia wizyty (art. 6 ust. 1 lit. b i f RODO) i przechowujemy tak długo, jak jest to do tego potrzebne. Podanie danych jest dobrowolne, ale bez nich nie odpowiemy na wiadomość ani nie umówimy wizyty.</p>
 
   <h2>Odnośniki i media społecznościowe</h2>
@@ -154,19 +151,18 @@ li::marker{color:var(--gold)}
     <li>sprostowanie, usunięcie lub ograniczenie przetwarzania danych,</li>
     <li>wniesienie sprzeciwu wobec przetwarzania opartego na prawnie uzasadnionym interesie,</li>
     <li>przeniesienie danych podanych w celu umówienia i przeprowadzenia wizyty,</li>
-    <li>skarga do Prezesa Urzędu Ochrony Danych Osobowych (ul. Stawki 2, 00-193 Warszawa).</li>
+    <li>skarga do Prezesa Urzędu Ochrony Danych Osobowych (ul. Stanisława Moniuszki 1A, 00-014 Warszawa).</li>
   </ul>
 
   <h2>Opinie</h2>
-  <p>Ocena i liczba opinii na stronie głównej pochodzą z profilu salonu w serwisie Booksy. Zasady dodawania i weryfikowania opinii określa Booksy.</p>
+  <p>Ocena i liczba opinii na stronie głównej pochodzą z profilu salonu w serwisie Booksy. Zasady dodawania i weryfikowania opinii określa Booksy. Opinie są tam oznaczone jako pochodzące od potwierdzonych klientów.</p>
 </main>
 
 <footer class="site-footer">
-  <p>Azyl Piękna Julia Wróbel <i aria-hidden="true">·</i> NIP 9131641483 <i aria-hidden="true">·</i> ul. Grabowa 55B, 59-300 Lubin</p>
-  <p class="credit">© 2026 Azyl Piękna <i aria-hidden="true">·</i> Projekt i realizacja: <a href="https://github.com/m4hazar" target="_blank" rel="noopener">Paweł Hejna</a></p>
+  <p>Azyl Piękna Julia Wróbel&nbsp;<i aria-hidden="true">·</i> NIP 9131641483&nbsp;<i aria-hidden="true">·</i> ul. Grabowa 55B, 59-300 Lubin</p>
+  <p class="credit">© 2026 Azyl Piękna&nbsp;<i aria-hidden="true">·</i> Projekt i realizacja: <a href="https://github.com/m4hazar" target="_blank" rel="noopener">Paweł Hejna</a></p>
 </footer>
 
-<a class="to-top" href="#top" aria-label="Przewiń na górę"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 18.5V6M6.5 11.5 12 6l5.5 5.5"/></svg></a>
 
 <script>
 (() => {
@@ -181,12 +177,6 @@ li::marker{color:var(--gold)}
     const t = n.nodeValue.replace(/(^|[\s„(])([aiouwzAIOUWZ])\s+/g, '$1$2 ');
     if (t !== n.nodeValue) n.nodeValue = t;
   }
-
-  /* Strzałka „na górę”: pojawia się w rogu po przewinięciu o pół ekranu (jak na obecnej stronie). */
-  const toTop = document.querySelector('.to-top');
-  const update = () => toTop.classList.toggle('show', scrollY > innerHeight * 0.5);
-  addEventListener('scroll', update, { passive: true });
-  update();
 
   /* Przeglądarki bez View Transitions (klasa .no-vt z boot.js): treść płynnie znika przed przejściem na stronę główną. */
   if (doc.classList.contains('no-vt')) {

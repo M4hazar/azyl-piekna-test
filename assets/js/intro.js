@@ -1,5 +1,5 @@
 /*!
- * Azyl Piękna · strona w budowie
+ * Azyl Piękna
  * intro.js: animowane intro, czyli lot ptaka z logo
  * Autor: Paweł Hejna, https://github.com/m4hazar
  */
@@ -15,7 +15,7 @@
  *   - bez .intro (powrót z innej podstrony albo zabezpieczenie z boot.js): treść widać od razu, lot tylko na żądanie,
  *   - bez animacji (ograniczony ruch, brak GSAP lub flap.js): strona statyczna, bez przycisku powtórki.
  *
- * Po pokazaniu treści wysyła zdarzenie „intro:end” (site.js pokazuje wtedy informację o cookies).
+ * Po pokazaniu treści wysyła zdarzenie „intro:end” (skrypt strony pokazuje wtedy informację o cookies).
  * Wymaga: GSAP 3, flap.js i animowanego logo <svg class="logo-anim"> w .mark (src/partials/logo-anim.svg).
  */
 (() => {
@@ -241,7 +241,7 @@
     return a;
   }
 
-  /* Obrysy piór są malowane tłem strony (radial-gradient z site.css, przypięty do okna): gradient #bgp przeliczony
+  /* Obrysy piór są malowane tłem strony (radial-gradient z .hero::before, przypięty do okna): gradient #bgp przeliczony
      z ekranu do układu ptaka. Na tle obrys znika, a na złocie wygląda jak przerwa. */
   function paintOutlines(M) {
     const W = doc.clientWidth || innerWidth, H = doc.clientHeight || innerHeight;
@@ -362,7 +362,12 @@
       onStart: () => doc.classList.remove('intro')
     });
     gsap.fromTo('.divider', { scaleX: 0 }, { scaleX: 1, duration: 1.4, ease: 'expo.inOut', delay: 0.15 });
-    if (first) setTimeout(announceEnd, 1400);
+    if (first) setTimeout(() => {
+      announceEnd();
+      // przycisk wejścia zniknął razem z fokusem: klawiatura i czytnik ekranu zaczynają od nagłówka strony
+      const title = document.querySelector('h1');
+      if (document.activeElement === document.body && title) { title.tabIndex = -1; title.focus({ preventScroll: true }); }
+    }, 1400);
     revealed = true;
   }
 
@@ -484,6 +489,12 @@
   }
 
   // powtórka lotu; w trakcie lotu przycisk nic nie robi
+  if (replayButton) {
+    replayButton.setAttribute('role', 'button');
+    replayButton.setAttribute('aria-label', replayButton.title);
+    replayButton.tabIndex = 0;
+    replayButton.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); replayButton.click(); } });
+  }
   replayButton?.addEventListener('click', () => {
     if (!active) play(false);
   });

@@ -18,6 +18,7 @@
     document.querySelectorAll('.foto-btn').forEach((b) => b.remove());
     return;
   }
+  document.documentElement.classList.add('galeria-ok');      // dopiero teraz widać przyciski na zdjęciach
   const doc = document.documentElement, calm = matchMedia('(prefers-reduced-motion: reduce)');
   const title = dialog.querySelector('.galeria-tytul');
   const prev = dialog.querySelector('.galeria-prev'), next = dialog.querySelector('.galeria-next'), count = dialog.querySelector('.galeria-licznik');
@@ -25,7 +26,8 @@
 
   const update = () => {
     at = Math.min(total - 1, Math.max(0, Math.round(track.scrollLeft / (track.clientWidth || 1))));
-    count.textContent = `${at + 1} / ${total}`;
+    const label = `${at + 1} / ${total}`;
+    if (count.textContent !== label) count.textContent = label;      // czytnik ekranu czyta tylko prawdziwą zmianę
     // na końcu listy fokus przechodzi na drugi przycisk, bo wyłączony by go zgubił
     const held = document.activeElement;
     prev.disabled = at === 0;

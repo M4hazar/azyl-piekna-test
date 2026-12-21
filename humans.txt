@@ -4,8 +4,7 @@ GitHub: https://github.com/m4hazar
 Lokalizacja: Lubin, Polska
 
 /* SITE */
-Ostatnia aktualizacja: 2026-12-06
-Język: polski
+Język: polski, angielski
 Standardy: HTML5, CSS3, JavaScript, SVG
 Biblioteki: GSAP
 Kroje pisma: Cormorant Garamond, Tenor Sans, Source Sans 3 (hostowane lokalnie)

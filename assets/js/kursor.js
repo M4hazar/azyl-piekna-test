@@ -5,7 +5,7 @@
  */
 
 /*
- * Kursorem jest sam koliber: miejsce kliknięcia wskazuje czubek dzioba, zawsze dokładnie tam, gdzie mysz, a zwykły kursor jest
+ * Kursorem jest sam koliber: miejsce kliknięcia to środek głowy ptaka, zawsze dokładnie tam, gdzie mysz, a zwykły kursor jest
  * schowany (kursor.css). Ptak macha szybciej, gdy mysz się rusza, i odwraca się w stronę lotu. Nad linkami i przyciskami maleje,
  * a po chwili bezruchu przysiada mały w pozie z logo i przygasa, żeby nie zasłaniać tekstu.
  * Tylko dla myszy. Na ekranie wejścia jest złota strzałka (kursor.css), a nad ramką innej strony, nad paskiem przewijania, bez tego
@@ -19,7 +19,7 @@
 
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const doc = document.documentElement;
-  const FRAMES = 12, CW = 72, AX = 8, AY = 35;      // klatki kolibra i czubek dzioba w klatce (z ciemną otoczką; tools/kursor.html)
+  const FRAMES = 12, CW = 72, AX = 18, AY = 39;     // klatki kolibra i środek głowy (oko) w klatce: tu jest miejsce kliknięcia (tools/kursor.html)
   const bird = document.createElement('div');
   bird.className = 'kursor-koliber';
   bird.setAttribute('aria-hidden', 'true');
@@ -34,7 +34,7 @@
   sheet.decode().then(() => { bird.style.backgroundImage = `url("${sheet.src}")`; ready = true; }, () => {});
 
   const SMALL = 0.62;                                        // ptak nad linkiem i w spoczynku
-  // x, y: mysz i czubek dzioba; bx, by: wygładzony ślad myszy, z niego liczy się kierunek, przechył i tempo skrzydeł
+  // x, y: mysz i środek głowy; bx, by: wygładzony ślad myszy, z niego liczy się kierunek, przechył i tempo skrzydeł
   let x = 0, y = 0, bx = 0, by = 0, vx = 0, vy = 0, tilt = 0, size = 1, side = 1, face = 1, phase = 0, rate = 0;
   let seen = false, link = false, press = false, moved = -1e9, last = 0, running = false, lastFrame = -1;
 
@@ -59,7 +59,8 @@
     face += (side - face) * (1 - Math.exp(-dt * 13));
     const lean = calm ? 0 : Math.max(-16, Math.min(16, -vy * 0.012)) - Math.min(9, Math.abs(vx) * 0.006);
     tilt += (lean - tilt) * ease;
-    const want = calm || idle > 2.6 ? 0 : 3.4 + Math.min(5.6, speed / 130);
+    // spokojne machanie: 1,6 uderzenia na sekundę, przy szybkim ruchu myszy najwyżej 3,4
+    const want = calm || idle > 2.6 ? 0 : 1.6 + Math.min(1.8, speed / 400);
     rate += (want - rate) * (1 - Math.exp(-dt * 4));
     let shot = 0;
     if (want > 0 || rate > 1.2) { phase = (phase + dt * rate) % 1; shot = 1 + Math.floor(phase * FRAMES); } else if (lastFrame > 1) {
@@ -74,7 +75,7 @@
     const goal = (link || idle > 1.6 ? SMALL : 1) * (press ? 0.88 : 1);
     size += (goal - size) * (calm ? 1 : 1 - Math.exp(-dt * 11));
     const f = Math.abs(face) < 0.12 ? 0.12 * Math.sign(side) : face;
-    // obrót i skala są liczone od czubka dzioba (transform-origin), więc on nie rusza się z miejsca
+    // obrót i skala są liczone od środka głowy (transform-origin), więc miejsce kliknięcia nie rusza się z miejsca
     bird.style.transform = `translate3d(${x - AX}px,${y - AY}px,0) scale(${(f * size).toFixed(3)},${size.toFixed(3)}) rotate(${tilt.toFixed(1)}deg)`;
     const still = Math.abs(x - bx) + Math.abs(y - by) < 0.2 && lastFrame === 0 && Math.abs(side - face) < 0.01 && Math.abs(tilt) < 0.1 && Math.abs(goal - size) < 0.005 && idle > 3.4;
     if (seen && !still) requestAnimationFrame(frame); else running = false;
