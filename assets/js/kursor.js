@@ -16,49 +16,44 @@
 
   const fine = matchMedia('(hover: hover) and (pointer: fine)'), contrast = matchMedia('(forced-colors: active), (prefers-contrast: more)');
 
-  /* Kliknięcie: w tym miejscu rozchodzi się cienki złoty krąg (i drugi, słabszy), jak kropla na wodzie, a kilka drobinek złotego
-     pyłu lekko się rozsypuje i opada. Myszą przy wciśnięciu, palcem przy krótkim dotknięciu (przewijanie się nie liczy), więc
-     działa też w telefonie; dlatego wygląd jest tutaj, a nie w kursor.css, które telefon pomija. Bez blasku i świecenia.
-     Przy ograniczonym ruchu i wysokim kontraście efektu nie ma. */
+  /* Złote drobinki: delikatny pyłek za kolibrem (mysz) i mała garść pyłu po kliknięciu w puste miejsce (myszą albo krótkim
+     dotknięciem; przewijanie się nie liczy). Kliknięcie w przycisk, link, pole, zdjęcie czy mapę nie robi nic, żeby nie przeszkadzać.
+     Same drobinki, bez kręgów i świecenia. Przy ograniczonym ruchu i wysokim kontraście ich nie ma. Wygląd jest tutaj, a nie
+     w kursor.css, bo telefon kursor.css pomija. */
+  let pylek = null;
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !contrast.matches) {
     const st = document.createElement('style');
-    st.textContent = '.klik{position:fixed;inset:0;width:auto;height:auto;margin:0;padding:0;border:0;background:transparent;overflow:visible;pointer-events:none;z-index:61}'
-      + '.klik div{position:absolute;left:0;top:0}.klik i{position:absolute;left:0;top:0;border-radius:50%}'
-      + '.klik .fala{width:60px;height:60px;margin:-30px 0 0 -30px;border:1.5px solid rgb(190 150 84 / 95%);box-shadow:0 0 0 .5px rgb(30 19 11 / 15%);animation:klik-fala .75s cubic-bezier(.2,.7,.3,1) forwards}'
-      + '.klik .fala2{width:60px;height:60px;margin:-30px 0 0 -30px;border:1px solid rgb(190 150 84 / 75%);opacity:0;animation:klik-fala2 .95s .12s cubic-bezier(.2,.7,.3,1) forwards}'
-      + '.klik .drobina{width:5px;height:5px;margin:-2.5px 0 0 -2.5px;background:radial-gradient(circle,#FFE4A8 0 30%,rgb(218 176 102 / 55%) 55%,rgb(218 176 102 / 0%) 72%);animation:klik-drobina 1s cubic-bezier(.2,.6,.4,1) forwards}'
-      + '@keyframes klik-fala{from{transform:scale(.12);opacity:1}to{transform:scale(1);opacity:0}}'
-      + '@keyframes klik-fala2{from{transform:scale(.3);opacity:.6}to{transform:scale(1.35);opacity:0}}'
-      + '@keyframes klik-drobina{from{transform:translate(0,0);opacity:1}to{transform:translate(var(--x),var(--y)) scale(.5);opacity:0}}';
+    st.textContent = '.kursor-pyl{position:fixed;left:0;top:0;z-index:59;width:var(--s);height:var(--s);margin:calc(var(--s) / -2) 0 0 calc(var(--s) / -2);border-radius:50%;pointer-events:none;'
+      + 'background:radial-gradient(circle,#F2CF86 0 30%,rgb(190 150 84 / 65%) 55%,rgb(190 150 84 / 0%) 72%);opacity:0;animation:kursor-pyl var(--t) var(--d) cubic-bezier(.3,.6,.5,1) forwards}'
+      + '@keyframes kursor-pyl{from{opacity:.95;transform:translate(var(--x0),var(--y0))}to{opacity:0;transform:translate(var(--x1),var(--y1)) scale(.45)}}';
     document.head.append(st);
-    const layer = document.createElement('div');
-    layer.className = 'klik';
-    layer.setAttribute('aria-hidden', 'true');
-    document.body.append(layer);
-    // najwyższa warstwa przeglądarki, jak koliber: krąg widać także nad oknem ze zdjęciami
-    const top = 'showPopover' in layer;
-    if (top) layer.popover = 'manual';
-    const klik = (x, y) => {
-      if (layer.childElementCount > 5) return;
-      if (top) { if (layer.matches(':popover-open')) layer.hidePopover(); layer.showPopover(); }
-      const g = document.createElement('div');
-      g.style.cssText = `left:${x}px;top:${y}px`;
-      let html = '<i class="fala"></i><i class="fala2"></i>';
-      for (let i = 0; i < 6; i++) {
-        const a = (i / 6) * 6.283 + Math.random() * 0.8, d = 14 + Math.random() * 16;
-        html += `<i class="drobina" style="--x:${(Math.cos(a) * d).toFixed(1)}px;--y:${(Math.sin(a) * d + 9).toFixed(1)}px;animation-delay:${(Math.random() * 0.08).toFixed(2)}s"></i>`;
+    let zywych = 0;
+    // jedna drobinka: skąd, dokąd opada, wielkość, czas i opóźnienie (s)
+    pylek = (x0, y0, x1, y1, s, t, d) => {
+      if (zywych > 24) return;
+      const i = document.createElement('i');
+      i.className = 'kursor-pyl';
+      i.setAttribute('aria-hidden', 'true');
+      i.style.cssText = `--x0:${x0.toFixed(1)}px;--y0:${y0.toFixed(1)}px;--x1:${x1.toFixed(1)}px;--y1:${y1.toFixed(1)}px;--s:${s.toFixed(1)}px;--t:${t.toFixed(2)}s;--d:${d.toFixed(2)}s`;
+      document.body.append(i);
+      zywych++;
+      setTimeout(() => { i.remove(); zywych--; }, (t + d) * 1000 + 120);
+    };
+    const NIE = 'a[href],button,input,select,textarea,label,summary,[role=button],[tabindex]:not([tabindex="-1"]),iframe,img,video,.mark,.foto-btn,.map,.tour,.galeria[open]';
+    const garsc = (x, y, cel) => {
+      if (cel && cel.closest && cel.closest(NIE)) return;
+      for (let k = 0; k < 7; k++) {
+        const a = Math.random() * 6.283, r = 8 + Math.random() * 18;
+        pylek(x, y, x + Math.cos(a) * r, y + Math.sin(a) * r * 0.7 + 10 + Math.random() * 10, 3 + Math.random() * 3, 0.9 + Math.random() * 0.4, Math.random() * 0.08);
       }
-      g.innerHTML = html;
-      layer.append(g);
-      setTimeout(() => g.remove(), 1200);
     };
     let down = null;
     addEventListener('pointerdown', (e) => {
-      if (e.pointerType === 'mouse') { if (e.button === 0) klik(e.clientX, e.clientY); return; }
+      if (e.pointerType === 'mouse') { if (e.button === 0) garsc(e.clientX, e.clientY, e.target); return; }
       down = { x: e.clientX, y: e.clientY, t: e.timeStamp };
     }, { passive: true, capture: true });
     addEventListener('pointerup', (e) => {
-      if (e.pointerType !== 'mouse' && down && Math.hypot(e.clientX - down.x, e.clientY - down.y) < 10 && e.timeStamp - down.t < 500) klik(e.clientX, e.clientY);
+      if (e.pointerType !== 'mouse' && down && Math.hypot(e.clientX - down.x, e.clientY - down.y) < 10 && e.timeStamp - down.t < 500) garsc(e.clientX, e.clientY, e.target);
       down = null;
     }, { passive: true, capture: true });
     addEventListener('pointercancel', () => { down = null; }, { passive: true, capture: true });
@@ -86,6 +81,7 @@
   // x, y: mysz i środek głowy; bx, by: wygładzony ślad myszy, z niego liczy się kierunek, przechył i tempo skrzydeł
   let x = 0, y = 0, bx = 0, by = 0, vx = 0, vy = 0, tilt = 0, size = 1, side = 1, face = 1, phase = 0, rate = 0;
   let seen = false, link = false, press = false, moved = -1e9, last = 0, running = false, lastFrame = -1;
+  let trail = 0, tx = 0, ty = 0;
 
   const LINK = 'a[href],button:not(:disabled),summary,.mark.replay';
   const state = () => { doc.classList.toggle('kursor-widac', seen); };
@@ -140,8 +136,19 @@
     x = e.clientX;
     y = e.clientY;
     moved = performance.now();
-    if (!seen) { seen = true; bx = x; by = y; vx = vy = 0; state(); }
+    if (!seen) { seen = true; bx = x; by = y; vx = vy = 0; tx = x; ty = y; state(); }
     if (press && !e.buttons) press = false;
+    // pyłek: co ok. 44 px ruchu jedna drobinka spada spod ogona kolibra (ogon jest po przeciwnej stronie niż dziób)
+    if (pylek && !doc.classList.contains('intro')) {
+      trail += Math.hypot(x - tx, y - ty);
+      tx = x;
+      ty = y;
+      if (trail > 44) {
+        trail = 0;
+        const sx = x + side * 10 + Math.random() * 6 - 3, sy = y + 16 + Math.random() * 4;
+        pylek(sx, sy, sx + Math.random() * 10 - 5, sy + 14 + Math.random() * 12, 2.5 + Math.random() * 2.5, 1 + Math.random() * 0.4, 0);
+      }
+    }
     wake();
   }, { passive: true });
   addEventListener('pointerdown', (e) => { if (e.pointerType === 'touch') return; press = true; if (seen) wake(); }, { passive: true });

@@ -119,7 +119,7 @@
 })();
 </script>
 <script src="../assets/js/pyl.js?v=a90f576e" defer></script>
-<script src="../assets/js/kursor.js?v=c33aaa7a" defer></script>
+<script src="../assets/js/kursor.js?v=67d6236a" defer></script>
 <script src="../assets/js/galeria.js?v=8704bdec" defer></script>
 <script type="application/ld+json">
 {
@@ -329,6 +329,18 @@ html.intro .mbar{visibility:hidden}
 .pyl{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;transition:opacity .6s ease}
 .pyl canvas{position:absolute;left:0;top:0;display:block;width:100%}
 html.intro:not(.wejscie) .pyl{opacity:0;transition-duration:.5s}
+/* Miękkie przejścia między sekcjami: tam, gdzie ciemna sekcja styka się z jasną, kremowy kolor sąsiada wchodzi w jej krawędź
+   i przez ciepłe, piaskowe odcienie przechodzi w czekoladę, bez twardej linii. --szew to kolor jasnego sąsiada przy styku.
+   Pył w ciemnych sekcjach leży pod przejściem (z-index -2), w powitalnej nad jej tłem (tam tło to .hero::before). */
+.dark>.pyl,.site-footer>.pyl{z-index:-2}
+.hero::after,#head-spa::before,#rytualy::after,#voucher::before,#voucher::after,#kontakt::before{content:"";position:absolute;left:0;right:0;z-index:-1;height:clamp(56px,8vw,112px);pointer-events:none}
+#head-spa::before,#voucher::before,#kontakt::before{top:0;background:linear-gradient(180deg,rgb(var(--szew)) 0%,rgb(var(--szew) / 72%) 20%,rgb(206 168 112 / 40%) 48%,rgb(178 132 70 / 14%) 76%,rgb(178 138 77 / 0%) 100%)}
+.hero::after,#rytualy::after,#voucher::after{bottom:0;background:linear-gradient(0deg,rgb(var(--szew)) 0%,rgb(var(--szew) / 72%) 20%,rgb(206 168 112 / 40%) 48%,rgb(178 132 70 / 14%) 76%,rgb(178 138 77 / 0%) 100%)}
+.hero::after{--szew:246 238 226;height:clamp(36px,4vw,52px)}
+#head-spa::before,#kontakt::before{--szew:243 233 219}
+#rytualy::after{--szew:244 235 221}
+#voucher::before{--szew:239 229 213}
+#voucher::after{--szew:246 238 226}
 .hero-inner{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center}
 .sparks{position:fixed;inset:0;z-index:1;width:100%;height:100%;pointer-events:none}
 /* sygnet stoi na osi strony środkiem kółka, nie całego rysunku: koliber wystaje w prawo,
