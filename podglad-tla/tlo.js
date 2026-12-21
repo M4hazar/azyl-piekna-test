@@ -1,12 +1,12 @@
 /*!
  * Podgląd teł, tylko na linku testowym (dokłada go tools/build_test_site.py, paczka na azylpieknajw.pl go nie ma).
- * Adres z dopiskiem ?tlo=kreska, ogrod, zylki albo brak pokazuje stronę z innym tłem w ciemnych sekcjach
+ * Adres z dopiskiem ?tlo=kino, kreska, ogrod, zylki albo brak pokazuje stronę z innym tłem w ciemnych sekcjach
  * zamiast obecnego złotego pyłu. Bez dopisku strona wygląda jak zwykle.
  */
 (() => {
   'use strict';
   const id = new URLSearchParams(location.search).get('tlo');
-  const PLIK = { kreska: 'botanika', ogrod: 'botanika', zylki: 'zylki' };
+  const PLIK = { kreska: 'botanika', ogrod: 'botanika', zylki: 'zylki', kino: 'kino' };
   if (!PLIK[id] && id !== 'brak') return;
   const st = document.createElement('style');
   st.textContent = 'html.tlo-podglad .pyl{display:none!important}'
