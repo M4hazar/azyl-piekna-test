@@ -118,7 +118,7 @@
   setTimeout(() => { if (!doc.classList.contains('animated')) doc.classList.remove('intro', 'wejscie'); }, 4000);
 })();
 </script>
-<script src="../assets/js/pyl.js?v=42bb156d" defer></script>
+<script src="../assets/js/pyl.js?v=a90f576e" defer></script>
 <script src="../assets/js/kursor.js?v=00aaf9b7" defer></script>
 <script src="../assets/js/galeria.js?v=8704bdec" defer></script>
 <script type="application/ld+json">
@@ -326,7 +326,7 @@ html.intro .mbar{visibility:hidden}
 /* złoty pył (pyl.js): warstwa pod treścią ciemnych sekcji, przewija się razem z nimi. Wysokość i miejsce płótna ustawia skrypt.
    Na ekranie wejścia pył już jest, a w czasie lotu kolibra go nie ma */
 .about,.dark,.pillars,.faq,.site-footer{position:relative;isolation:isolate}
-.pyl{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;transition:opacity 1.8s ease}
+.pyl{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;transition:opacity .6s ease}
 .pyl canvas{position:absolute;left:0;top:0;display:block;width:100%}
 html.intro:not(.wejscie) .pyl{opacity:0;transition-duration:.5s}
 .hero-inner{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center}
