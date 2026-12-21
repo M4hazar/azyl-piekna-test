@@ -1,12 +1,13 @@
 /*!
  * Podgląd teł, tylko na linku testowym (dokłada go tools/build_test_site.py, paczka na azylpieknajw.pl go nie ma).
- * Adres z dopiskiem ?tlo=wstega, brokat, strumienie, koliber albo brak pokazuje stronę z innym tłem w ciemnych sekcjach
+ * Adres z dopiskiem ?tlo=kreska, ogrod, zylki albo brak pokazuje stronę z innym tłem w ciemnych sekcjach
  * zamiast obecnego złotego pyłu. Bez dopisku strona wygląda jak zwykle.
  */
 (() => {
   'use strict';
   const id = new URLSearchParams(location.search).get('tlo');
-  if (!['wstega', 'brokat', 'strumienie', 'koliber', 'brak'].includes(id)) return;
+  const PLIK = { kreska: 'botanika', ogrod: 'botanika', zylki: 'zylki' };
+  if (!PLIK[id] && id !== 'brak') return;
   const st = document.createElement('style');
   st.textContent = 'html.tlo-podglad .pyl{display:none!important}'
     + '.tlo-warstwa{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;transition:opacity 1.2s ease}'
@@ -17,7 +18,7 @@
   if (id === 'brak') return;
   const base = document.currentScript.src;
   const load = (name) => new Promise((ok, no) => { const s = document.createElement('script'); s.src = new URL(`warianty/${name}.js`, base).href; s.onload = ok; s.onerror = no; document.head.append(s); });
-  load('wspolne').then(() => load(id)).then(() => {
+  load('wspolne').then(() => load(PLIK[id])).then(() => {
     const w = (window.TLA || []).find((x) => x.id === id);
     if (!w) return;
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
