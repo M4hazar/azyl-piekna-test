@@ -118,7 +118,6 @@
   setTimeout(() => { if (!doc.classList.contains('animated')) doc.classList.remove('intro', 'wejscie'); }, 4000);
 })();
 </script>
-<script src="assets/js/pyl.js?v=ebd0cf51" defer></script>
 <script src="assets/js/kursor.js?v=67d6236a" defer></script>
 <script src="assets/js/galeria.js?v=8704bdec" defer></script>
 <script type="application/ld+json">
@@ -254,7 +253,7 @@ html.intro .mbar{visibility:hidden}
   .top .wrap{display:grid;grid-template-columns:1fr auto 1fr;width:min(1300px,100% - 2 * max(24px,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px)))}
   .top-right{display:contents}
   .top-brand{justify-self:start}
-  .top-actions{justify-self:end}
+  .top-actions{grid-column:3;justify-self:end}
 }
 .top-actions{display:flex;align-items:center;gap:14px}
 /* przełącznik języka: mały suwak PL / EN. Szampański suwak stoi na bieżącym języku (.is-en na stronie angielskiej),
@@ -323,12 +322,7 @@ html.intro .mbar{visibility:hidden}
 /* tło i iskry przypięte do okna przez position:fixed (iOS ignoruje background-attachment:fixed), przycięte do hero przez clip-path;
    kolejność jak na obecnej stronie: tło (::before), iskry (1), treść (2). intro.js liczy obrysy piór z tego samego gradientu */
 .hero::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(120% 80% at 50% 28%,var(--night-3) 0%,var(--night-2) 38%,var(--night) 75%);pointer-events:none}
-/* złoty pył (pyl.js): warstwa pod treścią ciemnych sekcji, przewija się razem z nimi. Wysokość i miejsce płótna ustawia skrypt.
-   Na ekranie wejścia pył już jest, a w czasie lotu kolibra go nie ma */
 .about,.dark,.pillars,.faq,.site-footer{position:relative;isolation:isolate}
-.pyl{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;transition:opacity .6s ease}
-.pyl canvas{position:absolute;left:0;top:0;display:block;width:100%}
-html.intro:not(.wejscie) .pyl{opacity:0;transition-duration:.5s}
 .hero-inner{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center}
 .sparks{position:fixed;inset:0;z-index:1;width:100%;height:100%;pointer-events:none}
 /* sygnet stoi na osi strony środkiem kółka, nie całego rysunku: koliber wystaje w prawo,
@@ -359,6 +353,9 @@ html.intro:not(.wejscie) .pyl{opacity:0;transition-duration:.5s}
 .hero .lead{max-width:36rem;margin:16px auto 0;font-size:clamp(1rem,1.6vw,1.12rem);line-height:1.7;color:var(--on-dark)}
 .cta{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:clamp(22px,3.6vh,34px)}
 .rating{display:inline-flex;align-items:center;gap:10px;margin-top:22px;color:var(--mute);font-size:15px;text-decoration:none;border-bottom:1px solid transparent;transition:border-color .3s,color .3s}
+/* na wąskim telefonie dłuższy napis schodzi w całości pod gwiazdki */
+.rating{flex-wrap:wrap;justify-content:center;row-gap:2px}
+.rating .stars+span{white-space:nowrap}
 .rating b{font-family:var(--f-display);font-weight:500;font-size:22px;color:var(--gold-pale)}
 @media (hover:hover){.rating:hover{color:var(--gold-light);border-color:var(--line)}}
 .stars{width:74px;height:14px;fill:url(#star-gold);stroke:url(#star-gold);stroke-width:.6;stroke-linejoin:round;flex:none}
@@ -853,7 +850,7 @@ html:not(.js) .voucher-hint{display:none}
   html,body,.hero,.dark,.about,.pillars,.faq,.site-footer{background:#fff!important;color:#2A1A0F!important}
   .js .rise,.intro .reveal{opacity:1!important;translate:none!important;transform:none!important}
   .js :is(h2.rise,.rise>h2),.js :is(.offer,.steps,.rows,.faq-list).rise>*{opacity:1!important;clip-path:none!important;translate:none!important}
-  .top,.mbar,.sparks,.pyl,.wejscie-ekran,.foto-btn,.galeria,.social,.skip,.cookie-notice,.sound,.map,.tour,.logo-anim,.voucher-hint,.hero::before,body::after{display:none!important}
+  .top,.mbar,.sparks,.wejscie-ekran,.foto-btn,.galeria,.social,.skip,.cookie-notice,.sound,.map,.tour,.logo-anim,.voucher-hint,.hero::before,body::after{display:none!important}
   .hero{min-height:0;padding:0 0 24px}
   .hero-title,.hero .lead,.brand,.dark h2,.dark h3,.dark p,.dark li,.dark .label,.dark .lead,.r-row .time,.rows span,.rows a,.site-footer a{color:#2A1A0F!important}
   .name,h2 em,.hero-title em{background:none!important;color:#7A5A28!important;-webkit-text-fill-color:#7A5A28}
@@ -951,7 +948,7 @@ html:not(.js) .voucher-hint{display:none}
       <a class="btn" href="https://azylpieknajw.booksy.com/" target="_blank" rel="noopener">Umów wizytę w Booksy<span class="visually-hidden"> (otwiera się w nowej karcie)</span></a>
       <a class="btn btn-line" href="#head-spa">Zobacz pełną ofertę</a>
     </div>
-    <a class="rating reveal" href="https://azylpieknajw.booksy.com/" target="_blank" rel="noopener"><b>5,0</b><svg class="stars" viewBox="0 0 84 16" role="img" aria-label="na 5 gwiazdek"><defs><linearGradient id="star-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F5E5B8"/><stop offset=".55" stop-color="#D2AE6A"/><stop offset="1" stop-color="#B28A4D"/></linearGradient><path id="star" d="M8 .9l2.1 4.6 5 .6-3.7 3.4 1 4.9L8 12l-4.4 2.4 1-4.9L.9 6.1l5-.6z"/></defs><use href="#star"/><use href="#star" x="17"/><use href="#star" x="34"/><use href="#star" x="51"/><use href="#star" x="68"/></svg><span>ponad 230 opinii w Booksy</span><span class="visually-hidden"> (otwiera się w nowej karcie)</span></a>
+    <a class="rating reveal" href="https://azylpieknajw.booksy.com/" target="_blank" rel="noopener"><b>5,0</b><svg class="stars" viewBox="0 0 84 16" role="img" aria-label="na 5 gwiazdek"><defs><linearGradient id="star-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F5E5B8"/><stop offset=".55" stop-color="#D2AE6A"/><stop offset="1" stop-color="#B28A4D"/></linearGradient><path id="star" d="M8 .9l2.1 4.6 5 .6-3.7 3.4 1 4.9L8 12l-4.4 2.4 1-4.9L.9 6.1l5-.6z"/></defs><use href="#star"/><use href="#star" x="17"/><use href="#star" x="34"/><use href="#star" x="51"/><use href="#star" x="68"/></svg><span>ponad 240 opinii w Booksy i Google</span><span class="visually-hidden"> (otwiera się w nowej karcie)</span></a>
     <nav class="social reveal" aria-label="Media społecznościowe">
       <a href="https://www.instagram.com/azylpieknajw/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle class="dot" cx="17" cy="7" r="1"/></svg>Instagram<span class="visually-hidden"> (otwiera się w nowej karcie)</span></a>
       <a href="https://www.facebook.com/azylpieknajw/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M13 20.5V10c0-1.7.9-2.6 2.5-2.6h1.2M10.2 13h6"/></svg>Facebook<span class="visually-hidden"> (otwiera się w nowej karcie)</span></a>
@@ -1299,24 +1296,26 @@ html:not(.js) .voucher-hint{display:none}
 
   /* Menu na telefonie: rozwija się i zwija płynnie; zamyka się po wyborze sekcji, klawiszem Escape i dotknięciem obok. */
   const menu = document.querySelector('.menu');
-  const summary = menu.querySelector('summary');
-  let closing = 0;
-  const closeMenu = () => {
-    if (!menu.open || closing) return;
-    menu.classList.add('closing');
-    closing = setTimeout(() => {
-      menu.open = false;
-      menu.classList.remove('closing');
-      closing = 0;
-    }, reduce.matches ? 0 : 260);
-  };
-  summary.addEventListener('click', (e) => { if (menu.open) { e.preventDefault(); closeMenu(); } });
-  menu.addEventListener('click', (e) => { if (e.target.closest('a')) closeMenu(); });
-  addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && menu.open) { closeMenu(); summary.focus(); }
-  });
-  document.addEventListener('click', (e) => { if (menu.open && !menu.contains(e.target)) closeMenu(); });
-  menu.addEventListener('focusout', (e) => { if (e.relatedTarget && !menu.contains(e.relatedTarget)) closeMenu(); });
+  const summary = menu && menu.querySelector('summary');
+  if (menu) {
+    let closing = 0;
+    const closeMenu = () => {
+      if (!menu.open || closing) return;
+      menu.classList.add('closing');
+      closing = setTimeout(() => {
+        menu.open = false;
+        menu.classList.remove('closing');
+        closing = 0;
+      }, reduce.matches ? 0 : 260);
+    };
+    summary.addEventListener('click', (e) => { if (menu.open) { e.preventDefault(); closeMenu(); } });
+    menu.addEventListener('click', (e) => { if (e.target.closest('a')) closeMenu(); });
+    addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && menu.open) { closeMenu(); summary.focus(); }
+    });
+    document.addEventListener('click', (e) => { if (menu.open && !menu.contains(e.target)) closeMenu(); });
+    menu.addEventListener('focusout', (e) => { if (e.relatedTarget && !menu.contains(e.relatedTarget)) closeMenu(); });
+  }
 
   /* Linki do sekcji: płynny przejazd, który łagodnie rusza i hamuje; czas zależy od odległości.
      Przewinięcie kółkiem lub dotyk w trakcie przerywa przejazd. Sekcja dostaje fokus (czytniki ekranu, klawiatura). */
@@ -1366,6 +1365,7 @@ html:not(.js) .voucher-hint{display:none}
   ].map(([sel, href]) => ({ el: document.querySelector(sel), href })).filter((s) => s.el);
   let current = null;
   const placeInk = () => {
+    if (!ink) return;
     const a = document.querySelector('.nav a[aria-current]');
     if (!a || !a.offsetParent) { ink.style.opacity = '0'; return; }
     const hidden = ink.style.opacity !== '1';
@@ -1404,6 +1404,7 @@ html:not(.js) .voucher-hint{display:none}
   // o ile przesunąć nawigację, żeby nad hero stała na osi strony (offsetLeft nie liczy samego przesunięcia)
   const navBar = document.querySelector('.nav');
   const centerNav = () => {
+    if (!navBar) return;
     const w = navBar.offsetWidth;
     top.style.setProperty('--nav-shift', w ? (top.clientWidth / 2 - navBar.offsetLeft - w / 2).toFixed(1) + 'px' : '0px');
   };
@@ -1414,8 +1415,8 @@ html:not(.js) .voucher-hint{display:none}
     // na telefonie znak w nagłówku zastępuje przycisk muzyki, gdy ten przechodzi do paska na dole
     top.classList.toggle('scrolled', phone.matches ? pastCta : scrollY > innerHeight * 0.6);
     doc.classList.toggle('w-hero', !pastCta);
-    const c = contactCta.getBoundingClientRect();
-    const contactVisible = c.top < innerHeight && c.bottom > 0;
+    const c = contactCta && contactCta.getBoundingClientRect();
+    const contactVisible = !!c && c.top < innerHeight && c.bottom > 0;
     bar.classList.toggle('show', pastCta && !contactVisible);
     spyNow();
   };
@@ -1630,7 +1631,7 @@ html:not(.js) .voucher-hint{display:none}
     tour.classList.add('has-sample');
     tour.querySelector('.tour-sample-start').addEventListener('click', () => playTour(sampleTour, true));
   }
-  tour.parentNode.querySelector('.tour-close').addEventListener('click', () => {
+  tour?.parentNode.querySelector('.tour-close').addEventListener('click', () => {
     visit++;
     tour.querySelector('iframe')?.remove();
     tour.classList.remove('playing', 'is-sample');
@@ -1639,7 +1640,8 @@ html:not(.js) .voucher-hint{display:none}
   });
 
   // na komputerze nie ma czym zadzwonić, więc przycisk prowadzi do Kontaktu (telefon, komunikatory, e-mail)
-  if (matchMedia('(hover:hover) and (pointer:fine)').matches) document.querySelector('#voucher a.btn').href = '#kontakt';
+  const giftBtn = document.querySelector('#voucher a.btn');
+  if (giftBtn && matchMedia('(hover:hover) and (pointer:fine)').matches) giftBtn.href = '#kontakt';
 
   /* Voucher: kliknięcie, dotknięcie, Enter lub spacja obraca go na drugą stronę. Napis i opis dla czytnika
      ekranu mówią, którą stronę widać. */
@@ -1655,6 +1657,19 @@ html:not(.js) .voucher-hint{display:none}
       voucher.setAttribute('aria-label', back ? labels.back : labels.front);
       hint.textContent = back ? 'Obróć, aby zobaczyć przód' : 'Obróć, aby zobaczyć tył';
     });
+  }
+
+  /* Licznik opinii: suma z Booksy i Google (opinie/licznik.php na serwerze). Pokazujemy pełną dziesiątkę mniejszą od sumy,
+     więc „ponad 240” jest zawsze prawdą. Bez odpowiedzi serwera zostaje liczba wpisana w HTML. */
+  const rating = document.querySelector('.rating[data-licznik]');
+  if (rating) {
+    fetch((doc.lang === 'en' ? '../' : '') + rating.dataset.licznik).then((r) => r.json()).then((d) => {
+      const n = Math.floor((d.suma - 1) / 10) * 10;
+      if (!(n >= 10)) return;
+      const text = rating.querySelector('.stars + span');
+      text.textContent = text.textContent.replace(/\d+/, n);
+      if (d.ocena >= 1 && d.ocena <= 5) rating.querySelector('b').textContent = d.ocena.toFixed(1).replace('.', doc.lang === 'en' ? '.' : ',');
+    }).catch(() => { /* zostaje liczba z HTML */ });
   }
 
   /* Informacja o cookies (jak na obecnej stronie): pojawia się po locie kolibra (zdarzenie intro:end z intro.js;
