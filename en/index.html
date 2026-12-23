@@ -948,7 +948,7 @@ html:not(.js) .voucher-hint{display:none}
       <a class="btn" href="https://azylpieknajw.booksy.com/" target="_blank" rel="noopener">Book an appointment on Booksy<span class="visually-hidden"> (opens in a new tab)</span></a>
       <a class="btn btn-line" href="#head-spa">See all treatments</a>
     </div>
-    <a class="rating reveal" href="https://azylpieknajw.booksy.com/" target="_blank" rel="noopener"><b>5.0</b><svg class="stars" viewBox="0 0 84 16" role="img" aria-label="out of 5 stars"><defs><linearGradient id="star-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F5E5B8"/><stop offset=".55" stop-color="#D2AE6A"/><stop offset="1" stop-color="#B28A4D"/></linearGradient><path id="star" d="M8 .9l2.1 4.6 5 .6-3.7 3.4 1 4.9L8 12l-4.4 2.4 1-4.9L.9 6.1l5-.6z"/></defs><use href="#star"/><use href="#star" x="17"/><use href="#star" x="34"/><use href="#star" x="51"/><use href="#star" x="68"/></svg><span>over 240 reviews on Booksy and Google</span><span class="visually-hidden"> (opens in a new tab)</span></a>
+    <a class="rating reveal" href="https://azylpieknajw.booksy.com/" target="_blank" rel="noopener"><b>5.0</b><svg class="stars" viewBox="0 0 84 16" role="img" aria-label="out of 5 stars"><defs><linearGradient id="star-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F5E5B8"/><stop offset=".55" stop-color="#D2AE6A"/><stop offset="1" stop-color="#B28A4D"/></linearGradient><path id="star" d="M8 .9l2.1 4.6 5 .6-3.7 3.4 1 4.9L8 12l-4.4 2.4 1-4.9L.9 6.1l5-.6z"/></defs><use href="#star"/><use href="#star" x="17"/><use href="#star" x="34"/><use href="#star" x="51"/><use href="#star" x="68"/></svg><span>244 reviews on Booksy and Google</span><span class="visually-hidden"> (opens in a new tab)</span></a>
     <nav class="social reveal" aria-label="Social media">
       <a href="https://www.instagram.com/azylpieknajw/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle class="dot" cx="17" cy="7" r="1"/></svg>Instagram<span class="visually-hidden"> (opens in a new tab)</span></a>
       <a href="https://www.facebook.com/azylpieknajw/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M13 20.5V10c0-1.7.9-2.6 2.5-2.6h1.2M10.2 13h6"/></svg>Facebook<span class="visually-hidden"> (opens in a new tab)</span></a>
@@ -1659,15 +1659,16 @@ html:not(.js) .voucher-hint{display:none}
     });
   }
 
-  /* Licznik opinii: suma z Booksy i Google (opinie/licznik.php na serwerze). Pokazujemy pełną dziesiątkę mniejszą od sumy,
-     więc „ponad 240” jest zawsze prawdą. Bez odpowiedzi serwera zostaje liczba wpisana w HTML. */
+  /* Licznik opinii: suma z Booksy i Google (opinie/licznik.php na serwerze), pokazana dokładnie, z polską odmianą:
+     244 opinie, 245 opinii. Bez odpowiedzi serwera zostaje liczba wpisana w HTML. */
   const rating = document.querySelector('.rating[data-licznik]');
   if (rating) {
     fetch((doc.lang === 'en' ? '../' : '') + rating.dataset.licznik).then((r) => r.json()).then((d) => {
-      const n = Math.floor((d.suma - 1) / 10) * 10;
-      if (!(n >= 10)) return;
+      const n = d.suma;
+      if (!Number.isInteger(n) || n < 10) return;
+      const few = n % 10 > 1 && n % 10 < 5 && (n % 100 < 12 || n % 100 > 14);
       const text = rating.querySelector('.stars + span');
-      text.textContent = text.textContent.replace(/\d+/, n);
+      text.textContent = text.textContent.replace(/\d+/, n).replace(/opini[ei]/, few ? 'opinie' : 'opinii');
       if (d.ocena >= 1 && d.ocena <= 5) rating.querySelector('b').textContent = d.ocena.toFixed(1).replace('.', doc.lang === 'en' ? '.' : ',');
     }).catch(() => { /* zostaje liczba z HTML */ });
   }
